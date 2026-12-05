@@ -14,11 +14,9 @@ export const es = {
     describe: (role, organization, program, institution) =>
       `${role} en ${organization}. ${program}, ${institution}.`,
     roleAt: 'en',
-    pinoutCaption: 'Configuración de pines, vista superior',
-    rolesSince: (count, year) => `${count} ${count === 1 ? 'cargo' : 'cargos'} desde ${year}`,
+    pinoutLabel: 'Accesos del sitio',
     projectCount: (count) => `${count} ${count === 1 ? 'proyecto' : 'proyectos'}`,
     cvFile: (size) => `PDF, ${size}`,
-    contactPin: 'Correo y perfiles',
     ncCode: 'NC',
     notConnected: 'Sin conexión',
   },

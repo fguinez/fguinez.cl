@@ -16,11 +16,10 @@ export interface UiDictionary {
     describe: (role: string, organization: string, program: string, institution: string) => string;
     /** The word between role and organization (`<role> en <organization>`); the caller links the organization. */
     roleAt: string;
-    pinoutCaption: string;
-    rolesSince: (count: number, year: number) => string;
+    /** Names the pinout for screen readers; the chip has no visible caption. */
+    pinoutLabel: string;
     projectCount: (count: number) => string;
     cvFile: (size: string) => string;
-    contactPin: string;
     /** The datasheet abbreviation for a pin with no connection. */
     ncCode: string;
     notConnected: string;
