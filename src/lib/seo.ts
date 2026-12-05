@@ -1,4 +1,4 @@
-import { defaultLocale, type Locale, languageTags, locales } from './i18n/locales.ts';
+import { defaultLocale, type Locale, languageTags, locales, ogLocales } from './i18n/locales.ts';
 import { localizedPath, type Page } from './i18n/routes.ts';
 
 export interface MetaInput {
@@ -64,11 +64,9 @@ export function ogImagePath(page: Page, locale: Locale): string {
 export function buildMeta(input: MetaInput): Meta {
   const { site, siteName, locale, page, description, imageAlt } = input;
   const title = input.title === undefined ? siteName : `${input.title} · ${siteName}`;
-  const ogLocale = languageTags[locale].replace('-', '_');
+  const ogLocale = ogLocales[locale];
   const image = new URL(ogImagePath(page, locale), site).href;
-  const alternateLocales = locales
-    .filter((other) => other !== locale)
-    .map((other) => languageTags[other].replace('-', '_'));
+  const alternateLocales = locales.filter((other) => other !== locale).map((other) => ogLocales[other]);
 
   if (page.route === 'notFound') {
     return {
