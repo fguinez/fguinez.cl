@@ -1,0 +1,30 @@
+name: Cloudflare gate
+description: >
+  Reports whether Cloudflare credentials are configured, so deploy jobs skip
+  cleanly, with a notice, until the repository secrets exist.
+inputs:
+  api-token:
+    description: CLOUDFLARE_API_TOKEN secret.
+    required: false
+  account-id:
+    description: CLOUDFLARE_ACCOUNT_ID secret.
+    required: false
+outputs:
+  enabled:
+    description: "'true' when both secrets are set."
+    value: ${{ steps.check.outputs.enabled }}
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        API_TOKEN: ${{ inputs.api-token }}
+        ACCOUNT_ID: ${{ inputs.account-id }}
+      run: |
+        if [[ -n "$API_TOKEN" && -n "$ACCOUNT_ID" ]]; then
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "enabled=false" >> "$GITHUB_OUTPUT"
+          echo "::notice title=Cloudflare deploy skipped::Set the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets to enable deploys (see README.md#deploy)."
+        fi

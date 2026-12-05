@@ -1,0 +1,31 @@
+name: Pull request comment
+description: Creates a pull request comment, or updates it in place when one with the same marker exists.
+inputs:
+  marker:
+    description: Hidden HTML comment that identifies the comment to update.
+    required: true
+  body:
+    description: Markdown body.
+    required: true
+  token:
+    description: Token with pull-requests write permission.
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        MARKER: ${{ inputs.marker }}
+        BODY: ${{ inputs.body }}
+        REPO: ${{ github.repository }}
+        PR: ${{ github.event.pull_request.number }}
+      run: |
+        text="$(printf '%s\n%s' "$MARKER" "$BODY")"
+        id="$(gh api --paginate "repos/$REPO/issues/$PR/comments" \
+          --jq ".[] | select(.body | startswith(\"$MARKER\")) | .id" | head -n 1)"
+        if [[ -n "$id" ]]; then
+          gh api --method PATCH "repos/$REPO/issues/comments/$id" -f body="$text" > /dev/null
+        else
+          gh api --method POST "repos/$REPO/issues/$PR/comments" -f body="$text" > /dev/null
+        fi
