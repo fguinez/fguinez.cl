@@ -6,6 +6,7 @@ import {
   linkSchema,
   profileSchema,
   projectSchema,
+  researchSchema,
   skillsSchema,
 } from './content/schemas.ts';
 
@@ -34,6 +35,11 @@ export const collections = {
   education: defineCollection({
     loader: glob({ pattern: '*/*.md', base: base('education') }),
     schema: educationSchema,
+  }),
+  /** `research/<locale>/<slug>.md` */
+  research: defineCollection({
+    loader: glob({ pattern: '*/*.md', base: base('research') }),
+    schema: researchSchema,
   }),
   /** `skills/<locale>.yaml` */
   skills: defineCollection({

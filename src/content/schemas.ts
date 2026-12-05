@@ -16,8 +16,12 @@ export const profileSchema = z.strictObject({
   location: nonEmpty.optional(),
 });
 
+export const experienceKinds = ['work', 'extracurricular'] as const;
+
 export const experienceSchema = z
   .strictObject({
+    /** The CV lists paid work and extracurricular activities separately. */
+    kind: z.enum(experienceKinds).default('work'),
     organization: nonEmpty,
     role: nonEmpty,
     start: yearMonth,
@@ -42,10 +46,28 @@ export const educationSchema = z
   })
   .refine(endNotBeforeStart, { message: '`end` must not be before `start`', path: ['end'] });
 
+/** Research work and publications; the CV gives some without dates or an organization. */
+export const researchSchema = z
+  .strictObject({
+    title: nonEmpty,
+    start: yearMonth.optional(),
+    end: yearMonth.optional(),
+    url: z.url({ protocol: /^https$/ }).optional(),
+    highlights: z.array(nonEmpty).default([]),
+    /** Lower comes first. */
+    order: z.int().min(0).default(0),
+  })
+  .refine((entry) => entry.end === undefined || (entry.start !== undefined && entry.end >= entry.start), {
+    message: '`end` needs a `start` and must not be before it',
+    path: ['end'],
+  });
+
 export const skillsSchema = z.strictObject({
   groups: z
     .array(
       z.strictObject({
+        /** Parent heading when the CV nests groups, such as `Programming`. */
+        category: nonEmpty.optional(),
         name: nonEmpty,
         items: z.array(nonEmpty).min(1),
       }),
@@ -103,6 +125,8 @@ export function projectSchema<TImage extends z.ZodType>(image: () => TImage) {
 export type Profile = z.infer<typeof profileSchema>;
 export type Experience = z.infer<typeof experienceSchema>;
 export type Education = z.infer<typeof educationSchema>;
+export type ExperienceKind = (typeof experienceKinds)[number];
+export type Research = z.infer<typeof researchSchema>;
 export type Skills = z.infer<typeof skillsSchema>;
 export type Link = z.infer<typeof linkSchema>;
 export type LinkKind = (typeof linkKinds)[number];
