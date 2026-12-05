@@ -1,8 +1,10 @@
 name: Release
 
 # release-please keeps a release PR with the next SemVer version and the
-# CHANGELOG generated from Conventional Commits. Merging it tags the release;
-# this workflow then attaches the built site, its SBOM and their Sigstore bundles.
+# CHANGELOG generated from Conventional Commits. Merging it tags the release and
+# opens it as a draft; this workflow attaches the built site, its SBOM and their
+# Sigstore bundles, then publishes it. Immutable releases lock the assets at
+# publication, so they must all be on the draft first.
 on:
   push:
     branches: [main]
@@ -36,7 +38,7 @@ jobs:
     if: needs.release-please.outputs.created == 'true'
     runs-on: ubuntu-24.04
     permissions:
-      contents: write # upload assets to the release
+      contents: write # upload assets to the draft release and publish it
       id-token: write # sign the build provenance attestation
       attestations: write # store the attestation
     env:
@@ -79,4 +81,9 @@ jobs:
             "fguinez.cl-$TAG.spdx.json" \
             "fguinez.cl-$TAG.intoto.jsonl" \
             "fguinez.cl-$TAG.sbom.sigstore.json" \
+            --clobber \
             --repo "$GITHUB_REPOSITORY"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release edit "$TAG" --draft=false --repo "$GITHUB_REPOSITORY"

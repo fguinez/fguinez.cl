@@ -54,8 +54,9 @@ record, keep its headings, and add a row to the index.
 ## Releases
 
 [release-please](https://github.com/googleapis/release-please) keeps a release PR
-with the next version and the changelog. Merging it tags the release and attaches
-the built site, its SBOM and the Sigstore bundles of its provenance and SBOM
-attestations. For CI to run on that PR, set a
-`RELEASE_PLEASE_TOKEN` secret: a fine-grained token for this repository only, with
-_Contents_ and _Pull requests_ read and write.
+with the next version and the changelog. Merging it tags the release as a draft,
+attaches the built site, its SBOM and the Sigstore bundles of its provenance and
+SBOM attestations, then publishes it; once immutable releases are enabled, that
+locks it. For CI to run on that PR, set a `RELEASE_PLEASE_TOKEN` secret: a
+fine-grained token for this repository only, with _Contents_ and _Pull requests_
+read and write.
