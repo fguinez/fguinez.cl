@@ -1,4 +1,4 @@
-# 0013. Basin design: self-hosted Signika and committed Open Graph images
+# 0014. Basin design: self-hosted Signika and committed Open Graph images
 
 - Status: accepted
 - Date: 2026-12-04

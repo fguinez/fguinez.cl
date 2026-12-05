@@ -70,6 +70,6 @@ Format with `pnpm format`. Serve the build like production with `pnpm preview`.
 
 - Add a project: [README.md#add-a-project](README.md#add-a-project) and [src/content/AGENTS.md](src/content/AGENTS.md).
 - Add a locale: [README.md#add-a-locale](README.md#add-a-locale).
-- Regenerate Open Graph images after changing names, titles or colors: `pnpm og`, then commit `public/og/` ([ADR 0013](docs/adr/0013-basin-design-font-and-og-images.md)).
+- Regenerate Open Graph images after changing names, titles or colors: `pnpm og`, then commit `public/og/` ([ADR 0014](docs/adr/0014-basin-design-font-and-og-images.md)).
 - Add a subdomain: [docs/subdomains.md](docs/subdomains.md).
 - Deploy and roll back: merging to `main` deploys; the _Rollback_ workflow restores the previous version ([README.md#deploy](README.md#deploy)).
