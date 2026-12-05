@@ -1,4 +1,11 @@
-import type { UiDictionary } from './types.ts';
+import type { Channel, UiDictionary } from './types.ts';
+
+const card = (title: string) => (name: string) =>
+  `The name ${name} above the title ${title}, next to the pin diagram of an integrated circuit marked fguinez.cl`;
+const channelList = (channels: readonly Channel[]) =>
+  new Intl.ListFormat('en', { type: 'conjunction' }).format(
+    channels.map(({ label, handle }) => `${label} (${handle})`),
+  );
 
 export const en = {
   site: {
@@ -11,8 +18,8 @@ export const en = {
     languageSwitcher: 'Language',
   },
   home: {
-    describe: (role, organization, program, institution) =>
-      `${role} at ${organization}. ${program}, ${institution}.`,
+    describe: ({ name, role, organization, location, program, institution }) =>
+      `${name}, ${role} at ${organization}${location === undefined ? '' : ` in ${location}`}. ${program}, ${institution}.`,
     roleAt: 'at',
     pinoutLabel: 'Site shortcuts',
     projectCount: (count) => `${count} ${count === 1 ? 'project' : 'projects'}`,
@@ -28,7 +35,14 @@ export const en = {
     other: 'Link',
   },
   og: {
-    alt: (name) => `Pin diagram of an integrated circuit marked fguinez.cl, next to the name ${name}`,
+    alt: {
+      home: (name) =>
+        `The name ${name} above the domain fguinez.cl, next to the pin diagram of an integrated circuit marked with the same domain`,
+      experience: card('Experience'),
+      projects: card('Projects'),
+      contact: card('Contact'),
+      'not-found': card('Page not found'),
+    },
   },
   nav: {
     home: 'Home',
@@ -38,7 +52,8 @@ export const en = {
   },
   experience: {
     title: 'Experience',
-    describe: (name) => `Work experience, education, research and skills of ${name}.`,
+    describe: (name) =>
+      `Career of ${name}: work experience, extracurricular activities, education, research and skills, with the CV as a PDF.`,
     work: 'Work',
     extracurricular: 'Extracurricular activities',
     research: 'Research',
@@ -78,8 +93,9 @@ export const en = {
   },
   contact: {
     title: 'Contact',
-    describe: (name, channels) =>
-      `How to reach ${name}: ${new Intl.ListFormat('en', { type: 'conjunction' }).format(channels)}.`,
+    describe: (name, position, channels) =>
+      `How to reach ${name}${position === undefined ? '' : `, ${position}`}: ${channelList(channels)}.`,
+    position: (role, organization) => `${role} at ${organization}`,
   },
   notFound: {
     title: 'Page not found',

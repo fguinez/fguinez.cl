@@ -21,5 +21,6 @@ Superseded records stay, marked as such, so the history of a choice is readable.
 | [0013](0013-dependabot.md)                       | Dependabot for dependency updates                 |
 | [0014](0014-datasheet-design.md)                 | Datasheet design, B612 and committed OG cards     |
 | [0015](0015-tls-1-2-minimum.md)                  | TLS 1.2 minimum (AEAD-only suites deferred)       |
+| [0016](0016-json-ld-data-block.md)               | JSON-LD as an unhashed data block                 |
 
 Template: copy any record, keep the headings, and add a row above.

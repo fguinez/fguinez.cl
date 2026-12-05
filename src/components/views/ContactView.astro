@@ -2,7 +2,8 @@
 import { content } from '../../content/repository.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { type Locale, uiFor } from '../../lib/i18n/index.ts';
-import { linkText } from '../../lib/links.ts';
+import { linkHandle, linkText } from '../../lib/links.ts';
+import { currentPosition } from '../../lib/profile.ts';
 
 interface Props {
   locale: Locale;
@@ -10,17 +11,29 @@ interface Props {
 
 const { locale } = Astro.props;
 const ui = uiFor(locale);
-const [profile, links] = await Promise.all([content.profile(locale), content.links()]);
+const [profile, links, experience] = await Promise.all([
+  content.profile(locale),
+  content.links(),
+  content.experience(locale),
+]);
+const role = currentPosition(experience.map(({ data }) => data));
 const description =
   profile && links.length > 0
     ? ui.contact.describe(
         profile.name,
-        links.map((link) => ui.links[link.kind]),
+        role && ui.contact.position(role.role, role.organization),
+        links.map((link) => ({ label: link.label ?? ui.links[link.kind], handle: linkHandle(link) })),
       )
     : undefined;
 ---
 
-<BaseLayout locale={locale} page={{ route: 'contact' }} title={ui.contact.title} description={description} preloadMono={false}>
+<BaseLayout
+  locale={locale}
+  page={{ route: 'contact' }}
+  title={ui.contact.title}
+  description={description}
+  preloadMono={false}
+>
   <h1 class="heading">{ui.contact.title}</h1>
   {
     links.length > 0 && (

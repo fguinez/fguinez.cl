@@ -73,34 +73,84 @@ describe('dictionary phrases', () => {
     expect(home.projectCount(count)).toBe(projects);
   });
 
-  it.each(locales)('names the file size and the person in %s', (locale) => {
+  it.each(locales)('names the file size in %s', (locale) => {
     const ui = uiFor(locale);
 
     expect(ui.home.cvFile('98 kB')).toBe('PDF, 98 kB');
-    expect(ui.og.alt('Ada')).toContain('Ada');
+  });
+
+  it.each(locales)('gives every Open Graph card its own alt text naming the person in %s', (locale) => {
+    const alts = Object.values(uiFor(locale).og.alt).map((alt) => alt('Ada'));
+
+    expect(alts.every((alt) => alt.includes('Ada'))).toBe(true);
+    expect(new Set(alts).size).toBe(alts.length);
   });
 });
 
 describe('page description', () => {
   it.each([
-    ['es', 'Experiencia laboral, educación, investigación y habilidades de Ada.'],
-    ['en', 'Work experience, education, research and skills of Ada.'],
+    [
+      'es',
+      'Trayectoria de Ada: experiencia laboral, actividades extracurriculares, formación, investigación y habilidades, con su CV en PDF.',
+    ],
+    [
+      'en',
+      'Career of Ada: work experience, extracurricular activities, education, research and skills, with the CV as a PDF.',
+    ],
   ] as const)('describes the experience page in %s', (locale, expected) => {
     expect(uiFor(locale).experience.describe('Ada')).toBe(expected);
   });
 
   it.each([
-    ['es', ['Correo'], 'Contacto de Ada: Correo.'],
-    ['es', ['Correo', 'GitHub', 'LinkedIn'], 'Contacto de Ada: Correo, GitHub y LinkedIn.'],
-    ['en', ['Email', 'GitHub'], 'How to reach Ada: Email and GitHub.'],
-  ] as const)('lists the contact channels in %s: %j', (locale, channels, expected) => {
-    expect(uiFor(locale).contact.describe('Ada', channels)).toBe(expected);
+    ['es', undefined, [['Correo', 'ada@x.cl']], 'Cómo contactar a Ada: Correo (ada@x.cl).'],
+    ['en', undefined, [['Email', 'ada@x.cl']], 'How to reach Ada: Email (ada@x.cl).'],
+    [
+      'es',
+      'Rol en Org',
+      [
+        ['Correo', 'ada@x.cl'],
+        ['GitHub', 'ada'],
+        ['LinkedIn', 'ada-l'],
+      ],
+      'Cómo contactar a Ada, Rol en Org: Correo (ada@x.cl), GitHub (ada) y LinkedIn (ada-l).',
+    ],
+    [
+      'en',
+      'Role at Org',
+      [
+        ['Email', 'ada@x.cl'],
+        ['GitHub', 'ada'],
+      ],
+      'How to reach Ada, Role at Org: Email (ada@x.cl) and GitHub (ada).',
+    ],
+  ] as const)('lists the contact channels in %s for %s', (locale, position, channels, expected) => {
+    const list = channels.map(([label, handle]) => ({ label, handle }));
+
+    expect(uiFor(locale).contact.describe('Ada', position, list)).toBe(expected);
   });
 
   it.each([
-    ['es', 'Rol en Org. Programa, Universidad.'],
-    ['en', 'Rol at Org. Programa, Universidad.'],
-  ] as const)('reads as one factual sentence in %s', (locale, expected) => {
-    expect(uiFor(locale).home.describe('Rol', 'Org', 'Programa', 'Universidad')).toBe(expected);
+    ['es', 'Rol en Org'],
+    ['en', 'Rol at Org'],
+  ] as const)('names a position in %s', (locale, expected) => {
+    expect(uiFor(locale).contact.position('Rol', 'Org')).toBe(expected);
+  });
+
+  it.each([
+    ['es', undefined, 'Ada, Rol en Org. Programa, Universidad.'],
+    ['es', 'Ciudad', 'Ada, Rol en Org (Ciudad). Programa, Universidad.'],
+    ['en', undefined, 'Ada, Rol at Org. Programa, Universidad.'],
+    ['en', 'City', 'Ada, Rol at Org in City. Programa, Universidad.'],
+  ] as const)('reads as factual sentences in %s with location %s', (locale, location, expected) => {
+    const facts = {
+      name: 'Ada',
+      role: 'Rol',
+      organization: 'Org',
+      location,
+      program: 'Programa',
+      institution: 'Universidad',
+    };
+
+    expect(uiFor(locale).home.describe(facts)).toBe(expected);
   });
 });

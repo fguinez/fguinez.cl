@@ -1,4 +1,11 @@
-import type { UiDictionary } from './types.ts';
+import type { Channel, UiDictionary } from './types.ts';
+
+const card = (title: string) => (name: string) =>
+  `El nombre ${name} sobre el título ${title}, junto al diagrama de pines de un circuito integrado rotulado fguinez.cl`;
+const channelList = (channels: readonly Channel[]) =>
+  new Intl.ListFormat('es-CL', { type: 'conjunction' }).format(
+    channels.map(({ label, handle }) => `${label} (${handle})`),
+  );
 
 export const es = {
   site: {
@@ -11,8 +18,8 @@ export const es = {
     languageSwitcher: 'Idioma',
   },
   home: {
-    describe: (role, organization, program, institution) =>
-      `${role} en ${organization}. ${program}, ${institution}.`,
+    describe: ({ name, role, organization, location, program, institution }) =>
+      `${name}, ${role} en ${organization}${location === undefined ? '' : ` (${location})`}. ${program}, ${institution}.`,
     roleAt: 'en',
     pinoutLabel: 'Accesos del sitio',
     projectCount: (count) => `${count} ${count === 1 ? 'proyecto' : 'proyectos'}`,
@@ -28,7 +35,14 @@ export const es = {
     other: 'Enlace',
   },
   og: {
-    alt: (name) => `Diagrama de pines de un circuito integrado rotulado fguinez.cl, junto al nombre ${name}`,
+    alt: {
+      home: (name) =>
+        `El nombre ${name} sobre el dominio fguinez.cl, junto al diagrama de pines de un circuito integrado rotulado con el mismo dominio`,
+      experience: card('Experiencia'),
+      projects: card('Proyectos'),
+      contact: card('Contacto'),
+      'not-found': card('Página no encontrada'),
+    },
   },
   nav: {
     home: 'Inicio',
@@ -38,7 +52,8 @@ export const es = {
   },
   experience: {
     title: 'Experiencia',
-    describe: (name) => `Experiencia laboral, educación, investigación y habilidades de ${name}.`,
+    describe: (name) =>
+      `Trayectoria de ${name}: experiencia laboral, actividades extracurriculares, formación, investigación y habilidades, con su CV en PDF.`,
     work: 'Trayectoria',
     extracurricular: 'Actividades extracurriculares',
     research: 'Investigaciones',
@@ -78,8 +93,9 @@ export const es = {
   },
   contact: {
     title: 'Contacto',
-    describe: (name, channels) =>
-      `Contacto de ${name}: ${new Intl.ListFormat('es-CL', { type: 'conjunction' }).format(channels)}.`,
+    describe: (name, position, channels) =>
+      `Cómo contactar a ${name}${position === undefined ? '' : `, ${position}`}: ${channelList(channels)}.`,
+    position: (role, organization) => `${role} en ${organization}`,
   },
   notFound: {
     title: 'Página no encontrada',
