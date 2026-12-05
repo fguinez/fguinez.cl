@@ -1,0 +1,16 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import ProjectsView from '../../../components/views/ProjectsView.astro';
+import { content } from '../../../content/repository.ts';
+
+// A rest parameter lets the index opt out of the build: with zero projects
+// there is no path, so neither the page nor its nav link exists.
+export const getStaticPaths = (async () => {
+  const projects = await content.projects('en');
+  return projects.length > 0 ? [{ params: { index: undefined }, props: { projects } }] : [];
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+---
+
+<ProjectsView locale="en" projects={Astro.props.projects} />

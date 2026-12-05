@@ -1,0 +1,19 @@
+---
+import type { LocalizedEntry } from '../../content/repository.ts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { type Locale, uiFor } from '../../lib/i18n/index.ts';
+import ProjectList from '../ProjectList.astro';
+
+interface Props {
+  locale: Locale;
+  projects: readonly LocalizedEntry<'projects'>[];
+}
+
+const { locale, projects } = Astro.props;
+const ui = uiFor(locale);
+---
+
+<BaseLayout locale={locale} page={{ route: 'projects' }} title={ui.projects.title}>
+  <h1>{ui.projects.title}</h1>
+  <ProjectList locale={locale} projects={projects} />
+</BaseLayout>

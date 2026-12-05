@@ -1,0 +1,20 @@
+---
+import { type Locale, uiFor } from '../lib/i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const ui = uiFor(Astro.props.locale);
+---
+
+<footer class="container site-footer muted">
+  <a href="https://github.com/fguinez/fguinez.cl">{ui.footer.sourceCode}</a>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: var(--space-5);
+    font-size: var(--font-size-sm);
+  }
+</style>

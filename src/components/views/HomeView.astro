@@ -1,0 +1,31 @@
+---
+import { content } from '../../content/repository.ts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { type Locale, routes, uiFor } from '../../lib/i18n/index.ts';
+import CvLink from '../CvLink.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = uiFor(locale);
+const profile = await content.profile(locale);
+---
+
+<BaseLayout locale={locale} page={{ route: 'home' }} {...profile && { description: profile.headline }}>
+  <h1>{profile?.name ?? ui.site.name}</h1>
+  {profile && <p class="headline">{profile.headline}</p>}
+  {profile && <p>{profile.summary}</p>}
+  <ul class="inline-list">
+    <li><a href={routes.experience[locale]}>{ui.nav.experience}</a></li>
+    <li><a href={routes.contact[locale]}>{ui.nav.contact}</a></li>
+    <li><CvLink locale={locale} /></li>
+  </ul>
+</BaseLayout>
+
+<style>
+  .headline {
+    font-size: var(--font-size-lg);
+  }
+</style>

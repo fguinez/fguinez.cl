@@ -1,0 +1,47 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import Head from '../components/Head.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { content } from '../content/repository.ts';
+import { type Locale, type Page, uiFor } from '../lib/i18n/index.ts';
+import { buildMeta } from '../lib/seo.ts';
+
+interface Props {
+  locale: Locale;
+  page: Page;
+  /** Omitted on the home page, which is titled by the site name alone. */
+  title?: string;
+  description?: string;
+}
+
+const { locale, page, title, description } = Astro.props;
+const ui = uiFor(locale);
+if (Astro.site === undefined) throw new Error('`site` must be set in astro.config');
+
+const meta = buildMeta({
+  site: Astro.site,
+  siteName: ui.site.name,
+  locale,
+  page,
+  description: description ?? ui.site.description,
+  ...(title === undefined ? {} : { title }),
+});
+const showProjects = (await content.projects(locale)).length > 0;
+---
+
+<!doctype html>
+<html lang={meta.lang}>
+  <head>
+    <Head meta={meta} />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">{ui.a11y.skipToContent}</a>
+    <SiteHeader locale={locale} page={page} showProjects={showProjects} />
+    <main id="content" class="container">
+      <slot />
+    </main>
+    <SiteFooter locale={locale} />
+  </body>
+</html>

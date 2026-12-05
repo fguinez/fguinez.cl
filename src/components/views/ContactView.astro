@@ -1,0 +1,19 @@
+---
+import { content } from '../../content/repository.ts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { type Locale, uiFor } from '../../lib/i18n/index.ts';
+import LinkList from '../LinkList.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = uiFor(locale);
+const links = await content.links();
+---
+
+<BaseLayout locale={locale} page={{ route: 'contact' }} title={ui.contact.title}>
+  <h1>{ui.contact.title}</h1>
+  {links.length > 0 && <LinkList links={links} />}
+</BaseLayout>

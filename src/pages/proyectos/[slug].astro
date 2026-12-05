@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import ProjectView from '../../components/views/ProjectView.astro';
+import { content } from '../../content/repository.ts';
+
+export const getStaticPaths = (async () => {
+  const projects = await content.projects('es');
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+---
+
+<ProjectView locale="es" project={Astro.props.project} />

@@ -1,0 +1,35 @@
+---
+import type { LocalizedEntry } from '../content/repository.ts';
+import { type Locale, localizedPath, uiFor } from '../lib/i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+  projects: readonly LocalizedEntry<'projects'>[];
+}
+
+const { locale, projects } = Astro.props;
+const ui = uiFor(locale);
+---
+
+<ul class="projects">
+  {
+    projects.map(({ slug, data }) => (
+      <li>
+        <h2>
+          <a href={localizedPath({ route: 'project', slug }, locale)}>{data.name}</a>
+        </h2>
+        <p>{data.summary}</p>
+        <p class="muted">
+          {data.year} · {ui.projects.status[data.status]} · {data.stack.join(', ')}
+        </p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .projects {
+    padding: 0;
+    list-style: none;
+  }
+</style>

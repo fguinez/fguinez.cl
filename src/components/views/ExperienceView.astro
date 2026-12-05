@@ -1,0 +1,57 @@
+---
+import { content } from '../../content/repository.ts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { type Locale, uiFor } from '../../lib/i18n/index.ts';
+import CvLink from '../CvLink.astro';
+import Timeline from '../Timeline.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = uiFor(locale);
+const [experience, education, skills] = await Promise.all([
+  content.experience(locale),
+  content.education(locale),
+  content.skills(locale),
+]);
+const work = experience.map(({ data }) => ({ ...data, title: data.role, place: data.organization }));
+const studies = education.map(({ data }) => ({ ...data, title: data.program, place: data.institution }));
+---
+
+<BaseLayout locale={locale} page={{ route: 'experience' }} title={ui.experience.title}>
+  <h1>{ui.experience.title}</h1>
+  <p><CvLink locale={locale} /></p>
+  {
+    work.length > 0 && (
+      <section aria-labelledby="work">
+        <h2 id="work">{ui.experience.work}</h2>
+        <Timeline locale={locale} presentLabel={ui.experience.present} items={work} />
+      </section>
+    )
+  }
+  {
+    studies.length > 0 && (
+      <section aria-labelledby="education">
+        <h2 id="education">{ui.experience.education}</h2>
+        <Timeline locale={locale} presentLabel={ui.experience.present} items={studies} />
+      </section>
+    )
+  }
+  {
+    skills.length > 0 && (
+      <section aria-labelledby="skills">
+        <h2 id="skills">{ui.experience.skills}</h2>
+        <dl>
+          {skills.map((group) => (
+            <>
+              <dt>{group.name}</dt>
+              <dd>{group.items.join(', ')}</dd>
+            </>
+          ))}
+        </dl>
+      </section>
+    )
+  }
+</BaseLayout>

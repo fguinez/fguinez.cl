@@ -1,0 +1,32 @@
+---
+import {
+  type Locale,
+  languageTags,
+  localizedPath,
+  nativeNames,
+  otherLocales,
+  type Page,
+  uiFor,
+} from '../lib/i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+  page: Page;
+}
+
+const { locale, page } = Astro.props;
+---
+
+<nav aria-label={uiFor(locale).a11y.languageSwitcher}>
+  <ul class="inline-list">
+    {
+      otherLocales(locale).map((other) => (
+        <li>
+          <a href={localizedPath(page, other)} hreflang={languageTags[other]} lang={languageTags[other]}>
+            {nativeNames[other]}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

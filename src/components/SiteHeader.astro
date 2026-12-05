@@ -1,0 +1,44 @@
+---
+import { type Locale, type Page, type RouteKey, routes, uiFor } from '../lib/i18n/index.ts';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  locale: Locale;
+  page: Page;
+  showProjects: boolean;
+}
+
+const { locale, page, showProjects } = Astro.props;
+const ui = uiFor(locale);
+const current = page.route === 'project' ? 'projects' : page.route;
+const navRoutes: RouteKey[] = showProjects
+  ? ['home', 'experience', 'projects', 'contact']
+  : ['home', 'experience', 'contact'];
+---
+
+<header class="container site-header">
+  <nav aria-label={ui.a11y.mainNavigation}>
+    <ul class="inline-list">
+      {
+        navRoutes.map((route) => (
+          <li>
+            <a href={routes[route][locale]} aria-current={route === current ? 'page' : undefined}>
+              {ui.nav[route]}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <LanguageSwitcher locale={locale} page={page} />
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+  }
+</style>

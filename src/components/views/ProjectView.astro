@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import type { LocalizedEntry } from '../../content/repository.ts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { type Locale, routes, uiFor } from '../../lib/i18n/index.ts';
+import { liveUrl } from '../../lib/projects.ts';
+
+interface Props {
+  locale: Locale;
+  project: LocalizedEntry<'projects'>;
+}
+
+const { locale, project } = Astro.props;
+const { slug, data, entry } = project;
+const ui = uiFor(locale);
+const live = liveUrl(data.live, Astro.site?.host ?? 'fguinez.cl');
+const { Content } = await render(entry);
+---
+
+<BaseLayout locale={locale} page={{ route: 'project', slug }} title={data.name} description={data.summary}>
+  <p><a href={routes.projects[locale]}>{ui.projects.backToProjects}</a></p>
+  <h1>{data.name}</h1>
+  <p>{data.summary}</p>
+  {data.cover && <Image src={data.cover.src} alt={data.cover.alt} />}
+  <dl>
+    <dt>{ui.projects.year}</dt>
+    <dd>{data.year}</dd>
+    <dt>{ui.projects.role}</dt>
+    <dd>{data.role}</dd>
+    <dt>{ui.projects.stack}</dt>
+    <dd>{data.stack.join(', ')}</dd>
+  </dl>
+  <ul class="inline-list">
+    {data.repository && <li><a href={data.repository}>{ui.projects.repository}</a></li>}
+    {live && <li><a href={live}>{ui.projects.liveSite}</a></li>}
+  </ul>
+  <Content />
+</BaseLayout>

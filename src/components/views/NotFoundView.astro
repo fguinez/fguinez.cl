@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { type Locale, routes, uiFor } from '../../lib/i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = uiFor(locale);
+---
+
+<BaseLayout locale={locale} page={{ route: 'notFound' }} title={ui.notFound.title}>
+  <h1>{ui.notFound.title}</h1>
+  <p>{ui.notFound.message}</p>
+  <p><a href={routes.home[locale]}>{ui.notFound.backHome}</a></p>
+</BaseLayout>
