@@ -15,13 +15,17 @@ export interface UiDictionary {
     added: string;
   };
   home: {
-    /** Names the hunk: the line of the profile the diff changes. */
-    hunk: string;
+    /** Boilerplate the home diff strikes out: a cliché, never a fact about the owner. */
+    generic: string;
+    /** Meta description from content only. Slots: `{role}`, `{org}`, `{program}`, `{institution}`. */
+    description: string;
     /** Shown in place of `profile.tagline` until the owner writes one. */
     taglinePlaceholder: string;
     /** Slots: `{since}`, `{role}`, `{org}`. */
     now: string;
     seeExperience: string;
+    /** Names the list of direct contact links on the home page. */
+    reach: string;
   };
   nav: {
     home: string;

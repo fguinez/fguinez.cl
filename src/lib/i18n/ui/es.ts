@@ -13,10 +13,12 @@ export const es = {
     added: 'Agregado:',
   },
   home: {
-    hunk: 'lema',
+    generic: 'Apasionado por la tecnología',
+    description: '{role} en {org}. {program}, {institution}.',
     taglinePlaceholder: '[marcador: frase propia]',
     now: 'Desde {since} soy {role} en {org}.',
     seeExperience: 'Ver la experiencia completa',
+    reach: 'Contacto directo',
   },
   nav: {
     home: 'Inicio',

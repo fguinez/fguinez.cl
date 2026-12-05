@@ -14,3 +14,15 @@ export function templateParts(template: string): TemplatePart[] {
   }
   return parts;
 }
+
+/** Fills every `{slot}` of a template with plain text; a slot without a value throws. */
+export function fillTemplate(template: string, values: Readonly<Record<string, string>>): string {
+  return templateParts(template)
+    .map((part) => {
+      if ('text' in part) return part.text;
+      const value = values[part.slot];
+      if (value === undefined) throw new RangeError(`No value for {${part.slot}}`);
+      return value;
+    })
+    .join('');
+}

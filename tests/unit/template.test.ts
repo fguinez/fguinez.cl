@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { templateParts } from '../../src/lib/template.ts';
+import { fillTemplate, templateParts } from '../../src/lib/template.ts';
 
 describe('templateParts', () => {
   it.each([
@@ -20,5 +20,15 @@ describe('templateParts', () => {
     ['', []],
   ])('splits %j', (template, expected) => {
     expect(templateParts(template)).toEqual(expected);
+  });
+});
+
+describe('fillTemplate', () => {
+  it('fills every slot in order', () => {
+    expect(fillTemplate('{role} at {org}.', { role: 'Engineer', org: 'Acme' })).toBe('Engineer at Acme.');
+  });
+
+  it('refuses to leave a slot empty', () => {
+    expect(() => fillTemplate('{role} at {org}.', { role: 'Engineer' })).toThrow(RangeError);
   });
 });
