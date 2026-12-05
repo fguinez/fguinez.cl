@@ -140,6 +140,13 @@ p {
   vertical-align: top;
 }
 
+.spec caption {
+  padding-block-end: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-align: start;
+}
+
 .spec thead th {
   padding-block: var(--space-2);
   border-block-end: var(--rule-strong);
@@ -172,6 +179,7 @@ p {
   }
 
   .spec,
+  .spec caption,
   .spec tbody,
   .spec tr,
   .spec th,

@@ -1,6 +1,6 @@
 ---
 import { type Locale, uiFor } from '../lib/i18n/index.ts';
-import { dipLayout } from '../lib/pinout.ts';
+import { dipLayout, readingOrder } from '../lib/pinout.ts';
 
 export interface Pin {
   label: string;
@@ -22,11 +22,10 @@ const ui = uiFor(locale);
 const { rows, slots } = dipLayout(pins.length);
 ---
 
-<figure class="pinout">
-  <nav aria-label={ui.a11y.mainNavigation}>
-    <ol class={`pins rows-${rows}`} data-marking={ui.site.name}>
+<figure class="pinout" aria-labelledby="pinout-caption">
+  <ol class={`pins rows-${rows}`} data-marking={ui.site.name}>
       {
-        slots.map((slot) => {
+        readingOrder(slots).map((slot) => {
           const pin = pins[slot.number - 1];
           return (
             <li class={`pin ${slot.side} row-${slot.row}`} value={slot.number}>
@@ -53,9 +52,8 @@ const { rows, slots } = dipLayout(pins.length);
           );
         })
       }
-    </ol>
-  </nav>
-  <figcaption class="muted">{ui.home.pinoutCaption}</figcaption>
+  </ol>
+  <figcaption id="pinout-caption" class="muted">{ui.home.pinoutCaption}</figcaption>
 </figure>
 
 <style>
@@ -204,8 +202,12 @@ const { rows, slots } = dipLayout(pins.length);
     text-align: start;
   }
 
+  /* A 44 px target on every screen; the detail line sits under it. */
   .label a {
-    padding-block: var(--tap-padding) 0.15rem;
+    display: inline-flex;
+    align-items: flex-end;
+    min-height: 2.75rem;
+    padding-block-end: 0.15rem;
     font-weight: var(--weight-bold);
   }
 

@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { earliestYear } from '../../lib/dates.ts';
 import { cvPath, type Locale, routes, uiFor } from '../../lib/i18n/index.ts';
 import { linkHandle } from '../../lib/links.ts';
+import { currentPosition } from '../../lib/profile.ts';
 import { cvSize } from '../cv-file.ts';
 import Pinout, { type Pin } from '../Pinout.astro';
 
@@ -22,6 +23,7 @@ const [profile, experience, projects, links, cvFileSize] = await Promise.all([
 ]);
 const work = experience.filter(({ data }) => data.kind === 'work');
 const since = earliestYear(work.map(({ data }) => data.start));
+const role = currentPosition(experience.map(({ data }) => data));
 
 const pins: Pin[] = [
   {
@@ -49,11 +51,25 @@ const pins: Pin[] = [
 ];
 ---
 
-<BaseLayout locale={locale} page={{ route: 'home' }} {...profile && { description: profile.headline }}>
+<BaseLayout locale={locale} page={{ route: 'home' }} {...profile && { title: profile.name }}>
   <div class="sheet">
     <div class="title-block">
       <h1 translate="no">{profile?.name ?? ui.site.name}</h1>
       <p class="tagline">{ui.home.taglinePlaceholder}</p>
+      {
+        role && (
+          <p class="role">
+            {role.role} {ui.home.roleAt}{' '}
+            {role.url ? (
+              <a href={role.url} translate="no">
+                {role.organization}
+              </a>
+            ) : (
+              <span translate="no">{role.organization}</span>
+            )}
+          </p>
+        )
+      }
       {profile && <p class="headline">{profile.headline}</p>}
       {profile && <p class="summary">{profile.summary}</p>}
     </div>
@@ -94,9 +110,14 @@ const pins: Pin[] = [
     font-size: var(--font-size-lg);
   }
 
+  .role {
+    margin-block: 0 var(--space-2);
+    font-size: var(--font-size-lg);
+    font-weight: var(--weight-bold);
+  }
+
   .headline {
     margin-block: 0 var(--space-3);
-    font-weight: var(--weight-bold);
   }
 
   .summary {

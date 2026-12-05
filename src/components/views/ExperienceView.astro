@@ -33,7 +33,7 @@ const papers = research.map(({ data }) => data);
     work.length > 0 && (
       <section aria-labelledby="work">
         <h2 id="work">{ui.experience.work}</h2>
-        <PeriodTable locale={locale} subject={ui.experience.position} rows={work} />
+        <PeriodTable locale={locale} caption={ui.experience.captions.work} subject={ui.experience.position} rows={work} />
       </section>
     )
   }
@@ -41,7 +41,7 @@ const papers = research.map(({ data }) => data);
     studies.length > 0 && (
       <section aria-labelledby="education">
         <h2 id="education">{ui.experience.education}</h2>
-        <PeriodTable locale={locale} subject={ui.experience.program} rows={studies} />
+        <PeriodTable locale={locale} caption={ui.experience.captions.education} subject={ui.experience.program} rows={studies} />
       </section>
     )
   }
@@ -49,7 +49,7 @@ const papers = research.map(({ data }) => data);
     papers.length > 0 && (
       <section aria-labelledby="research">
         <h2 id="research">{ui.experience.research}</h2>
-        <PeriodTable locale={locale} subject={ui.experience.researchWork} rows={papers} />
+        <PeriodTable locale={locale} caption={ui.experience.captions.research} subject={ui.experience.researchWork} rows={papers} />
       </section>
     )
   }
@@ -57,7 +57,7 @@ const papers = research.map(({ data }) => data);
     extracurricular.length > 0 && (
       <section aria-labelledby="extracurricular">
         <h2 id="extracurricular">{ui.experience.extracurricular}</h2>
-        <PeriodTable locale={locale} subject={ui.experience.position} rows={extracurricular} />
+        <PeriodTable locale={locale} caption={ui.experience.captions.extracurricular} subject={ui.experience.position} rows={extracurricular} />
       </section>
     )
   }
@@ -66,6 +66,7 @@ const papers = research.map(({ data }) => data);
       <section aria-labelledby="skills">
         <h2 id="skills">{ui.experience.skills}</h2>
         <table class="spec skills">
+          <caption>{ui.experience.captions.skills}</caption>
           <thead>
             <tr>
               <th scope="col" class="col-area">{ui.experience.area}</th>

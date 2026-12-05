@@ -102,3 +102,12 @@ describe('dictionary phrases', () => {
     expect(ui.og.alt('Ada')).toContain('Ada');
   });
 });
+
+describe('page description', () => {
+  it.each([
+    ['es', 'Rol en Org. Programa, Universidad.'],
+    ['en', 'Rol at Org. Programa, Universidad.'],
+  ] as const)('reads as one factual sentence in %s', (locale, expected) => {
+    expect(uiFor(locale).home.describe('Rol', 'Org', 'Programa', 'Universidad')).toBe(expected);
+  });
+});

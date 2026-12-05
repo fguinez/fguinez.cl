@@ -14,17 +14,19 @@ export interface PeriodRow {
 
 interface Props {
   locale: Locale;
+  caption: string;
   /** Header of the column that names each row. */
   subject: string;
   rows: readonly PeriodRow[];
 }
 
-const { locale, subject, rows } = Astro.props;
+const { locale, caption, subject, rows } = Astro.props;
 const ui = uiFor(locale);
 const hasDetails = rows.some((row) => row.highlights.length > 0);
 ---
 
 <table class="spec period-table">
+  <caption>{caption}</caption>
   <thead>
     <tr>
       <th scope="col" class="col-period">{ui.experience.period}</th>

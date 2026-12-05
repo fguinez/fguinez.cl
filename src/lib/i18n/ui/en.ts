@@ -11,6 +11,9 @@ export const en = {
     languageSwitcher: 'Language',
   },
   home: {
+    describe: (role, organization, program, institution) =>
+      `${role} at ${organization}. ${program}, ${institution}.`,
+    roleAt: 'at',
     taglinePlaceholder: '[placeholder: tagline]',
     pinoutCaption: 'Pin configuration, top view',
     rolesSince: (count, year) => `${count} ${count === 1 ? 'role' : 'roles'} since ${year}`,
@@ -52,6 +55,13 @@ export const en = {
     details: 'Details',
     area: 'Area',
     undated: 'Undated',
+    captions: {
+      work: 'Roles, most recent first',
+      education: 'Studies, most recent first',
+      research: 'Research work',
+      extracurricular: 'Activities outside work, most recent first',
+      skills: 'Tools and knowledge, by area',
+    },
   },
   projects: {
     title: 'Projects',

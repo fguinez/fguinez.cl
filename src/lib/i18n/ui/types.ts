@@ -12,6 +12,10 @@ export interface UiDictionary {
     languageSwitcher: string;
   };
   home: {
+    /** The page description: current role and employer, then the degree. */
+    describe: (role: string, organization: string, program: string, institution: string) => string;
+    /** `Software Engineer en Toku`, with the employer linked by the caller. */
+    roleAt: string;
     /** Visible stand-in until the owner writes the tagline. */
     taglinePlaceholder: string;
     pinoutCaption: string;
@@ -49,6 +53,13 @@ export interface UiDictionary {
     details: string;
     area: string;
     undated: string;
+    captions: {
+      work: string;
+      education: string;
+      research: string;
+      extracurricular: string;
+      skills: string;
+    };
   };
   projects: {
     title: string;

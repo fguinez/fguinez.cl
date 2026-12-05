@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dipLayout } from '../../src/lib/pinout.ts';
+import { dipLayout, readingOrder } from '../../src/lib/pinout.ts';
 
 describe('dipLayout', () => {
   it('numbers down the left side, then up the right side', () => {
@@ -30,5 +30,13 @@ describe('dipLayout', () => {
 
   it.each([0, -2, 2.5, 17])('rejects %s pins', (count) => {
     expect(() => dipLayout(count)).toThrow(RangeError);
+  });
+});
+
+describe('readingOrder', () => {
+  it('reads the left side top to bottom, then the right side top to bottom', () => {
+    const order = readingOrder(dipLayout(6).slots).map((slot) => slot.number);
+
+    expect(order).toEqual([1, 2, 3, 6, 5, 4]);
   });
 });

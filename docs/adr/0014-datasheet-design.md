@@ -12,10 +12,12 @@ every page needs an Open Graph image while the build runs without a browser.
 
 ## Decision
 
-- The site reads as a component datasheet. The home page navigates through the
-  pinout of a dual in-line package: an `<ol>` of links laid out on a CSS grid,
-  numbered down the left side and up the right like a real chip (`src/lib/pinout.ts`).
-  An odd count gets a "not connected" pin. Inner pages use a pin-header strip.
+- The site reads as a component datasheet. Every page has the same header nav,
+  each link drawn as a short trace. The home page adds the pinout of a dual
+  in-line package: an `<ol>` of links (pages, CV, contact channels) on a CSS grid,
+  numbered down the left side and up the right like a real chip, read and tabbed
+  down the left side and then down the right (`src/lib/pinout.ts`). An odd count
+  gets a "not connected" pin.
 - Type is **B612** and **B612 Mono** (SIL OFL 1.1, self-hosted from `@fontsource`),
   designed for cockpit displays so that small labels never confuse 0/O or 1/l/I.
   The mono face is used only for dates and pin numbers.

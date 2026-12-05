@@ -6,11 +6,9 @@ interface Props {
   locale: Locale;
   page: Page;
   showProjects: boolean;
-  /** The home page navigates through its pinout instead. */
-  showNav: boolean;
 }
 
-const { locale, page, showProjects, showNav } = Astro.props;
+const { locale, page, showProjects } = Astro.props;
 const ui = uiFor(locale);
 const current = page.route === 'project' ? 'projects' : page.route;
 const navRoutes: RouteKey[] = showProjects
@@ -19,91 +17,102 @@ const navRoutes: RouteKey[] = showProjects
 ---
 
 <header class="container site-header">
-  {
-    showNav ? (
-      <nav aria-label={ui.a11y.mainNavigation}>
-        <ol class="pin-header">
-          {navRoutes.map((route) => (
-            <li>
-              <span class="pad" aria-hidden="true" />
-              <a href={routes[route][locale]} aria-current={route === current ? 'page' : undefined}>
-                {ui.nav[route]}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </nav>
-    ) : (
-      <span class="site-name" translate="no">
-        {ui.site.name}
-      </span>
-    )
-  }
-  <LanguageSwitcher locale={locale} page={page} />
+  <span class="site-name" translate="no">{ui.site.name}</span>
+  <nav class="main-nav" aria-label={ui.a11y.mainNavigation}>
+    <ol>
+      {
+        navRoutes.map((route) => (
+          <li>
+            <a href={routes[route][locale]} aria-current={route === current ? 'page' : undefined}>
+              {ui.nav[route]}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+  <div class="language">
+    <LanguageSwitcher locale={locale} page={page} />
+  </div>
 </header>
 
 <style>
+  /*
+   * One header on every page: the site name and the language in the top row,
+   * the pages below them on narrow screens and between them on wide ones.
+   */
   .site-header {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "name language"
+      "nav nav";
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2) var(--space-4);
-    padding-block: var(--space-3);
+    column-gap: var(--space-4);
+    padding-block: var(--space-2);
+    border-block-end: var(--rule);
+  }
+
+  @media (min-width: 48rem) {
+    .site-header {
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas: "name nav language";
+    }
   }
 
   .site-name {
+    grid-area: name;
     font-weight: var(--weight-bold);
   }
 
-  /*
-   * A row of header pins on the board: pin 1 has the square pad, the page
-   * you are on has a filled one.
-   */
-  .pin-header {
+  .main-nav {
+    grid-area: nav;
+  }
+
+  .language {
+    grid-area: language;
+    white-space: nowrap;
+  }
+
+  ol {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-1) var(--space-4);
+    gap: 0 var(--space-4);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .pin-header li {
-    display: flex;
+  /*
+   * Each page is a trace running to its link: a short copper line that turns
+   * solder-mask green, with heavier text, on the page you are on.
+   */
+  a {
+    display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-  }
-
-  .pin-header a {
-    display: inline-block;
-    padding-block: var(--tap-padding);
+    min-height: 2.75rem;
     color: var(--color-text);
     text-decoration: none;
   }
 
-  .pin-header a:hover {
+  a::before {
+    content: "";
+    width: 0.75rem;
+    height: 2px;
+    background: var(--color-lead);
+  }
+
+  a:hover {
     text-decoration: underline;
   }
 
-  .pin-header a[aria-current="page"] {
+  a[aria-current="page"] {
     font-weight: var(--weight-bold);
   }
 
-  .pad {
-    flex: none;
-    width: 0.75rem;
-    height: 0.75rem;
-    border: 2px solid var(--color-lead);
-    border-radius: 50%;
-  }
-
-  li:first-child .pad {
-    border-radius: 0;
-  }
-
-  li:has(a[aria-current="page"]) .pad {
+  a[aria-current="page"]::before {
+    height: 4px;
     background: var(--color-link);
-    border-color: var(--color-link);
   }
 </style>

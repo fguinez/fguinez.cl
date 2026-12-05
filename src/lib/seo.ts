@@ -7,7 +7,7 @@ export interface MetaInput {
   siteName: string;
   locale: Locale;
   page: Page;
-  /** Page title; the home page omits it and shows the site name alone. */
+  /** Page title, suffixed with the site name; without it the site name stands alone. */
   title?: string;
   description: string;
   /** Text alternative of the Open Graph image. */

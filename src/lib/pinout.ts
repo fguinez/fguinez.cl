@@ -36,3 +36,11 @@ export function dipLayout(count: number): DipLayout {
   });
   return { rows, slots };
 }
+
+/**
+ * The order a reader scans the drawing in: down the left side, then down the
+ * right side. Keyboard and screen-reader order follow it; pin numbers stay.
+ */
+export function readingOrder(slots: readonly PinSlot[]): PinSlot[] {
+  return [...slots].sort((a, b) => (a.side === b.side ? a.row - b.row : a.side === 'left' ? -1 : 1));
+}
