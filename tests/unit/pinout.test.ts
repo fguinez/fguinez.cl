@@ -20,6 +20,7 @@ describe('dipLayout', () => {
     [1, 1, 2],
     [7, 4, 8],
     [8, 4, 8],
+    [16, 8, 16],
   ])('fits %i pins in %i rows and %i slots', (count, rows, total) => {
     const layout = dipLayout(count);
 
@@ -27,7 +28,7 @@ describe('dipLayout', () => {
     expect(layout.slots).toHaveLength(total);
   });
 
-  it.each([0, -2, 2.5])('rejects %s pins', (count) => {
+  it.each([0, -2, 2.5, 17])('rejects %s pins', (count) => {
     expect(() => dipLayout(count)).toThrow(RangeError);
   });
 });

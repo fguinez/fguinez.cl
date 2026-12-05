@@ -19,6 +19,8 @@ export interface UiDictionary {
     projectCount: (count: number) => string;
     cvFile: (size: string) => string;
     contactPin: string;
+    /** The datasheet abbreviation for a pin with no connection. */
+    ncCode: string;
     notConnected: string;
   };
   links: Record<LinkKind, string>;

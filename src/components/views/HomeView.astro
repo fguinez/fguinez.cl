@@ -41,7 +41,7 @@ const pins: Pin[] = [
   },
   { label: ui.nav.contact, href: routes.contact[locale], detail: ui.home.contactPin },
   ...links.map((link) => ({
-    label: ui.links[link.kind],
+    label: link.label ?? ui.links[link.kind],
     href: link.url,
     detail: linkHandle(link),
     ...(link.kind === 'email' ? {} : { rel: 'me' }),

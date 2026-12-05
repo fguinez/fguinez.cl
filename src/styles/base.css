@@ -101,10 +101,6 @@ p {
   font-variant-numeric: tabular-nums;
 }
 
-.no-wrap {
-  white-space: nowrap;
-}
-
 .skip-link {
   position: absolute;
   inset-inline-start: var(--space-3);
@@ -129,7 +125,7 @@ p {
 
 /*
  * Characteristics table: a heavy rule under the header, hairlines between
- * rows. Under 48rem each row stacks, and cells name their column.
+ * rows. Under 60rem each row stacks; the header row stays for screen readers.
  */
 .spec {
   width: 100%;
@@ -165,7 +161,7 @@ p {
   margin-block-start: var(--space-2);
 }
 
-@media (max-width: 47.99rem) {
+@media (max-width: 59.99rem) {
   .spec thead {
     position: absolute;
     width: 1px;

@@ -1,6 +1,9 @@
 /** Which side of a dual in-line package a pin sits on, seen from above. */
 export type PinSide = 'left' | 'right';
 
+/** The pinout styles define rows for up to this many pins. */
+export const MAX_PINS = 16;
+
 export interface PinSlot {
   /** 1-based pin number. */
   number: number;
@@ -20,8 +23,8 @@ export interface DipLayout {
  * count gets one extra slot, which the caller marks as not connected.
  */
 export function dipLayout(count: number): DipLayout {
-  if (!Number.isInteger(count) || count < 1) {
-    throw new RangeError(`A package needs at least one pin, got ${count}`);
+  if (!Number.isInteger(count) || count < 1 || count > MAX_PINS) {
+    throw new RangeError(`A package takes 1 to ${MAX_PINS} pins, got ${count}`);
   }
   const total = count + (count % 2);
   const rows = total / 2;

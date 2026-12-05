@@ -44,7 +44,7 @@ const hasDetails = rows.some((row) => row.highlights.length > 0);
             )}
           </td>
           <th scope="row" class="subject">
-            <span class="title">{row.title}</span>
+            <span class="title">{row.url && !row.place ? <a href={row.url}>{row.title}</a> : row.title}</span>
             {row.place && (
               <span class="place">{row.url ? <a href={row.url}>{row.place}</a> : row.place}</span>
             )}

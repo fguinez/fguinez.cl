@@ -34,7 +34,8 @@ function titles(locale: Locale): Record<OgCard, string> {
 
 async function profileName(locale: Locale): Promise<string> {
   const yaml = await readFile(join(root, 'src/content/profile', `${locale}.yaml`), 'utf8');
-  const name = /^name:\s*"(.+)"\s*$/m.exec(yaml)?.[1];
+  // One-line scalar, quoted or not; the content schema keeps the name on one line.
+  const name = /^name:\s*(["']?)(.+)\1\s*$/m.exec(yaml)?.[2];
   if (name === undefined) throw new Error(`No name in profile/${locale}.yaml`);
   return name;
 }

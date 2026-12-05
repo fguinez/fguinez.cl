@@ -41,11 +41,12 @@
   --space-4: 1.5rem;
   --space-5: 2.5rem;
   --space-6: 4rem;
+  /* Vertical padding that lifts a one-line link to a 44 px target. */
+  --tap-padding: 0.6rem;
 
   /* Pinout geometry: one row per pin pair. */
   --pin-pitch: 4rem;
   --lead-length: 1.75rem;
-  --body-width: 7.5rem;
 
   --measure: 68ch;
   --page-width: 72rem;

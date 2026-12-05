@@ -13,12 +13,14 @@ describe('linkText', () => {
 
 describe('linkHandle', () => {
   it.each([
-    ['mailto:hi@fguinez.cl', 'hi@fguinez.cl'],
-    ['https://www.linkedin.com/in/fhguinez/', 'fhguinez'],
-    ['https://github.com/fguinez', 'fguinez'],
-    ['https://www.example.com/', 'example.com'],
-    ['https://example.com', 'example.com'],
-  ])('reduces %s to %s', (url, expected) => {
-    expect(linkHandle({ url })).toBe(expected);
+    ['email', 'mailto:hi@fguinez.cl', 'hi@fguinez.cl'],
+    ['email', 'mailto:hi@fguinez.cl?subject=Hola', 'hi@fguinez.cl'],
+    ['linkedin', 'https://www.linkedin.com/in/fhguinez/', 'fhguinez'],
+    ['github', 'https://github.com/fguinez', 'fguinez'],
+    ['github', 'https://github.com/', 'github.com'],
+    ['website', 'https://www.example.com/blog/', 'example.com'],
+    ['other', 'https://scholar.google.com/citations?user=ABC', 'scholar.google.com'],
+  ])('reduces a %s link %s to %s', (kind, url, expected) => {
+    expect(linkHandle({ kind, url })).toBe(expected);
   });
 });

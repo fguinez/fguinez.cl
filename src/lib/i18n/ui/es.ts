@@ -17,6 +17,7 @@ export const es = {
     projectCount: (count) => `${count} ${count === 1 ? 'proyecto' : 'proyectos'}`,
     cvFile: (size) => `PDF, ${size}`,
     contactPin: 'Correo y perfiles',
+    ncCode: 'NC',
     notConnected: 'Sin conexión',
   },
   links: {
