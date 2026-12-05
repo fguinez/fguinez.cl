@@ -43,7 +43,7 @@ const navRoutes: RouteKey[] = showProjects
 
   .mark {
     margin: 0;
-    font-family: var(--font-code);
+    font-weight: var(--weight-strong);
   }
 
   .bar {
@@ -69,6 +69,16 @@ const navRoutes: RouteKey[] = showProjects
   @media (max-width: 40rem) {
     .mark {
       display: none;
+    }
+
+    .bar {
+      flex-wrap: nowrap;
+      gap: var(--space-3);
+      font-size: 1rem;
+    }
+
+    .bar :global(.inline-list) {
+      column-gap: var(--space-3);
     }
   }
 </style>

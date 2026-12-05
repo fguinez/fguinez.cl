@@ -4,9 +4,8 @@ import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import { ogImageSize } from '../../lib/seo.ts';
 
-/** What a card shows: the hunk name, the name as context, then changed or context lines. */
+/** What a card shows: the name as context, then changed or context lines. */
 export interface Card {
-  hunk: string;
   name: string;
   lines: readonly { op: 'context' | 'removed' | 'added'; text: string }[];
 }
@@ -107,11 +106,6 @@ export async function renderCard(card: Card): Promise<Uint8Array<ArrayBuffer>> {
       fontFamily: 'Serif',
     },
     [
-      el(
-        'div',
-        { display: 'flex', paddingLeft: 178, fontFamily: 'Code', fontSize: 28, color: inkSoft },
-        `@@ ${card.hunk} @@`,
-      ),
       el(
         'div',
         {

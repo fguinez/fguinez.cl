@@ -11,15 +11,18 @@ without JavaScript.
 
 ## Decision
 
-- The home page is a diff: a `@@` hunk header, the name as an unchanged line, the
-  current job title removed and the owner's own phrase added (`profile.tagline`,
-  a visible placeholder until written). `<del>` and `<ins>` carry the meaning,
-  with a hidden "Removed:" / "Added:" prefix for screen readers.
+- The home page is a diff: the name as an unchanged line, a stock profile cliché
+  removed and the owner's own phrase added (`profile.tagline`, a visible
+  placeholder until written). The job title is never struck out: it stays a
+  fact, stated below. `<del>` and `<ins>` carry the meaning, with a hidden
+  "Removed:" / "Added:" prefix for screen readers. There is no `@@` label: the
+  signs and tints are enough.
 - Every page shares one grid: a gutter for what a diff keeps in its margin
-  (signs on the home page and the 404, dates on the CV, labels on contact) and a
+  (signs on the home page and the 404, dates on the CV, labels on contact; on a
+  phone it stacks above its line) and a
   text column at a reading measure. Only the changed lines leave the grid.
 - Type: Source Serif 4 (variable, 200–900) for all text and Source Code Pro only
-  for diff syntax, the two designed by Adobe to sit together. Removed lines are
+  for the diff signs, the two designed by Adobe to sit together. Removed lines are
   light and struck through, added lines heavy, so the change reads without color.
 - Color: paper, ink, a rule and two diff colors (brick red, blue-green) chosen to
   differ for red–green colour blindness; tints derive from them with `color-mix()`.

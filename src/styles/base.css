@@ -115,13 +115,15 @@ time,
   grid-column: 1;
 }
 
+/* On a phone the gutter stacks above its line; row gaps still apply. */
 @media (max-width: 40rem) {
   .row {
-    display: block;
+    grid-template-columns: minmax(0, 1fr);
   }
 
+  .row > *,
   .row > .gutter {
-    display: block;
+    grid-column: 1;
   }
 }
 

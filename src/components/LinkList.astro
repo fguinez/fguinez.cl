@@ -6,12 +6,30 @@ import { linkText } from '../lib/links.ts';
 interface Props {
   locale: Locale;
   links: readonly Link[];
+  /** One line of links, named by kind, with the email address written out. */
+  compact?: boolean;
 }
 
-const { locale, links } = Astro.props;
+const { locale, links, compact = false } = Astro.props;
 const ui = uiFor(locale);
 ---
 
+{
+  compact && (
+    <ul class="inline-list">
+      {links.map((link) => (
+        <li>
+          <a href={link.url} rel={link.kind === 'email' ? undefined : 'me'} translate="no">
+            {link.kind === 'email' ? linkText(link) : ui.contact.kinds[link.kind]}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+{
+  !compact && (
 <dl class="links">
   {
     links.map((link) => (
@@ -26,6 +44,8 @@ const ui = uiFor(locale);
     ))
   }
 </dl>
+  )
+}
 
 <style>
   .links {
@@ -39,7 +59,12 @@ const ui = uiFor(locale);
     font-size: var(--text-xl);
     font-weight: var(--weight-strong);
     line-height: 1.25;
-    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 40rem) {
+    dd {
+      font-size: 1.25rem;
+    }
   }
 
   a {

@@ -4,10 +4,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatMonthYearLong } from '../../lib/dates.ts';
 import { type Locale, routes, uiFor } from '../../lib/i18n/index.ts';
 import { currentPosition } from '../../lib/positions.ts';
-import { templateParts } from '../../lib/template.ts';
+import { fillTemplate, templateParts } from '../../lib/template.ts';
 import CvLink from '../CvLink.astro';
 import Diff from '../Diff.astro';
 import DiffLine from '../DiffLine.astro';
+import LinkList from '../LinkList.astro';
 
 interface Props {
   locale: Locale;
@@ -15,24 +16,42 @@ interface Props {
 
 const { locale } = Astro.props;
 const ui = uiFor(locale);
-const [profile, experience] = await Promise.all([content.profile(locale), content.experience(locale)]);
+const [profile, experience, education, links] = await Promise.all([
+  content.profile(locale),
+  content.experience(locale),
+  content.education(locale),
+  content.links(),
+]);
 const current = currentPosition(experience.map(({ data }) => data));
+const degree = education[0]?.data;
+// Facts only, as the CV states them: current role and employer, then the degree.
+const description =
+  current && degree
+    ? fillTemplate(ui.home.description, {
+        role: current.role,
+        org: current.organization,
+        program: degree.program,
+        institution: degree.institution,
+      })
+    : profile?.headline;
+const direct = links.filter((link) => link.kind === 'email' || link.kind === 'linkedin');
 // The CV subtitle reads "Degree | University"; each half gets its own line.
 const headline = profile?.headline.split(' | ') ?? [];
 ---
 
-<BaseLayout locale={locale} page={{ route: 'home' }} {...profile && { description: profile.headline }}>
-  <Diff hunk={ui.home.hunk}>
+<BaseLayout
+  locale={locale}
+  page={{ route: 'home' }}
+  {...profile && { title: profile.name }}
+  {...description && { description }}
+>
+  <Diff>
     <DiffLine op="context" locale={locale}>
       <h1 class="name">{profile?.name ?? ui.site.name}</h1>
     </DiffLine>
-    {
-      current && (
-        <DiffLine op="removed" locale={locale}>
-          <span class="tagline">{current.role}</span>
-        </DiffLine>
-      )
-    }
+    <DiffLine op="removed" locale={locale}>
+      <span class="tagline">{ui.home.generic}</span>
+    </DiffLine>
     <DiffLine op="added" locale={locale}>
       <span class="tagline">{profile?.tagline ?? ui.home.taglinePlaceholder}</span>
     </DiffLine>
@@ -78,6 +97,13 @@ const headline = profile?.headline.split(' | ') ?? [];
       <li><CvLink locale={locale} class="action" /></li>
       <li><a href={routes.experience[locale]}>{ui.home.seeExperience}</a></li>
     </ul>
+    {
+      direct.length > 0 && (
+        <nav aria-label={ui.home.reach} class="reach">
+          <LinkList locale={locale} links={direct} compact />
+        </nav>
+      )
+    }
     {profile && <p class="summary">{profile.summary}</p>}
   </div>
 </BaseLayout>
@@ -124,13 +150,7 @@ const headline = profile?.headline.split(' | ') ?? [];
 
   @media (max-width: 40rem) {
     .after {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
       padding-inline-start: calc(var(--space-4) + var(--space-2));
-    }
-
-    .after > * {
-      grid-column: 1;
     }
 
     .headline {
