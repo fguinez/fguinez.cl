@@ -182,11 +182,7 @@ const { rows, slots } = dipLayout(pins.length);
     grid-row: 8;
   }
 
-  /*
-   * The label's first line sits on the lead's axis; the detail line hangs
-   * below it. Equal outer rows keep that line centred whether or not a pin
-   * has a detail.
-   */
+  /* Equal 1fr outer rows keep the first line on the lead's axis, with or without a detail. */
   .label {
     display: grid;
     grid-template-rows: 1fr auto 1fr;
