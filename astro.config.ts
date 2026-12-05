@@ -3,6 +3,9 @@ import { fileURLToPath } from 'node:url';
 import sitemap from '@astrojs/sitemap';
 import type { AstroIntegration } from 'astro';
 import { defineConfig } from 'astro/config';
+import { sitemapLinks } from './src/lib/sitemap.ts';
+
+const site = 'https://fguinez.cl';
 
 /**
  * Cloudflare serves the nearest `404.html` up the path, so `/en/x` needs
@@ -20,7 +23,7 @@ const localized404: AstroIntegration = {
 };
 
 export default defineConfig({
-  site: 'https://fguinez.cl',
+  site,
   output: 'static',
   trailingSlash: 'always',
   build: {
@@ -35,8 +38,9 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      i18n: { defaultLocale: 'es', locales: { es: 'es-CL', en: 'en' } },
       filter: (page) => !page.endsWith('/404/'),
+      // Same hreflang links as each page's `<head>`, including localized slugs.
+      serialize: (item) => ({ ...item, links: sitemapLinks(item.url, new URL(site)) }),
     }),
     localized404,
   ],

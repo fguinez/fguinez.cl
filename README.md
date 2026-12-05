@@ -70,7 +70,7 @@ For a project on its own subdomain, see [docs/subdomains.md](docs/subdomains.md)
 ## Add a locale
 
 1. Add it to `locales`, `languageTags`, `ogLocales` and `nativeNames` in `src/lib/i18n/locales.ts`
-   and to `i18n` and the sitemap in `astro.config.ts`.
+   and to `i18n` in `astro.config.ts` (the sitemap takes its alternates from `routes.ts`).
 2. Add a dictionary in `src/lib/i18n/ui/` and register it in `src/lib/i18n/index.ts`.
 3. Add its paths to `src/lib/i18n/routes.ts` and its pages under `src/pages/<locale>/`.
 4. Add its content files and a `404.astro`, then extend `tests/e2e/pages.ts`.

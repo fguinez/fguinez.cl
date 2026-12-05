@@ -60,6 +60,18 @@ export function ogImagePath(page: Page, locale: Locale): string {
   return `/og/${ogCard(page)}-${locale}.png`;
 }
 
+/** One link per language plus `x-default`, shared by `<head>` and the sitemap. */
+export function alternateLinks(page: Exclude<Page, { route: 'notFound' }>, site: URL): AlternateLink[] {
+  const absolute = (path: string) => new URL(path, site).href;
+  return [
+    ...locales.map((other) => ({
+      hreflang: languageTags[other],
+      href: absolute(localizedPath(page, other)),
+    })),
+    { hreflang: 'x-default', href: absolute(localizedPath(page, defaultLocale)) },
+  ];
+}
+
 /** Builds every `<head>` value for a page from its language-independent identity. */
 export function buildMeta(input: MetaInput): Meta {
   const { site, siteName, locale, page, description, imageAlt } = input;
@@ -88,15 +100,8 @@ export function buildMeta(input: MetaInput): Meta {
     };
   }
 
-  const absolute = (path: string) => new URL(path, site).href;
-  const canonical = absolute(localizedPath(page, locale));
-  const alternates: AlternateLink[] = [
-    ...locales.map((other) => ({
-      hreflang: languageTags[other],
-      href: absolute(localizedPath(page, other)),
-    })),
-    { hreflang: 'x-default', href: absolute(localizedPath(page, defaultLocale)) },
-  ];
+  const canonical = new URL(localizedPath(page, locale), site).href;
+  const alternates = alternateLinks(page, site);
 
   return {
     title,
