@@ -7,6 +7,8 @@ set -euo pipefail
 base="${1:-https://fguinez.cl}"
 attempts="${SMOKE_ATTEMPTS:-10}"
 delay="${SMOKE_DELAY:-30}"
+# A rollback may serve a version built before the permanent redirects (docs/adr/0017).
+redirect_status="${SMOKE_REDIRECT_STATUS:-301}"
 
 status() { curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "$1"; }
 
@@ -14,6 +16,7 @@ check() {
   [[ "$(status "$base/")" == 200 ]] || { echo "GET / is not 200"; return 1; }
   [[ "$(status "$base/en/")" == 200 ]] || { echo "GET /en/ is not 200"; return 1; }
   [[ "$(status "$base/smoke-test-missing-page/")" == 404 ]] || { echo "unknown path is not 404"; return 1; }
+  [[ "$(status "$base/en")" =~ ^($redirect_status)$ ]] || { echo "GET /en is not a $redirect_status redirect"; return 1; }
   local headers
   headers="$(curl -sS -D - -o /dev/null --max-time 15 "$base/")"
   grep -qi '^content-security-policy:' <<<"$headers" || { echo "missing Content-Security-Policy"; return 1; }

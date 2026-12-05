@@ -68,3 +68,5 @@ jobs:
         run: pnpm exec wrangler rollback ${VERSION_ID:+"$VERSION_ID"} --message "$REASON" --yes
       - if: steps.gate.outputs.enabled == 'true'
         run: bash scripts/smoke.sh https://fguinez.cl
+        env:
+          SMOKE_REDIRECT_STATUS: "301|307"

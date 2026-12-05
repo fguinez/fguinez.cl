@@ -61,6 +61,25 @@ test('the 404 pages do not answer 200 at their own URLs', async ({ request }) =>
   }
 });
 
+test('slash-less and index.html URLs redirect permanently to the slash form', async ({ request }) => {
+  for (const { path } of pages.filter((p) => !p.name.startsWith('not-found'))) {
+    const sources = path === '/' ? ['/index.html'] : [path.slice(0, -1), `${path}index.html`];
+    for (const source of sources) {
+      const response = await request.get(source, { maxRedirects: 0 });
+
+      expect(response.status(), source).toBe(301);
+      expect(new URL(response.headers()['location'] ?? '', 'http://x').pathname, source).toBe(path);
+    }
+  }
+});
+
+test('the sitemap dates every page and declares only the hreflang namespace', async ({ request }) => {
+  const xml = await (await request.get('/sitemap-0.xml')).text();
+
+  expect(xml.match(/<lastmod>/g)?.length).toBe(xml.match(/<url>/g)?.length);
+  expect(xml.match(/xmlns:\w+/g)).toEqual(['xmlns:xhtml']);
+});
+
 test('/favicon.ico exists for clients that ignore <link rel=icon>', async ({ request }) => {
   const response = await request.get('/favicon.ico');
 
