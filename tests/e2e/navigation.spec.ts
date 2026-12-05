@@ -1,0 +1,77 @@
+import { existsSync } from 'node:fs';
+import { expect, test } from '@playwright/test';
+import { pages } from './pages.ts';
+
+for (const { name, path, lang } of pages.filter((p) => !p.name.startsWith('not-found'))) {
+  test(`${name} renders in its language with alternates`, async ({ page }) => {
+    const response = await page.goto(path);
+
+    expect(response?.status()).toBe(200);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('link[rel="alternate"][hreflang="es-CL"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveCount(1);
+  });
+}
+
+test('language switcher keeps the reader on the same page', async ({ page }) => {
+  await page.goto('/experiencia/');
+
+  await page.getByRole('link', { name: 'English' }).click();
+
+  await expect(page).toHaveURL('/en/experience/');
+  await page.getByRole('link', { name: 'Español' }).click();
+  await expect(page).toHaveURL('/experiencia/');
+});
+
+for (const locale of ['es', 'en'] as const) {
+  test(`CV link points to the ${locale} PDF`, async ({ page, request }) => {
+    const pdf = `/cv/francisco-guinez-cv-${locale}.pdf`;
+    await page.goto(locale === 'es' ? '/experiencia/' : '/en/experience/');
+
+    const link = page.locator(`a[href="${pdf}"]`);
+
+    await expect(link).toHaveAttribute('download', '');
+    test.skip(!existsSync(`public${pdf}`), 'The CV PDFs have not been added yet');
+    const response = await request.get(pdf);
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('application/pdf');
+  });
+}
+
+test('unknown paths answer 404 with a page in the right language', async ({ page }) => {
+  const es = await page.goto('/no-existe/');
+  expect(es?.status()).toBe(404);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es-CL');
+
+  const en = await page.goto('/en/does-not-exist/');
+  expect(en?.status()).toBe(404);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+});
+
+test('responses carry the security headers', async ({ request }) => {
+  const response = await request.get('/');
+  const headers = response.headers();
+
+  expect(headers['content-security-policy']).toContain("default-src 'none'");
+  expect(headers['content-security-policy']).not.toContain('unsafe-inline');
+  expect(headers['strict-transport-security']).toBe('max-age=63072000; includeSubDomains; preload');
+  expect(headers['x-content-type-options']).toBe('nosniff');
+  expect(headers['cross-origin-opener-policy']).toBe('same-origin');
+});
+
+test('pages work without JavaScript errors', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  page.on('pageerror', (error) => errors.push(error.message));
+
+  for (const { path } of pages.filter((p) => !p.name.startsWith('not-found'))) {
+    await page.goto(path);
+  }
+
+  expect(errors).toEqual([]);
+});
