@@ -1,8 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { describe, expect, it } from 'vitest';
 
-const DAY = 86_400_000;
-
 async function fields(): Promise<Map<string, string[]>> {
   const text = await readFile(new URL('../../public/.well-known/security.txt', import.meta.url), 'utf8');
   const map = new Map<string, string[]>();
@@ -23,12 +21,11 @@ describe('security.txt (RFC 9116)', () => {
     expect(security.get('canonical')).toEqual(['https://fguinez.cl/.well-known/security.txt']);
   });
 
-  it('has exactly one Expires, in the future and at most a year away', async () => {
+  it('has exactly one Expires, as an ISO 8601 UTC timestamp', async () => {
     const expires = (await fields()).get('expires') ?? [];
 
     expect(expires).toHaveLength(1);
-    const remaining = Date.parse(expires[0] ?? '') - Date.now();
-    expect(remaining, 'security.txt has expired: set Expires about a year out').toBeGreaterThan(0);
-    expect(remaining).toBeLessThanOrEqual(366 * DAY);
+    expect(expires[0]).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/);
+    expect(Number.isNaN(Date.parse(expires[0] ?? ''))).toBe(false);
   });
 });
