@@ -10,10 +10,17 @@ interface Props {
 
 const { locale } = Astro.props;
 const ui = uiFor(locale);
-const links = await content.links();
+const [profile, links] = await Promise.all([content.profile(locale), content.links()]);
+const description =
+  profile && links.length > 0
+    ? ui.contact.describe(
+        profile.name,
+        links.map((link) => ui.links[link.kind]),
+      )
+    : undefined;
 ---
 
-<BaseLayout locale={locale} page={{ route: 'contact' }} title={ui.contact.title}>
+<BaseLayout locale={locale} page={{ route: 'contact' }} title={ui.contact.title} description={description}>
   <h1 class="heading">{ui.contact.title}</h1>
   {
     links.length > 0 && (

@@ -37,6 +37,8 @@ export interface UiDictionary {
   };
   experience: {
     title: string;
+    /** The page description, naming the person whose CV it is. */
+    describe: (name: string) => string;
     work: string;
     extracurricular: string;
     research: string;
@@ -72,6 +74,8 @@ export interface UiDictionary {
   };
   contact: {
     title: string;
+    /** The page description: the person and the names of the listed channels. */
+    describe: (name: string, channels: readonly string[]) => string;
   };
   notFound: {
     title: string;

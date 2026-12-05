@@ -11,7 +11,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const ui = uiFor(locale);
-const [experience, education, research, skills] = await Promise.all([
+const [profile, experience, education, research, skills] = await Promise.all([
+  content.profile(locale),
   content.experience(locale),
   content.education(locale),
   content.research(locale),
@@ -24,7 +25,12 @@ const studies = education.map(({ data }) => ({ ...data, title: data.program, pla
 const papers = research.map(({ data }) => data);
 ---
 
-<BaseLayout locale={locale} page={{ route: 'experience' }} title={ui.experience.title}>
+<BaseLayout
+  locale={locale}
+  page={{ route: 'experience' }}
+  title={ui.experience.title}
+  description={profile ? ui.experience.describe(profile.name) : undefined}
+>
   <div class="intro">
     <h1>{ui.experience.title}</h1>
     <CvLink locale={locale} />

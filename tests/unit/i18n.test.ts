@@ -84,6 +84,21 @@ describe('dictionary phrases', () => {
 
 describe('page description', () => {
   it.each([
+    ['es', 'Experiencia laboral, educación, investigación y habilidades de Ada.'],
+    ['en', 'Work experience, education, research and skills of Ada.'],
+  ] as const)('describes the experience page in %s', (locale, expected) => {
+    expect(uiFor(locale).experience.describe('Ada')).toBe(expected);
+  });
+
+  it.each([
+    ['es', ['Correo'], 'Contacto de Ada: Correo.'],
+    ['es', ['Correo', 'GitHub', 'LinkedIn'], 'Contacto de Ada: Correo, GitHub y LinkedIn.'],
+    ['en', ['Email', 'GitHub'], 'How to reach Ada: Email and GitHub.'],
+  ] as const)('lists the contact channels in %s: %j', (locale, channels, expected) => {
+    expect(uiFor(locale).contact.describe('Ada', channels)).toBe(expected);
+  });
+
+  it.each([
     ['es', 'Rol en Org. Programa, Universidad.'],
     ['en', 'Rol at Org. Programa, Universidad.'],
   ] as const)('reads as one factual sentence in %s', (locale, expected) => {
