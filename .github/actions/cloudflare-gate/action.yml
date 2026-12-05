@@ -1,8 +1,9 @@
 name: Cloudflare gate
 description: >
-  Reports whether Cloudflare credentials are configured, so deploy jobs skip
-  cleanly, with a notice, until the secrets exist. Call it from the job that
-  declares the deploy environment, so it sees that environment's token.
+  Reports whether Cloudflare credentials are configured. Preview jobs skip with
+  a notice until the secrets exist; with `required: 'true'` (production) a missing
+  secret fails the job instead. Call it from the job that declares the deploy
+  environment, so it sees that environment's token.
 inputs:
   api-token:
     description: CLOUDFLARE_API_TOKEN secret.
@@ -10,6 +11,10 @@ inputs:
   account-id:
     description: CLOUDFLARE_ACCOUNT_ID secret.
     required: false
+  required:
+    description: "'true' fails the job when a secret is missing instead of skipping."
+    required: false
+    default: "false"
 outputs:
   enabled:
     description: "'true' when both secrets are set."
@@ -22,9 +27,13 @@ runs:
       env:
         API_TOKEN: ${{ inputs.api-token }}
         ACCOUNT_ID: ${{ inputs.account-id }}
+        REQUIRED: ${{ inputs.required }}
       run: |
         if [[ -n "$API_TOKEN" && -n "$ACCOUNT_ID" ]]; then
           echo "enabled=true" >> "$GITHUB_OUTPUT"
+        elif [[ "$REQUIRED" == true ]]; then
+          echo "::error title=Cloudflare credentials missing::CLOUDFLARE_API_TOKEN (secret of this job's environment, passed by the caller) or CLOUDFLARE_ACCOUNT_ID (repository secret) is empty (see README.md#deploy)."
+          exit 1
         else
           echo "enabled=false" >> "$GITHUB_OUTPUT"
           echo "::notice title=Cloudflare deploy skipped::Set CLOUDFLARE_API_TOKEN as a secret of this job's environment and CLOUDFLARE_ACCOUNT_ID as a repository secret to enable deploys (see README.md#deploy)."

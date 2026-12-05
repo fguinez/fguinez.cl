@@ -16,8 +16,9 @@
   Callers still pass `CLOUDFLARE_API_TOKEN` by name: a declared secret the caller does not pass
   resolves to an empty string, even inside an environment job, and the environment's value only
   reaches the called job when it is passed.
-- Deploy jobs must skip, not fail, when Cloudflare secrets are missing: run the `cloudflare-gate`
-  action as a step of the environment job and guard the later steps with its output.
+- Run the `cloudflare-gate` action as a step of the environment job and guard the later steps with
+  its output. Production jobs (`deploy.yml`, `rollback.yml`) pass `required: "true"` so a missing
+  secret fails the run; only preview jobs skip with a notice (fork PRs get no secrets).
 - The Playwright container tag in `ci.yml` and `visual-baselines.yml` must match `@playwright/test`;
   bump it in the Dependabot PR that updates the package.
 - Biome formats workflow YAML too: run `pnpm format` before committing.
