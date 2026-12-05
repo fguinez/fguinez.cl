@@ -21,4 +21,7 @@
   secret fails the run; only preview jobs skip with a notice (fork PRs get no secrets).
 - The Playwright container tag in `ci.yml` and `visual-baselines.yml` must match `@playwright/test`;
   bump it in the Dependabot PR that updates the package.
+- zizmor (`zizmor.yml`) audits every workflow and reports to code scanning; its settings live in
+  `.github/zizmor.yml`. Fix a finding or suppress it with a `# zizmor: ignore[<audit>]` comment
+  that says why.
 - Biome formats workflow YAML too: run `pnpm format` before committing.
