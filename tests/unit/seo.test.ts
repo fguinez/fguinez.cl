@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildMeta, type MetaInput } from '../../src/lib/seo.ts';
+import { buildMeta, type MetaInput, ogImagePath } from '../../src/lib/seo.ts';
 
 const base: MetaInput = {
   site: new URL('https://fguinez.cl'),
@@ -56,5 +56,35 @@ describe('buildMeta', () => {
     expect(meta.canonical).toBeUndefined();
     expect(meta.alternates).toEqual([]);
     expect(meta.openGraph.url).toBeUndefined();
+  });
+});
+
+describe('ogImagePath', () => {
+  it.each([
+    [{ route: 'home' } as const, 'es', '/og/es-home.png'],
+    [{ route: 'experience' } as const, 'en', '/og/en-experience.png'],
+    [{ route: 'project', slug: 'atlas' } as const, 'en', '/og/en-projects.png'],
+    [{ route: 'notFound' } as const, 'es', '/og/es-home.png'],
+  ])('%j in %s uses %s', (page, locale, expected) => {
+    expect(ogImagePath(page, locale as 'es' | 'en')).toBe(expected);
+  });
+});
+
+describe('buildMeta Open Graph image', () => {
+  it('points at the absolute 1200 × 630 image of the page, described by its title', () => {
+    const { image } = buildMeta(base).openGraph;
+
+    expect(image).toEqual({
+      url: 'https://fguinez.cl/og/en-experience.png',
+      width: 1200,
+      height: 630,
+      alt: 'Experience · fguinez.cl',
+    });
+  });
+
+  it('gives the 404 page the home image', () => {
+    const meta = buildMeta({ ...base, page: { route: 'notFound' } });
+
+    expect(meta.openGraph.image.url).toBe('https://fguinez.cl/og/en-home.png');
   });
 });

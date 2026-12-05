@@ -1,5 +1,5 @@
 import { defaultLocale, type Locale, languageTags, locales } from './i18n/locales.ts';
-import { localizedPath, type Page } from './i18n/routes.ts';
+import { localizedPath, type Page, type RouteKey } from './i18n/routes.ts';
 
 export interface MetaInput {
   /** Absolute origin of the production site, e.g. `https://fguinez.cl`. */
@@ -15,6 +15,23 @@ export interface MetaInput {
 export interface AlternateLink {
   hreflang: string;
   href: string;
+}
+
+export interface OgImage {
+  url: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
+/** Open Graph images are 1200 × 630, the size every major preview crops to. */
+export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
+
+/** One image per page and locale; a project shares its section's, the 404 the home page's. */
+export function ogImagePath(page: Page, locale: Locale): string {
+  const key: RouteKey =
+    page.route === 'project' ? 'projects' : page.route === 'notFound' ? 'home' : page.route;
+  return `/og/${locale}-${key}.png`;
 }
 
 export interface Meta {
@@ -33,6 +50,7 @@ export interface Meta {
     locale: string;
     alternateLocales: string[];
     url?: string;
+    image: OgImage;
   };
 }
 
@@ -44,6 +62,11 @@ export function buildMeta(input: MetaInput): Meta {
   const alternateLocales = locales
     .filter((other) => other !== locale)
     .map((other) => languageTags[other].replace('-', '_'));
+  const image: OgImage = {
+    url: new URL(ogImagePath(page, locale), site).href,
+    ...OG_IMAGE_SIZE,
+    alt: title,
+  };
 
   if (page.route === 'notFound') {
     return {
@@ -59,6 +82,7 @@ export function buildMeta(input: MetaInput): Meta {
         description,
         locale: ogLocale,
         alternateLocales,
+        image,
       },
     };
   }
@@ -87,6 +111,7 @@ export function buildMeta(input: MetaInput): Meta {
       locale: ogLocale,
       alternateLocales,
       url: canonical,
+      image,
     },
   };
 }
