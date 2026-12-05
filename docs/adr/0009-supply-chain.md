@@ -19,7 +19,8 @@ package runs with some access.
 - CodeQL (JavaScript/TypeScript and Actions), dependency review on pull requests,
   secret scanning with push protection, and OpenSSF Scorecard run continuously.
 - Releases carry an SPDX SBOM from `pnpm sbom` and Sigstore-signed build provenance
-  and SBOM attestations from `actions/attest`.
+  and SBOM attestations from `actions/attest`, attached as `.sigstore.json` bundles
+  so they verify without the GitHub attestations API.
 
 ## Alternatives
 
