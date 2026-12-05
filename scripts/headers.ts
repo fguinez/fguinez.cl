@@ -55,6 +55,8 @@ export function buildCsp({ scripts, styles }: InlineHashes): string {
     'form-action': ["'none'"],
     'frame-ancestors': ["'none'"],
     'object-src': ["'none'"],
+    'require-trusted-types-for': ["'script'"],
+    'trusted-types': ["'none'"],
     'upgrade-insecure-requests': [],
   };
   return Object.entries(directives)
