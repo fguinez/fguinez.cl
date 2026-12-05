@@ -6,7 +6,7 @@ on:
   workflow_call:
     secrets:
       CLOUDFLARE_API_TOKEN:
-        description: Not passed by callers; the job reads the `preview` environment secret.
+        description: Pass it by name; the `preview` environment of the job supplies the value.
         required: false
       CLOUDFLARE_ACCOUNT_ID:
         required: false

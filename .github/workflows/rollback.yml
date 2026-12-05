@@ -20,7 +20,7 @@ on:
         type: string
     secrets:
       CLOUDFLARE_API_TOKEN:
-        description: Not passed by callers; the job reads the `production` environment secret.
+        description: Pass it by name; the `production` environment of the job supplies the value.
         required: false
       CLOUDFLARE_ACCOUNT_ID:
         required: false

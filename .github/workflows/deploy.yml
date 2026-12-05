@@ -6,7 +6,7 @@ on:
   workflow_call:
     secrets:
       CLOUDFLARE_API_TOKEN:
-        description: Not passed by callers; the job reads the `production` environment secret.
+        description: Pass it by name; the `production` environment of the job supplies the value.
         required: false
       CLOUDFLARE_ACCOUNT_ID:
         required: false
@@ -77,6 +77,7 @@ jobs:
     uses: ./.github/workflows/rollback.yml
     with:
       reason: Smoke test failed after deploying ${{ github.sha }}
-    # The token comes from the `production` environment inside rollback.yml.
+    # Passed by name; the `production` environment inside rollback.yml supplies the value.
     secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
