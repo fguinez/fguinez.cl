@@ -18,6 +18,9 @@ package runs with some access.
 - pnpm denies dependency install scripts ([0002](0002-pnpm.md)).
 - CodeQL (JavaScript/TypeScript and Actions), dependency review on pull requests,
   secret scanning with push protection, and OpenSSF Scorecard run continuously.
+  zizmor audits the workflows and OSV-Scanner checks `pnpm-lock.yaml` against the
+  OSV database; both upload SARIF to code scanning, on pull requests, on `main`
+  and weekly.
 - Releases carry an SPDX SBOM from `pnpm sbom` and Sigstore-signed build provenance
   and SBOM attestations from `actions/attest`, attached as `.sigstore.json` bundles
   so they verify without the GitHub attestations API.
