@@ -1,11 +1,10 @@
 ---
 import { content } from '../../content/repository.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { earliestYear } from '../../lib/dates.ts';
+import { splitEmphasis } from '../../lib/emphasis.ts';
 import { cvPath, type Locale, routes, uiFor } from '../../lib/i18n/index.ts';
 import { linkHandle } from '../../lib/links.ts';
 import { currentPosition } from '../../lib/profile.ts';
-import { cvSize } from '../cv-file.ts';
 import Pinout, { type Pin } from '../Pinout.astro';
 
 interface Props {
@@ -14,34 +13,26 @@ interface Props {
 
 const { locale } = Astro.props;
 const ui = uiFor(locale);
-const [profile, experience, projects, links, cvFileSize] = await Promise.all([
+const [profile, experience, projects, links] = await Promise.all([
   content.profile(locale),
   content.experience(locale),
   content.projects(locale),
   content.links(),
-  cvSize(locale),
 ]);
-const work = experience.filter(({ data }) => data.kind === 'work');
-const since = earliestYear(work.map(({ data }) => data.start));
 const role = currentPosition(experience.map(({ data }) => data));
 
 const pins: Pin[] = [
-  {
-    label: ui.nav.experience,
-    href: routes.experience[locale],
-    detail: since === undefined ? ui.experience.title : ui.home.rolesSince(work.length, since),
-  },
+  { label: ui.nav.experience, href: routes.experience[locale] },
   ...(projects.length > 0
     ? [{ label: ui.nav.projects, href: routes.projects[locale], detail: ui.home.projectCount(projects.length) }]
     : []),
   {
     label: ui.experience.downloadCv,
     href: cvPath(locale),
-    detail: ui.home.cvFile(cvFileSize),
     download: true,
     type: 'application/pdf',
   },
-  { label: ui.nav.contact, href: routes.contact[locale], detail: ui.home.contactPin },
+  { label: ui.nav.contact, href: routes.contact[locale] },
   ...links.map((link) => ({
     label: link.label ?? ui.links[link.kind],
     href: link.url,
@@ -70,7 +61,13 @@ const pins: Pin[] = [
         )
       }
       {profile && <p class="headline">{profile.headline}</p>}
-      {profile && <p class="summary">{profile.summary}</p>}
+      {
+        profile && (
+          <p class="summary">
+            {splitEmphasis(profile.summary).map((run) => (run.emphasis ? <em>{run.text}</em> : run.text))}
+          </p>
+        )
+      }
     </div>
     <Pinout locale={locale} pins={pins} />
   </div>

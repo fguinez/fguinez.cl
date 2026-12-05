@@ -5,8 +5,8 @@ import { dipLayout, readingOrder } from '../lib/pinout.ts';
 export interface Pin {
   label: string;
   href: string;
-  /** One short fact about where the pin leads. */
-  detail: string;
+  /** One short fact about where the pin leads, when the label alone does not say it. */
+  detail?: string;
   download?: boolean;
   rel?: string;
   type?: string;
@@ -22,7 +22,7 @@ const ui = uiFor(locale);
 const { rows, slots } = dipLayout(pins.length);
 ---
 
-<figure class="pinout" aria-labelledby="pinout-caption">
+<figure class="pinout" aria-label={ui.home.pinoutLabel}>
   <ol class={`pins rows-${rows}`} data-marking={ui.site.name}>
       {
         readingOrder(slots).map((slot) => {
@@ -34,7 +34,7 @@ const { rows, slots } = dipLayout(pins.length);
                   <a href={pin.href} download={pin.download} rel={pin.rel} type={pin.type}>
                     {pin.label}
                   </a>
-                  <span class="detail">{pin.detail}</span>
+                  {pin.detail && <span class="detail">{pin.detail}</span>}
                 </span>
               ) : (
                 <span class="label nc">
@@ -53,7 +53,6 @@ const { rows, slots } = dipLayout(pins.length);
         })
       }
   </ol>
-  <figcaption id="pinout-caption" class="muted">{ui.home.pinoutCaption}</figcaption>
 </figure>
 
 <style>
@@ -264,12 +263,6 @@ const { rows, slots } = dipLayout(pins.length);
   /* Pin 1 is the way in: the largest label on the package. */
   .pin:first-child a {
     font-size: var(--font-size-lg);
-  }
-
-  figcaption {
-    margin-block-start: var(--space-4);
-    font-size: var(--font-size-xs);
-    text-align: center;
   }
 
   @media (min-width: 60rem) {

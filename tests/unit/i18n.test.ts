@@ -84,14 +84,13 @@ describe('uiFor', () => {
 
 describe('dictionary phrases', () => {
   it.each([
-    ['es', 1, 2019, '1 cargo desde 2019', '1 proyecto'],
-    ['es', 7, 2019, '7 cargos desde 2019', '7 proyectos'],
-    ['en', 1, 2024, '1 role since 2024', '1 project'],
-    ['en', 3, 2024, '3 roles since 2024', '3 projects'],
-  ] as const)('%s counts %i correctly', (locale, count, year, roles, projects) => {
+    ['es', 1, '1 proyecto'],
+    ['es', 7, '7 proyectos'],
+    ['en', 1, '1 project'],
+    ['en', 3, '3 projects'],
+  ] as const)('%s counts %i correctly', (locale, count, projects) => {
     const { home } = uiFor(locale);
 
-    expect(home.rolesSince(count, year)).toBe(roles);
     expect(home.projectCount(count)).toBe(projects);
   });
 

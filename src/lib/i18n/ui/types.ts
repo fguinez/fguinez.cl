@@ -16,11 +16,10 @@ export interface UiDictionary {
     describe: (role: string, organization: string, program: string, institution: string) => string;
     /** `Software Engineer en Toku`, with the employer linked by the caller. */
     roleAt: string;
-    pinoutCaption: string;
-    rolesSince: (count: number, year: number) => string;
+    /** Names the pinout for screen readers; the chip has no visible caption. */
+    pinoutLabel: string;
     projectCount: (count: number) => string;
     cvFile: (size: string) => string;
-    contactPin: string;
     /** The datasheet abbreviation for a pin with no connection. */
     ncCode: string;
     notConnected: string;
