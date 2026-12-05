@@ -7,7 +7,7 @@ stack: [Astro, TypeScript]
 status: active
 repository: https://example.com/fixture-3
 live:
-url: https://example.com/fixture-3/
+  url: https://example.com/fixture-3/
 ---
 
 Placeholder text for the project detail.

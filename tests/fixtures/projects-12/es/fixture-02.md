@@ -6,7 +6,7 @@ role: Rol de prueba
 stack: [Astro, TypeScript]
 status: archived
 live:
-subdomain: fixture-2
+  subdomain: fixture-2
 ---
 
 Texto de prueba del detalle del proyecto.
