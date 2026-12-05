@@ -1,0 +1,16 @@
+name: Content correction
+description: A fact, link or translation on the site is wrong or missing.
+labels: [content]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should it say, and what is the source?
+    validations:
+      required: true
