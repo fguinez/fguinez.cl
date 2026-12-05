@@ -107,10 +107,10 @@ h3 {
   color: var(--color-text-muted);
 }
 
-/* Dates and periods: the relief plate, reused for time. */
+/* Dates and periods: secondary to the role they qualify. */
 .period {
   margin: 0;
-  color: var(--color-time);
+  color: var(--color-text-muted);
   font-size: var(--font-size-sm);
 }
 
@@ -145,8 +145,16 @@ h3 {
 }
 
 .inline-list a {
-  display: inline-block;
-  padding-block: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+/* A standalone link gets a 44 px tall touch target. */
+.tap {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
 }
 
 /* The one call to action per page: download the CV. */

@@ -31,10 +31,10 @@ const { locale, presentLabel, items, channel } = Astro.props;
       <li id={item.id}>
         <p class="period">{item.start ? formatPeriod(item.start, item.end, locale, presentLabel) : ''}</p>
         <div class="entry">
-          <h3>{item.url && !item.place ? <a href={item.url}>{item.title}</a> : item.title}</h3>
+          <h3>{item.url && !item.place ? <a class="tap" href={item.url}>{item.title}</a> : item.title}</h3>
           {(item.place || item.location) && (
             <p class="where">
-              {item.place && (item.url ? <a href={item.url}>{item.place}</a> : item.place)}
+              {item.place && (item.url ? <a class="tap" href={item.url}>{item.place}</a> : item.place)}
               {item.place && item.location && <br />}
               {item.location && <span class="muted">{item.location}</span>}
             </p>
@@ -102,13 +102,11 @@ const { locale, presentLabel, items, channel } = Astro.props;
   }
 
   .entry ul {
+    display: grid;
+    gap: var(--space-1);
     max-width: var(--measure);
     margin: var(--space-2) 0 0;
     padding-inline-start: 1.1rem;
-  }
-
-  .entry ul li + li {
-    margin-block-start: var(--space-1);
   }
 
   @media (min-width: 48rem) {

@@ -18,7 +18,7 @@ const ui = uiFor(locale);
         <p class="period">{data.year}</p>
         <div>
           <h2>
-            <a href={localizedPath({ route: 'project', slug }, locale)}>{data.name}</a>
+            <a class="tap" href={localizedPath({ route: 'project', slug }, locale)}>{data.name}</a>
           </h2>
           <p>{data.summary}</p>
           <p class="muted">
