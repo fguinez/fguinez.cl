@@ -95,4 +95,8 @@ are listed in [docs/security.md](docs/security.md).
 
 ## License
 
-Not chosen yet; until a `LICENSE` file exists, all rights are reserved.
+The source code is under the [MIT License](LICENSE).
+
+The content is not: everything in `src/content/`, the CVs in `public/cv/`, the
+site copy and the images are © Francisco Guíñez, all rights reserved. See
+[LICENSE-CONTENT](LICENSE-CONTENT).

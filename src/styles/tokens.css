@@ -1,6 +1,6 @@
 /*
  * Design tokens: the single source for color, type, spacing and layout.
- * The site reads as a patch printed on paper (docs/adr/0013-diff-design.md):
+ * The site reads as a patch printed on paper (docs/adr/0014-diff-design.md):
  * six colors with one job each, and two faces drawn to sit together.
  */
 @font-face {

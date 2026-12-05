@@ -1,0 +1,13 @@
+Copyright (c) 2026 Francisco Guíñez. All rights reserved.
+
+The MIT License in LICENSE covers the source code of this repository only. It
+does not cover the following, which are not licensed for reuse:
+
+- everything under src/content/ (profile, experience, education, research,
+  skills, links and projects);
+- the CV files under public/cv/;
+- the site copy, including the UI text in src/lib/i18n/ui/;
+- images and logos, including public/favicon.svg.
+
+You may link to the site and quote short excerpts with attribution. Any other
+use of this content needs written permission from the copyright holder.
