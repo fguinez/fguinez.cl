@@ -9,6 +9,8 @@ export interface MetaInput {
   page: Page;
   /** Page title, suffixed with the site name; without it the site name stands alone. */
   title?: string;
+  /** The person the site is about, named in the title of every indexed page that is not about them already. */
+  person?: string | undefined;
   description: string;
   /** Text alternative of the Open Graph image. */
   imageAlt: string;
@@ -74,8 +76,10 @@ export function alternateLinks(page: Exclude<Page, { route: 'notFound' }>, site:
 
 /** Builds every `<head>` value for a page from its language-independent identity. */
 export function buildMeta(input: MetaInput): Meta {
-  const { site, siteName, locale, page, description, imageAlt } = input;
-  const title = input.title === undefined ? siteName : `${input.title} · ${siteName}`;
+  const { site, siteName, locale, page, person, description, imageAlt } = input;
+  const named = page.route !== 'notFound' && person !== undefined && person !== input.title;
+  const title =
+    input.title === undefined ? siteName : [input.title, ...(named ? [person] : []), siteName].join(' · ');
   const ogLocale = ogLocales[locale];
   const image = new URL(ogImagePath(page, locale), site).href;
   const alternateLocales = locales.filter((other) => other !== locale).map((other) => ogLocales[other]);
@@ -121,4 +125,82 @@ export function buildMeta(input: MetaInput): Meta {
       imageAlt,
     },
   };
+}
+
+/** A schema.org node, as it goes into a JSON-LD `@graph`. */
+export type JsonLdNode = Record<string, unknown>;
+
+export interface JsonLd {
+  '@context': 'https://schema.org';
+  '@graph': JsonLdNode[];
+}
+
+export interface PersonFacts {
+  name: string;
+  /** The current position; without one, `jobTitle` and `worksFor` stay out. */
+  position?: { role: string; organization: string; url?: string | undefined } | undefined;
+  education: readonly { institution: string; url?: string | undefined }[];
+  links: readonly { kind: string; url: string }[];
+}
+
+export interface StructuredDataInput {
+  site: URL;
+  siteName: string;
+  locale: Locale;
+  page: Page;
+  person?: PersonFacts | undefined;
+}
+
+/** Profiles that identify the same person; email and generic links do not. */
+const sameAsKinds = new Set(['github', 'linkedin', 'website']);
+
+function organization(type: string, name: string, url: string | undefined): JsonLdNode {
+  return { '@type': type, name, ...(url === undefined ? {} : { url }) };
+}
+
+function personNode(person: PersonFacts, site: URL, locale: Locale): JsonLdNode {
+  const { position } = person;
+  const institutions = new Map<string, string | undefined>();
+  for (const { institution, url } of person.education) {
+    if (!institutions.has(institution)) institutions.set(institution, url);
+  }
+  const alumniOf = [...institutions].map(([name, url]) => organization('EducationalOrganization', name, url));
+  const sameAs = [
+    ...new Set(person.links.filter((link) => sameAsKinds.has(link.kind)).map((link) => link.url)),
+  ];
+  return {
+    '@type': 'Person',
+    '@id': new URL('/#person', site).href,
+    name: person.name,
+    url: new URL(localizedPath({ route: 'home' }, locale), site).href,
+    ...(position === undefined
+      ? {}
+      : {
+          jobTitle: position.role,
+          worksFor: organization('Organization', position.organization, position.url),
+        }),
+    ...(alumniOf.length === 0 ? {} : { alumniOf }),
+    ...(sameAs.length === 0 ? {} : { sameAs }),
+  };
+}
+
+/** The JSON-LD of a page: the site in its language on every page, and the person on the home page. */
+export function structuredData(input: StructuredDataInput): JsonLd {
+  const { site, siteName, locale, page, person } = input;
+  const url = new URL(localizedPath({ route: 'home' }, locale), site).href;
+  const website: JsonLdNode = {
+    '@type': 'WebSite',
+    '@id': `${url}#website`,
+    name: siteName,
+    url,
+    inLanguage: languageTags[locale],
+  };
+  const graph =
+    page.route === 'home' && person !== undefined ? [website, personNode(person, site, locale)] : [website];
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
+
+/** JSON safe to place inside `<script>`: `<` is escaped, so the text can never close the element. */
+export function serializeJsonLd(data: JsonLd): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
 }

@@ -6,11 +6,13 @@ import type { Meta } from '../lib/seo.ts';
 
 interface Props {
   meta: Meta;
+  /** Serialized JSON-LD; a data block, so the CSP does not hash it and Trusted Types do not apply. */
+  jsonLd: string;
   /** Pages without `.data` text or the pinout never load B612 Mono. */
   preloadMono?: boolean;
 }
 
-const { meta, preloadMono = true } = Astro.props;
+const { meta, jsonLd, preloadMono = true } = Astro.props;
 const og = meta.openGraph;
 ---
 
@@ -42,3 +44,4 @@ const og = meta.openGraph;
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content={og.imageAlt} />
 <meta name="twitter:card" content="summary_large_image" />
+<script is:inline type="application/ld+json" set:html={jsonLd} />
