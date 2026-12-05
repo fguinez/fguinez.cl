@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.2](https://github.com/fguinez/fguinez.cl/compare/v1.0.1...v1.0.2) (2026-12-05)
+
+
+### Bug Fixes
+
+* **deps:** override @lhci/cli chrome-launcher to drop glob 7 ([#24](https://github.com/fguinez/fguinez.cl/issues/24)) ([60898fc](https://github.com/fguinez/fguinez.cl/commit/60898fc68b0310590b9f20fea5a509961d2ed094))
+
+
+### Performance Improvements
+
+* preload B612 Mono and require Trusted Types ([#27](https://github.com/fguinez/fguinez.cl/issues/27)) ([5ac6728](https://github.com/fguinez/fguinez.cl/commit/5ac6728d7043d46d5346dc9b3a8bc7a054deaad4))
+
 ## [1.0.1](https://github.com/fguinez/fguinez.cl/compare/v1.0.0...v1.0.1) (2026-12-05)
 
 
