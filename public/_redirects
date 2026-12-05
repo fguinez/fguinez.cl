@@ -1,0 +1,4 @@
+# The 404 pages exist only to be served for unknown paths; their own URLs
+# send visitors home instead of answering 200.
+/404 / 301
+/en/404 /en/ 301
