@@ -13,10 +13,11 @@ and `main` is protected, so nothing may push to it directly.
 `googleapis/release-please-action` keeps an open release PR that bumps the version
 and the changelog. Merging it tags `vX.Y.Z` and opens a draft GitHub release; the
 release workflow attaches the built site, its SBOM and their Sigstore bundles, then
-publishes it. The repository has immutable releases on, which lock a release's assets
-and tag at publication, so every asset goes on the draft first. `force-tag-creation`
-creates the tag with the draft, since GitHub otherwise tags a draft only when it is
-published and release-please would not find the previous release.
+publishes it. Immutable releases are turned on for the repository once this flow is in
+place; they lock a release's assets and tag at publication, so every asset goes on the
+draft first. `force-tag-creation` creates the tag with the draft, since GitHub
+otherwise tags a draft only when it is published and release-please would not find
+the previous release.
 Versions stay `0.x` until the site launches; a `Release-As: 1.0.0` footer cuts 1.0.0.
 
 ## Alternatives
