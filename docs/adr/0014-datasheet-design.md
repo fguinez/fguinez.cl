@@ -1,4 +1,4 @@
-# 0013. Datasheet design: pinout navigation, B612, committed Open Graph cards
+# 0014. Datasheet design: pinout navigation, B612, committed Open Graph cards
 
 - Status: accepted
 - Date: 2026-12-04
