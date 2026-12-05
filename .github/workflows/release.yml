@@ -2,7 +2,7 @@ name: Release
 
 # release-please keeps a release PR with the next SemVer version and the
 # CHANGELOG generated from Conventional Commits. Merging it tags the release;
-# this workflow then attaches the built site, its SBOM and signed provenance.
+# this workflow then attaches the built site, its SBOM and their Sigstore bundles.
 on:
   push:
     branches: [main]
@@ -53,15 +53,29 @@ jobs:
           tar --create --gzip --file "fguinez.cl-$TAG.tar.gz" --directory dist .
           pnpm sbom --sbom-format spdx --prod --out "fguinez.cl-$TAG.spdx.json"
       - name: Attest build provenance
+        id: provenance
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: fguinez.cl-${{ env.TAG }}.tar.gz
       - name: Attest SBOM
+        id: sbom
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: fguinez.cl-${{ env.TAG }}.tar.gz
           sbom-path: fguinez.cl-${{ env.TAG }}.spdx.json
+      # The Sigstore bundles go on the release too, so the assets verify without the
+      # attestations API (`gh attestation verify --bundle`) and Scorecard sees signed releases.
       - name: Attach to the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$TAG" "fguinez.cl-$TAG.tar.gz" "fguinez.cl-$TAG.spdx.json" --repo "$GITHUB_REPOSITORY"
+          PROVENANCE_BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
+          SBOM_BUNDLE: ${{ steps.sbom.outputs.bundle-path }}
+        run: |
+          cp "$PROVENANCE_BUNDLE" "fguinez.cl-$TAG.provenance.sigstore.json"
+          cp "$SBOM_BUNDLE" "fguinez.cl-$TAG.sbom.sigstore.json"
+          gh release upload "$TAG" \
+            "fguinez.cl-$TAG.tar.gz" \
+            "fguinez.cl-$TAG.spdx.json" \
+            "fguinez.cl-$TAG.provenance.sigstore.json" \
+            "fguinez.cl-$TAG.sbom.sigstore.json" \
+            --repo "$GITHUB_REPOSITORY"
