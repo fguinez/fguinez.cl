@@ -9,6 +9,8 @@
     "includes": [
       "**",
       "!pnpm-lock.yaml",
+      "!.release-please-manifest.json",
+      "!CHANGELOG.md",
       "!tests/e2e/__screenshots__",
       "!tests/fixtures",
       "!src/content/**/*.md"
