@@ -14,7 +14,6 @@ export const es = {
     describe: (role, organization, program, institution) =>
       `${role} en ${organization}. ${program}, ${institution}.`,
     roleAt: 'en',
-    taglinePlaceholder: '[marcador: frase de presentación]',
     pinoutCaption: 'Configuración de pines, vista superior',
     rolesSince: (count, year) => `${count} ${count === 1 ? 'cargo' : 'cargos'} desde ${year}`,
     projectCount: (count) => `${count} ${count === 1 ? 'proyecto' : 'proyectos'}`,
