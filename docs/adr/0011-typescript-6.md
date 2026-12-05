@@ -10,8 +10,8 @@ The repo takes the newest stable release of every tool. TypeScript 7 is out, but
 
 ## Decision
 
-Pin the newest TypeScript 6 release. Renovate is told not to propose 7.
+Pin the newest TypeScript 6 release. Dependabot is told not to propose 7.
 
 ## Consequences
 
-- Remove the Renovate rule and upgrade once `@astrojs/check` accepts TypeScript 7.
+- Remove the Dependabot `ignore` rule and upgrade once `@astrojs/check` accepts TypeScript 7.

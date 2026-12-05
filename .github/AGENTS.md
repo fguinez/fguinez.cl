@@ -11,5 +11,6 @@
 - Shared steps live in composite actions under `.github/actions/`; deploy logic in reusable
   workflows (`preview.yml`, `deploy.yml`, `rollback.yml`).
 - Deploy jobs must skip, not fail, when Cloudflare secrets are missing (`cloudflare-gate` action).
-- The Playwright container tag in `ci.yml` and `visual-baselines.yml` must match `@playwright/test`.
+- The Playwright container tag in `ci.yml` and `visual-baselines.yml` must match `@playwright/test`;
+  bump it in the Dependabot PR that updates the package.
 - Biome formats workflow YAML too: run `pnpm format` before committing.
