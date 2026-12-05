@@ -8,8 +8,7 @@ runs:
       with:
         node-version-file: .nvmrc
         cache: pnpm
+    # CI needs no Git hooks, and dependency scripts are denied anyway (docs/adr/0002-pnpm.md).
     - name: Install dependencies
       shell: bash
-      run: pnpm install --frozen-lockfile
-      env:
-        LEFTHOOK: "0"
+      run: pnpm install --frozen-lockfile --ignore-scripts

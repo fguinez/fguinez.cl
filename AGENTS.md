@@ -18,7 +18,7 @@ Dependencies point one way: `src/content/` → `src/lib/` → `src/components/` 
 Node 26, pnpm. CI runs exactly these:
 
 ```sh
-pnpm install --frozen-lockfile
+pnpm install --frozen-lockfile --ignore-scripts
 pnpm lint            # Biome
 pnpm check:agents    # each script named in AGENTS.md files exists
 pnpm check           # astro check (types)
