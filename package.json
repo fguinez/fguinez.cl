@@ -28,12 +28,11 @@
     "smoke": "bash scripts/smoke.sh",
     "prepare": "lefthook install",
     "og": "node scripts/og.ts",
-    "favicon": "node scripts/favicon.ts"
+    "favicon": "node scripts/favicon.ts",
+    "fonts": "node scripts/fonts.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",
-    "@fontsource/b612": "5.3.0",
-    "@fontsource/b612-mono": "5.3.0",
     "astro": "7.4.14"
   },
   "devDependencies": {
@@ -43,14 +42,18 @@
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@fast-check/vitest": "0.6.1",
+    "@fontsource/b612": "5.3.0",
+    "@fontsource/b612-mono": "5.3.0",
     "@lhci/cli": "0.16.1",
     "@playwright/test": "1.65.2",
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
+    "harfbuzzjs": "1.6.4",
     "lefthook": "2.3.1",
     "linkinator": "8.1.0",
     "typescript": "6.0.3",
     "vitest": "5.1.2",
+    "wawoff2": "2.0.1",
     "wrangler": "4.171.0"
   }
 }

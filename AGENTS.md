@@ -33,6 +33,7 @@ pnpm lighthouse      # needs a build; CI shards it by preset and page
 Format with `pnpm format`. Serve the build like production with `pnpm preview`.
 Render the Open Graph cards in `public/og/` with `pnpm og` and commit them ([ADR 0014](docs/adr/0014-datasheet-design.md)).
 Render `public/favicon.ico` from `public/favicon.svg` with `pnpm favicon` and commit it.
+Cut the subset, unhinted fonts in `src/assets/fonts/` with `pnpm fonts` and commit them ([ADR 0019](docs/adr/0019-subset-unhinted-fonts.md)).
 
 ## Which tests for which change
 
