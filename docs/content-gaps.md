@@ -34,7 +34,7 @@ The schemas hold one URL per entry, linked from the organization name. These CV 
 
 ## Missing from the CVs
 
-- Photo or avatar, and an Open Graph image.
+- Photo or avatar.
 - Current location for the profile (`profile.location` is empty).
 - Project write-ups: the CV names three side projects (QueVotaron, Nueva Constitución,
   Minneapolis: Violencia Policial y Racismo) with repository links only. The `projects`
