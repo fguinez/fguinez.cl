@@ -101,8 +101,9 @@ export function renderHeaders(csp: string): string {
   };
   const lines = ['/*', ...Object.entries(security).map(([name, value]) => `  ${name}: ${value}`)];
   lines.push('', '/_astro/*', '  Cache-Control: public, max-age=31536000, immutable');
-  for (const icon of ['/favicon.svg', '/favicon.ico']) {
-    lines.push('', icon, '  Cache-Control: public, max-age=86400');
+  // Unhashed names, so a day and no `immutable`: a re-rendered card or icon shows up within 24 h.
+  for (const path of ['/favicon.svg', '/favicon.ico', '/og/*']) {
+    lines.push('', path, '  Cache-Control: public, max-age=86400');
   }
   lines.push(
     '',

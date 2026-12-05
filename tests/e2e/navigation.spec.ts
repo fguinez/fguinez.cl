@@ -80,8 +80,8 @@ test('responses carry the security headers', async ({ request }) => {
   expect(headers['referrer-policy']).toBe('no-referrer');
 });
 
-test('favicons are cached for a day', async ({ request }) => {
-  for (const path of ['/favicon.svg', '/favicon.ico']) {
+test('favicons and Open Graph cards are cached for a day', async ({ request }) => {
+  for (const path of ['/favicon.svg', '/favicon.ico', '/og/home-es.png']) {
     const response = await request.get(path);
 
     expect(response.status()).toBe(200);
