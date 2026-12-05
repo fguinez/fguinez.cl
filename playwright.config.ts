@@ -1,6 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const port = 4321;
+/**
+ * A port of its own, so a dev server on Astro's default 4321 is never mistaken
+ * for the production-like build. Override with E2E_PORT.
+ */
+const port = Number(process.env['E2E_PORT'] ?? 8788);
 const isCI = Boolean(process.env['CI']);
 
 /**
@@ -37,9 +41,10 @@ export default defineConfig({
   ],
   // `wrangler dev` serves `dist/` like production: `_headers`, 404 pages, redirects.
   webServer: {
-    command: 'pnpm preview',
+    command: `pnpm exec wrangler dev --port ${port}`,
     url: `http://localhost:${port}`,
-    reuseExistingServer: !isCI,
+    // Never test a server this config did not start: it may not be `wrangler dev`.
+    reuseExistingServer: false,
     env: { WRANGLER_SEND_METRICS: 'false' },
   },
 });

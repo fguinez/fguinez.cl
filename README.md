@@ -56,6 +56,7 @@ pnpm preview      # serves dist/ with wrangler, like production
 | `pnpm lighthouse`    | Lighthouse CI: performance ≥ 95, accessibility 100, best practices ≥ 95, SEO 100 |
 
 `check:links`, `check:budget`, `test:e2e` and `lighthouse` need a build first.
+`test:e2e` starts its own `wrangler dev` on port 8788 (set `E2E_PORT` to change it) and fails if that port is taken.
 Visual regression tests run in CI; see [CONTRIBUTING.md](CONTRIBUTING.md#visual-baselines).
 
 ## Add a project
