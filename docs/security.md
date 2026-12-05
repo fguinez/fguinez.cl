@@ -60,7 +60,7 @@ HTTPS, permanently. Read [subdomains.md](subdomains.md) before adding one.
 
 ## Git and GitHub
 
-- Secret scanning with push protection, Dependabot alerts and private vulnerability reporting are on.
+- Secret scanning with push protection, Dependabot alerts and security updates, and private vulnerability reporting are on.
 - SSH access to GitHub should use OpenSSH 10 or newer, whose default key exchange
   is the hybrid post-quantum `mlkem768x25519-sha256`.
 - Commit signing (SSH `ed25519`) is planned; once set up, the `main` ruleset will require signed commits.
