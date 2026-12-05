@@ -12,6 +12,7 @@ Dependencies point one way: `src/content/` → `src/lib/` → `src/components/` 
 - `src/lib/`: pure, framework-free TypeScript. No Astro imports. Full unit coverage.
 - `src/components/views/`: one view per page. `src/pages/`: routing only, one line of markup.
 - Styles: tokens in `src/styles/tokens.css` are the single source; components use only custom properties.
+- Design: railway timetable ([ADR 0013](docs/adr/0013-railway-timetable-design.md)); yellow means "you are here" only.
 
 ## Commands
 
@@ -31,6 +32,7 @@ pnpm lighthouse      # needs a build
 ```
 
 Format with `pnpm format`. Serve the build like production with `pnpm preview`.
+After changing page titles or the look of the Open Graph images, run `pnpm og` and commit `public/og/`.
 
 ## Which tests for which change
 
