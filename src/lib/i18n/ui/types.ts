@@ -14,7 +14,7 @@ export interface UiDictionary {
   home: {
     /** The page description: current role and employer, then the degree. */
     describe: (role: string, organization: string, program: string, institution: string) => string;
-    /** `Software Engineer en Toku`, with the employer linked by the caller. */
+    /** The word between role and organization (`<role> en <organization>`); the caller links the organization. */
     roleAt: string;
     pinoutCaption: string;
     rolesSince: (count: number, year: number) => string;
