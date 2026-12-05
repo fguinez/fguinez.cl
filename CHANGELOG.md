@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/fguinez/fguinez.cl/compare/v1.0.0...v1.0.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* **home:** align pinout labels with their leads ([#14](https://github.com/fguinez/fguinez.cl/issues/14)) ([fdb6abc](https://github.com/fguinez/fguinez.cl/commit/fdb6abc5edbe123f0495dfa91616a51508d47c49))
+
 ## 1.0.0 (2026-12-05)
 
 
