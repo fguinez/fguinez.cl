@@ -10,6 +10,8 @@ export interface MetaInput {
   /** Page title; the home page omits it and shows the site name alone. */
   title?: string;
   description: string;
+  /** Text alternative of the Open Graph image. */
+  imageAlt: string;
 }
 
 export interface AlternateLink {
@@ -33,14 +35,37 @@ export interface Meta {
     locale: string;
     alternateLocales: string[];
     url?: string;
+    /** Absolute URL of the 1200×630 card for this page. */
+    image: string;
+    imageAlt: string;
   };
+}
+
+/** Pages that share one Open Graph card: a project uses the projects card. */
+export type OgCard = 'home' | 'experience' | 'projects' | 'contact' | 'not-found';
+
+export function ogCard(page: Page): OgCard {
+  switch (page.route) {
+    case 'project':
+      return 'projects';
+    case 'notFound':
+      return 'not-found';
+    default:
+      return page.route;
+  }
+}
+
+/** Site-relative path of a page's Open Graph image, one per card and locale. */
+export function ogImagePath(page: Page, locale: Locale): string {
+  return `/og/${ogCard(page)}-${locale}.png`;
 }
 
 /** Builds every `<head>` value for a page from its language-independent identity. */
 export function buildMeta(input: MetaInput): Meta {
-  const { site, siteName, locale, page, description } = input;
+  const { site, siteName, locale, page, description, imageAlt } = input;
   const title = input.title === undefined ? siteName : `${input.title} · ${siteName}`;
   const ogLocale = languageTags[locale].replace('-', '_');
+  const image = new URL(ogImagePath(page, locale), site).href;
   const alternateLocales = locales
     .filter((other) => other !== locale)
     .map((other) => languageTags[other].replace('-', '_'));
@@ -59,6 +84,8 @@ export function buildMeta(input: MetaInput): Meta {
         description,
         locale: ogLocale,
         alternateLocales,
+        image,
+        imageAlt,
       },
     };
   }
@@ -87,6 +114,8 @@ export function buildMeta(input: MetaInput): Meta {
       locale: ogLocale,
       alternateLocales,
       url: canonical,
+      image,
+      imageAlt,
     },
   };
 }

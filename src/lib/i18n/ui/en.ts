@@ -10,6 +10,25 @@ export const en = {
     mainNavigation: 'Main navigation',
     languageSwitcher: 'Language',
   },
+  home: {
+    taglinePlaceholder: '[placeholder: tagline]',
+    pinoutCaption: 'Pin configuration, top view',
+    rolesSince: (count, year) => `${count} ${count === 1 ? 'role' : 'roles'} since ${year}`,
+    projectCount: (count) => `${count} ${count === 1 ? 'project' : 'projects'}`,
+    cvFile: (size) => `PDF, ${size}`,
+    contactPin: 'Email and profiles',
+    notConnected: 'Not connected',
+  },
+  links: {
+    email: 'Email',
+    github: 'GitHub',
+    linkedin: 'LinkedIn',
+    website: 'Website',
+    other: 'Link',
+  },
+  og: {
+    alt: (name) => `Pin diagram of an integrated circuit marked fguinez.cl, next to the name ${name}`,
+  },
   nav: {
     home: 'Home',
     experience: 'Experience',
@@ -24,10 +43,18 @@ export const en = {
     education: 'Education',
     skills: 'Skills',
     present: 'present',
-    downloadCv: 'Download CV (PDF)',
+    downloadCv: 'Download CV',
+    period: 'Period',
+    position: 'Role and organization',
+    program: 'Program and institution',
+    researchWork: 'Work',
+    details: 'Details',
+    area: 'Area',
+    undated: 'Undated',
   },
   projects: {
     title: 'Projects',
+    statusLabel: 'Status',
     status: {
       active: 'Active',
       paused: 'Paused',
@@ -45,7 +72,8 @@ export const en = {
   },
   notFound: {
     title: 'Page not found',
-    message: 'This address does not exist or has moved.',
+    heading: 'No connection',
+    message: "This address doesn't lead to any page. It may live under another name, or it never existed.",
     backHome: 'Back to home',
   },
   footer: {

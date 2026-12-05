@@ -81,3 +81,24 @@ describe('uiFor', () => {
     expect(values).not.toContain('""');
   });
 });
+
+describe('dictionary phrases', () => {
+  it.each([
+    ['es', 1, 2019, '1 cargo desde 2019', '1 proyecto'],
+    ['es', 7, 2019, '7 cargos desde 2019', '7 proyectos'],
+    ['en', 1, 2024, '1 role since 2024', '1 project'],
+    ['en', 3, 2024, '3 roles since 2024', '3 projects'],
+  ] as const)('%s counts %i correctly', (locale, count, year, roles, projects) => {
+    const { home } = uiFor(locale);
+
+    expect(home.rolesSince(count, year)).toBe(roles);
+    expect(home.projectCount(count)).toBe(projects);
+  });
+
+  it.each(locales)('names the file size and the person in %s', (locale) => {
+    const ui = uiFor(locale);
+
+    expect(ui.home.cvFile('98 kB')).toBe('PDF, 98 kB');
+    expect(ui.og.alt('Ada')).toContain('Ada');
+  });
+});

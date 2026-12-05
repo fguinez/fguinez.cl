@@ -10,6 +10,25 @@ export const es = {
     mainNavigation: 'Navegación principal',
     languageSwitcher: 'Idioma',
   },
+  home: {
+    taglinePlaceholder: '[marcador: frase de presentación]',
+    pinoutCaption: 'Configuración de pines, vista superior',
+    rolesSince: (count, year) => `${count} ${count === 1 ? 'cargo' : 'cargos'} desde ${year}`,
+    projectCount: (count) => `${count} ${count === 1 ? 'proyecto' : 'proyectos'}`,
+    cvFile: (size) => `PDF, ${size}`,
+    contactPin: 'Correo y perfiles',
+    notConnected: 'Sin conexión',
+  },
+  links: {
+    email: 'Correo',
+    github: 'GitHub',
+    linkedin: 'LinkedIn',
+    website: 'Sitio web',
+    other: 'Enlace',
+  },
+  og: {
+    alt: (name) => `Diagrama de pines de un circuito integrado rotulado fguinez.cl, junto al nombre ${name}`,
+  },
   nav: {
     home: 'Inicio',
     experience: 'Experiencia',
@@ -24,10 +43,18 @@ export const es = {
     education: 'Formación',
     skills: 'Habilidades',
     present: 'actualidad',
-    downloadCv: 'Descargar CV (PDF)',
+    downloadCv: 'Descargar CV',
+    period: 'Periodo',
+    position: 'Cargo y organización',
+    program: 'Programa e institución',
+    researchWork: 'Trabajo',
+    details: 'Detalle',
+    area: 'Área',
+    undated: 'Sin fecha',
   },
   projects: {
     title: 'Proyectos',
+    statusLabel: 'Estado',
     status: {
       active: 'Activo',
       paused: 'En pausa',
@@ -45,7 +72,9 @@ export const es = {
   },
   notFound: {
     title: 'Página no encontrada',
-    message: 'La dirección no existe o cambió de lugar.',
+    heading: 'Pin sin conexión',
+    message:
+      'Esta dirección no lleva a ninguna página. Puede que exista con otro nombre o que nunca haya existido.',
     backHome: 'Volver al inicio',
   },
   footer: {
