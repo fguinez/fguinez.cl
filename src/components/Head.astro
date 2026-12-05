@@ -6,9 +6,11 @@ import type { Meta } from '../lib/seo.ts';
 
 interface Props {
   meta: Meta;
+  /** Pages without `.data` text or the pinout never load B612 Mono. */
+  preloadMono?: boolean;
 }
 
-const { meta } = Astro.props;
+const { meta, preloadMono = true } = Astro.props;
 const og = meta.openGraph;
 ---
 
@@ -21,7 +23,7 @@ const og = meta.openGraph;
 {meta.alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
 <link rel="preload" href={b612Regular} as="font" type="font/woff2" crossorigin />
 <link rel="preload" href={b612Bold} as="font" type="font/woff2" crossorigin />
-<link rel="preload" href={b612MonoRegular} as="font" type="font/woff2" crossorigin />
+{preloadMono && <link rel="preload" href={b612MonoRegular} as="font" type="font/woff2" crossorigin />}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <meta name="color-scheme" content="light dark" />
