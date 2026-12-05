@@ -1,20 +1,49 @@
 ---
 import type { Link } from '../content/schemas.ts';
+import { type Locale, uiFor } from '../lib/i18n/index.ts';
 import { linkText } from '../lib/links.ts';
 
 interface Props {
+  locale: Locale;
   links: readonly Link[];
 }
+
+const { locale, links } = Astro.props;
+const ui = uiFor(locale);
 ---
 
-<ul class="inline-list">
+<dl class="links">
   {
-    Astro.props.links.map((link) => (
-      <li>
-        <a href={link.url} rel={link.kind === 'email' ? undefined : 'me'}>
-          {linkText(link)}
-        </a>
-      </li>
+    links.map((link) => (
+      <div class="row">
+        <dt class="gutter">{ui.contact.kinds[link.kind]}</dt>
+        <dd>
+          <a href={link.url} rel={link.kind === 'email' ? undefined : 'me'} translate="no">
+            {linkText(link)}
+          </a>
+        </dd>
+      </div>
     ))
   }
-</ul>
+</dl>
+
+<style>
+  .links {
+    display: grid;
+    gap: var(--space-4);
+    margin: var(--space-5) 0 0;
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--text-xl);
+    font-weight: var(--weight-strong);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  a {
+    display: inline-block;
+    padding-block: var(--space-1);
+  }
+</style>

@@ -1,26 +1,51 @@
 /*
  * Design tokens: the single source for color, type, spacing and layout.
- * Components read only these custom properties, so a new design swaps this
- * file (and the component styles) without touching markup or content.
+ * The site reads as a patch printed on paper (docs/adr/0013-diff-design.md):
+ * six colors with one job each, and two faces drawn to sit together.
  */
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("/fonts/source-serif-4-latin-wght.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Code Pro";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/source-code-pro-latin-400.woff2") format("woff2");
+}
+
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
-  --color-bg: #ffffff;
-  --color-surface: #f4f4f5;
-  --color-text: #18181b;
-  --color-text-muted: #52525b;
-  --color-border: #d4d4d8;
-  --color-link: #1d4ed8;
-  --color-focus: #1d4ed8;
+  /* Paper, ink, rule and the two diff colors. Nothing else carries a hue. */
+  --color-paper: #f3f4f0;
+  --color-ink: #1b2220;
+  --color-ink-soft: #4f5955;
+  --color-rule: #bfc6c1;
+  --color-removed: #a13a2c;
+  --color-added: #1e6a57;
+  --color-removed-tint: color-mix(in srgb, var(--color-removed) 14%, var(--color-paper));
+  --color-added-tint: color-mix(in srgb, var(--color-added) 14%, var(--color-paper));
 
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --font-size-sm: 0.875rem;
-  --font-size-md: 1rem;
-  --font-size-lg: 1.25rem;
-  --font-size-xl: clamp(1.75rem, 1.2rem + 2.5vw, 2.5rem);
-  --line-height: 1.6;
+  --font-text: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --font-code: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+
+  --text-sm: 0.875rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.5rem;
+  --text-xl: clamp(1.625rem, 1.1rem + 2.2vw, 2.375rem);
+  --text-xxl: clamp(2.5rem, 1.4rem + 4.6vw, 4.25rem);
+  --line-height: 1.55;
+
+  --weight-removed: 260;
+  --weight-text: 400;
+  --weight-strong: 650;
+  --weight-added: 780;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -28,20 +53,25 @@
   --space-4: 1.5rem;
   --space-5: 2.5rem;
   --space-6: 4rem;
+  --space-7: 6.5rem;
 
-  --measure: 42rem;
-  --radius: 0.25rem;
-  --focus-ring: 2px solid var(--color-focus);
+  /* The gutter is the page's spine: diff signs on the home page, dates on the CV. */
+  --gutter: 10rem;
+  --measure: 40rem;
+  --page: 64rem;
+  --radius: 2px;
+  --focus-ring: 2px solid var(--color-ink);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: #121214;
-    --color-surface: #1e1e22;
-    --color-text: #f4f4f5;
-    --color-text-muted: #a1a1aa;
-    --color-border: #3f3f46;
-    --color-link: #93b4ff;
-    --color-focus: #93b4ff;
+    color-scheme: dark;
+
+    --color-paper: #171c1a;
+    --color-ink: #e2e7e2;
+    --color-ink-soft: #a0aaa4;
+    --color-rule: #3b4440;
+    --color-removed: #ee9282;
+    --color-added: #7fcdb5;
   }
 }

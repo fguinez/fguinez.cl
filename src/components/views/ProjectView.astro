@@ -19,21 +19,78 @@ const { Content } = await render(entry);
 ---
 
 <BaseLayout locale={locale} page={{ route: 'project', slug }} title={data.name} description={data.summary}>
-  <p><a href={routes.projects[locale]}>{ui.projects.backToProjects}</a></p>
-  <h1>{data.name}</h1>
-  <p>{data.summary}</p>
-  {data.cover && <Image src={data.cover.src} alt={data.cover.alt} />}
-  <dl>
-    <dt>{ui.projects.year}</dt>
-    <dd>{data.year}</dd>
-    <dt>{ui.projects.role}</dt>
-    <dd>{data.role}</dd>
-    <dt>{ui.projects.stack}</dt>
-    <dd>{data.stack.join(', ')}</dd>
+  <div class="row heading">
+    <p><a href={routes.projects[locale]}>{ui.projects.backToProjects}</a></p>
+    <h1>{data.name}</h1>
+    <p class="summary">{data.summary}</p>
+    {data.cover && <Image src={data.cover.src} alt={data.cover.alt} />}
+  </div>
+  <dl class="facts">
+    <div class="row">
+      <dt class="gutter">{ui.projects.year}</dt>
+      <dd class="numbers">{data.year}</dd>
+    </div>
+    <div class="row">
+      <dt class="gutter">{ui.projects.role}</dt>
+      <dd>{data.role}</dd>
+    </div>
+    <div class="row">
+      <dt class="gutter">{ui.projects.stack}</dt>
+      <dd>{data.stack.join(', ')}</dd>
+    </div>
+    {
+      (data.repository || live) && (
+        <div class="row">
+          <dt class="gutter">{ui.projects.links}</dt>
+          <dd>
+            <ul class="inline-list">
+              {data.repository && (
+                <li>
+                  <a href={data.repository}>{ui.projects.repository}</a>
+                </li>
+              )}
+              {live && (
+                <li>
+                  <a href={live}>{ui.projects.liveSite}</a>
+                </li>
+              )}
+            </ul>
+          </dd>
+        </div>
+      )
+    }
   </dl>
-  <ul class="inline-list">
-    {data.repository && <li><a href={data.repository}>{ui.projects.repository}</a></li>}
-    {live && <li><a href={live}>{ui.projects.liveSite}</a></li>}
-  </ul>
-  <Content />
+  <div class="row body">
+    <div class="prose"><Content /></div>
+  </div>
 </BaseLayout>
+
+<style>
+  .heading {
+    row-gap: var(--space-3);
+    margin-block-start: var(--space-5);
+  }
+
+  .heading p {
+    margin: 0;
+  }
+
+  .summary {
+    font-size: var(--text-lg);
+    line-height: 1.4;
+  }
+
+  .facts {
+    display: grid;
+    gap: var(--space-2);
+    margin: var(--space-5) 0 0;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .body {
+    margin-block-start: var(--space-5);
+  }
+</style>

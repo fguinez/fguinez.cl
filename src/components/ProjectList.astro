@@ -11,16 +11,17 @@ const { locale, projects } = Astro.props;
 const ui = uiFor(locale);
 ---
 
-<ul class="projects">
+<ul class="plain-list projects">
   {
     projects.map(({ slug, data }) => (
-      <li>
+      <li class="row">
+        <p class="gutter numbers">{data.year}</p>
         <h2>
           <a href={localizedPath({ route: 'project', slug }, locale)}>{data.name}</a>
         </h2>
         <p>{data.summary}</p>
-        <p class="muted">
-          {data.year} · {ui.projects.status[data.status]} · {data.stack.join(', ')}
+        <p class="soft meta">
+          {ui.projects.status[data.status]}. {ui.projects.stack}: {data.stack.join(', ')}.
         </p>
       </li>
     ))
@@ -29,7 +30,20 @@ const ui = uiFor(locale);
 
 <style>
   .projects {
-    padding: 0;
-    list-style: none;
+    display: grid;
+    gap: var(--space-5);
+    margin-block-start: var(--space-5);
+  }
+
+  p {
+    margin: var(--space-2) 0 0;
+  }
+
+  .gutter {
+    margin: 0;
+  }
+
+  .meta {
+    font-size: var(--text-sm);
   }
 </style>

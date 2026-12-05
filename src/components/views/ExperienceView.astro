@@ -22,40 +22,58 @@ const positions = experience.map(({ data }) => ({ ...data, title: data.role, pla
 const work = positions.filter((item) => item.kind === 'work');
 const extracurricular = positions.filter((item) => item.kind === 'extracurricular');
 const studies = education.map(({ data }) => ({ ...data, title: data.program, place: data.institution }));
+const sections = [
+  { id: 'work', label: ui.experience.work, shown: work.length > 0 },
+  { id: 'education', label: ui.experience.education, shown: studies.length > 0 },
+  { id: 'research', label: ui.experience.research, shown: research.length > 0 },
+  { id: 'extracurricular', label: ui.experience.extracurricular, shown: extracurricular.length > 0 },
+  { id: 'skills', label: ui.experience.skills, shown: skills.length > 0 },
+].filter((section) => section.shown);
 ---
 
 <BaseLayout locale={locale} page={{ route: 'experience' }} title={ui.experience.title}>
-  <h1>{ui.experience.title}</h1>
-  <p><CvLink locale={locale} /></p>
+  <div class="row intro">
+    <h1>{ui.experience.title}</h1>
+    <p><CvLink locale={locale} class="action" /></p>
+    <nav aria-label={ui.experience.onThisPage}>
+      <ul class="inline-list">
+        {sections.map((section) => <li><a href={`#${section.id}`}>{section.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
   {
     work.length > 0 && (
-      <section aria-labelledby="work">
-        <h2 id="work">{ui.experience.work}</h2>
+      <section aria-labelledby="work" class="section">
+        <h2 id="work" class="row"><span>{ui.experience.work}</span></h2>
         <Timeline locale={locale} presentLabel={ui.experience.present} items={work} />
       </section>
     )
   }
   {
     studies.length > 0 && (
-      <section aria-labelledby="education">
-        <h2 id="education">{ui.experience.education}</h2>
+      <section aria-labelledby="education" class="section">
+        <h2 id="education" class="row"><span>{ui.experience.education}</span></h2>
         <Timeline locale={locale} presentLabel={ui.experience.present} items={studies} />
       </section>
     )
   }
   {
     research.length > 0 && (
-      <section aria-labelledby="research">
-        <h2 id="research">{ui.experience.research}</h2>
-        <ul>
+      <section aria-labelledby="research" class="section">
+        <h2 id="research" class="row"><span>{ui.experience.research}</span></h2>
+        <ul class="plain-list stack">
           {research.map(({ data }) => (
-            <li>
-              {data.url ? <a href={data.url}>{data.title}</a> : data.title}
-              {data.start && (
-                <span class="muted"> · {formatPeriod(data.start, data.end, locale, ui.experience.present)}</span>
-              )}
+            <li class="row">
+              <p class="gutter">
+                {data.start && (
+                  <time datetime={data.start}>
+                    {formatPeriod(data.start, data.end, locale, ui.experience.present)}
+                  </time>
+                )}
+              </p>
+              <h3>{data.url ? <a href={data.url}>{data.title}</a> : data.title}</h3>
               {data.highlights.map((highlight) => (
-                <p>{highlight}</p>
+                <p class="flush">{highlight}</p>
               ))}
             </li>
           ))}
@@ -65,25 +83,58 @@ const studies = education.map(({ data }) => ({ ...data, title: data.program, pla
   }
   {
     extracurricular.length > 0 && (
-      <section aria-labelledby="extracurricular">
-        <h2 id="extracurricular">{ui.experience.extracurricular}</h2>
+      <section aria-labelledby="extracurricular" class="section">
+        <h2 id="extracurricular" class="row"><span>{ui.experience.extracurricular}</span></h2>
         <Timeline locale={locale} presentLabel={ui.experience.present} items={extracurricular} />
       </section>
     )
   }
   {
     skills.length > 0 && (
-      <section aria-labelledby="skills">
-        <h2 id="skills">{ui.experience.skills}</h2>
-        <dl>
+      <section aria-labelledby="skills" class="section">
+        <h2 id="skills" class="row"><span>{ui.experience.skills}</span></h2>
+        <dl class="stack skills">
           {skills.map((group) => (
-            <>
-              <dt>{group.category ? `${group.category} · ${group.name}` : group.name}</dt>
+            <div class="row">
+              <dt class="gutter">{group.category ? `${group.category} / ${group.name}` : group.name}</dt>
               <dd>{group.items.join(', ')}</dd>
-            </>
+            </div>
           ))}
         </dl>
       </section>
     )
   }
 </BaseLayout>
+
+<style>
+  .intro {
+    row-gap: var(--space-4);
+    margin-block-start: var(--space-5);
+  }
+
+  .intro p {
+    margin: 0;
+  }
+
+  .section > h2 {
+    scroll-margin-block-start: var(--space-4);
+  }
+
+  .stack {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+  }
+
+  .skills {
+    gap: var(--space-3);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .flush {
+    margin: var(--space-1) 0 0;
+  }
+</style>

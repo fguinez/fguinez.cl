@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { type Locale, routes, uiFor } from '../../lib/i18n/index.ts';
+import Diff from '../Diff.astro';
+import DiffLine from '../DiffLine.astro';
 
 interface Props {
   locale: Locale;
@@ -11,7 +13,31 @@ const ui = uiFor(locale);
 ---
 
 <BaseLayout locale={locale} page={{ route: 'notFound' }} title={ui.notFound.title}>
-  <h1>{ui.notFound.title}</h1>
-  <p>{ui.notFound.message}</p>
-  <p><a href={routes.home[locale]}>{ui.notFound.backHome}</a></p>
+  <div class="row heading">
+    <h1>{ui.notFound.title}</h1>
+    <p>{ui.notFound.message}</p>
+  </div>
+  <Diff hunk="404">
+    <DiffLine op="removed" locale={locale}>
+      <span class="line-text">{ui.notFound.missing}</span>
+    </DiffLine>
+    <DiffLine op="added" locale={locale}>
+      <a class="line-text" href={routes.home[locale]}>{ui.notFound.backHome}</a>
+    </DiffLine>
+  </Diff>
 </BaseLayout>
+
+<style>
+  .heading {
+    margin-block-start: var(--space-5);
+  }
+
+  .heading p {
+    margin: var(--space-3) 0 0;
+  }
+
+  .line-text {
+    font-size: var(--text-xl);
+    line-height: 1.2;
+  }
+</style>

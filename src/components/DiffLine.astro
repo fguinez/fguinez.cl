@@ -1,0 +1,106 @@
+---
+import { type Locale, uiFor } from '../lib/i18n/index.ts';
+
+interface Props {
+  op: 'context' | 'removed' | 'added';
+  locale: Locale;
+}
+
+const { op, locale } = Astro.props;
+const ui = uiFor(locale);
+const sign = { context: '', removed: '−', added: '+' }[op];
+---
+
+<div class:list={['line', op]}>
+  <span class="sign" aria-hidden="true">{sign}</span>
+  {
+    op === 'removed' ? (
+      <del class="body">
+        <span class="sr-only">{ui.a11y.removed} </span>
+        <slot />
+      </del>
+    ) : op === 'added' ? (
+      <ins class="body">
+        <span class="sr-only">{ui.a11y.added} </span>
+        <slot />
+      </ins>
+    ) : (
+      <div class="body">
+        <slot />
+      </div>
+    )
+  }
+</div>
+
+<style>
+  /*
+   * A changed line keeps its tint to both edges of the window, the one element
+   * that leaves the grid. The outset border image paints past the container
+   * without adding scrollable overflow.
+   */
+  .line {
+    display: grid;
+    grid-template-columns: var(--gutter) minmax(0, var(--measure));
+    column-gap: var(--space-4);
+    align-items: baseline;
+    padding-block: var(--space-2);
+  }
+
+  .sign {
+    justify-self: end;
+    font-family: var(--font-code);
+    font-size: var(--text-xl);
+    line-height: 1;
+  }
+
+  .body {
+    display: block;
+    text-decoration: none;
+  }
+
+  .removed {
+    border-image: linear-gradient(var(--color-removed-tint), var(--color-removed-tint)) fill 0 / 0 / 0 100vw;
+    color: var(--color-removed);
+  }
+
+  .removed .body {
+    font-weight: var(--weight-removed);
+  }
+
+  /* On the slotted line itself, so the stroke sits at the middle of its own size. */
+  .removed .body > :global(:not(.sr-only)) {
+    text-decoration-line: line-through;
+    text-decoration-thickness: 0.07em;
+    text-decoration-color: currentcolor;
+  }
+
+  .added {
+    border-image: linear-gradient(var(--color-added-tint), var(--color-added-tint)) fill 0 / 0 / 0 100vw;
+  }
+
+  .added .sign {
+    color: var(--color-added);
+  }
+
+  .added .body {
+    font-weight: var(--weight-added);
+  }
+
+  @media (max-width: 40rem) {
+    .line {
+      grid-template-columns: var(--space-4) minmax(0, 1fr);
+      column-gap: var(--space-2);
+    }
+
+    .sign {
+      font-size: var(--text-lg);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .removed,
+    .added {
+      border-image: none;
+    }
+  }
+</style>

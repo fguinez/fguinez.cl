@@ -12,6 +12,8 @@ Dependencies point one way: `src/content/` → `src/lib/` → `src/components/` 
 - `src/lib/`: pure, framework-free TypeScript. No Astro imports. Full unit coverage.
 - `src/components/views/`: one view per page. `src/pages/`: routing only, one line of markup.
 - Styles: tokens in `src/styles/tokens.css` are the single source; components use only custom properties.
+  The design and its page grid are described in [ADR 0013](docs/adr/0013-diff-design.md).
+- `src/pages/og/`: one Open Graph PNG per page, rendered at build by `src/components/og/`.
 
 ## Commands
 

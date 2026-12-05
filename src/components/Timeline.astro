@@ -21,19 +21,26 @@ interface Props {
 const { locale, presentLabel, items } = Astro.props;
 ---
 
-<ol class="timeline">
+<ol class="plain-list timeline">
   {
     items.map((item) => (
-      <li>
-        <h3>
-          {item.title} · {item.url ? <a href={item.url}>{item.place}</a> : item.place}
-        </h3>
-        <p class="muted">
-          {formatPeriod(item.start, item.end, locale, presentLabel)}
-          {item.location && <> · {item.location}</>}
+      <li class="row entry">
+        <p class="gutter when">
+          <time datetime={item.start}>{formatPeriod(item.start, item.end, locale, presentLabel)}</time>
+        </p>
+        <h3>{item.title}</h3>
+        <p class="where">
+          {item.url ? (
+            <a href={item.url} translate="no">
+              {item.place}
+            </a>
+          ) : (
+            <span translate="no">{item.place}</span>
+          )}
+          {item.location && <span class="soft">, {item.location}</span>}
         </p>
         {item.highlights.length > 0 && (
-          <ul>
+          <ul class="highlights">
             {item.highlights.map((highlight) => (
               <li>{highlight}</li>
             ))}
@@ -46,16 +53,24 @@ const { locale, presentLabel, items } = Astro.props;
 
 <style>
   .timeline {
-    padding: 0;
-    list-style: none;
+    display: grid;
+    gap: var(--space-5);
   }
 
-  h3 {
-    margin-block-end: 0;
-    font-size: var(--font-size-md);
+  .when {
+    margin: 0;
   }
 
-  p {
+  .where {
+    margin: 0;
+  }
+
+  .highlights {
+    margin: var(--space-2) 0 0;
+    padding-inline-start: 1.1em;
+  }
+
+  .highlights li + li {
     margin-block-start: var(--space-1);
   }
 </style>

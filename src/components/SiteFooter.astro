@@ -8,13 +8,15 @@ interface Props {
 const ui = uiFor(Astro.props.locale);
 ---
 
-<footer class="container site-footer muted">
-  <a href="https://github.com/fguinez/fguinez.cl">{ui.footer.sourceCode}</a>
+<footer class="container row site-footer">
+  <p><a href="https://github.com/fguinez/fguinez.cl">{ui.footer.sourceCode}</a></p>
 </footer>
 
 <style>
   .site-footer {
-    padding-block: var(--space-5);
-    font-size: var(--font-size-sm);
+    margin-block-start: var(--space-7);
+    padding-block-end: var(--space-5);
+    color: var(--color-ink-soft);
+    font-size: var(--text-sm);
   }
 </style>

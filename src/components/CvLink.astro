@@ -3,9 +3,10 @@ import { cvPath, type Locale, uiFor } from '../lib/i18n/index.ts';
 
 interface Props {
   locale: Locale;
+  class?: string;
 }
 
-const { locale } = Astro.props;
+const { locale, class: className } = Astro.props;
 ---
 
-<a href={cvPath(locale)} download type="application/pdf">{uiFor(locale).experience.downloadCv}</a>
+<a href={cvPath(locale)} download type="application/pdf" class={className}>{uiFor(locale).experience.downloadCv}</a>
