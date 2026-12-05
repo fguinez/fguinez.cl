@@ -6,6 +6,7 @@ import {
   linkSchema,
   profileSchema,
   projectSchema,
+  researchSchema,
   skillsSchema,
   yearMonth,
 } from '../../src/content/schemas.ts';
@@ -60,9 +61,54 @@ describe.each([
   });
 });
 
+describe('experienceSchema kind', () => {
+  const fields = { organization: 'Org', role: 'Role', start: '2020' };
+
+  it.each([
+    [{}, 'work'],
+    [{ kind: 'work' }, 'work'],
+    [{ kind: 'extracurricular' }, 'extracurricular'],
+  ])('reads %j as %s', (override, kind) => {
+    expect(experienceSchema.parse({ ...fields, ...override }).kind).toBe(kind);
+  });
+
+  it('rejects an unknown kind', () => {
+    expect(experienceSchema.safeParse({ ...fields, kind: 'hobby' }).success).toBe(false);
+  });
+});
+
+describe('researchSchema', () => {
+  it.each([
+    [{ title: 'Paper' }, true],
+    [{ title: 'Paper', start: '2022-04', end: '2022-07' }, true],
+    [{ title: 'Paper', url: 'https://example.com/paper' }, true],
+    [{ title: 'Paper', end: '2022-07' }, false],
+    [{ title: 'Paper', start: '2022-07', end: '2022-04' }, false],
+    [{ title: 'Paper', url: 'http://example.com/paper' }, false],
+    [{ title: '' }, false],
+  ])('validates %j as %s', (entry, valid) => {
+    expect(researchSchema.safeParse(entry).success).toBe(valid);
+  });
+
+  it('defaults highlights and order', () => {
+    const result = researchSchema.parse({ title: 'Paper' });
+
+    expect(result.highlights).toEqual([]);
+    expect(result.order).toBe(0);
+  });
+});
+
 describe('skillsSchema', () => {
   it('rejects groups without items', () => {
     expect(skillsSchema.safeParse({ groups: [{ name: 'Languages', items: [] }] }).success).toBe(false);
+  });
+
+  it.each([
+    [{ name: 'AWS', items: ['S3'] }, true],
+    [{ category: 'Programming', name: 'AWS', items: ['S3'] }, true],
+    [{ category: '', name: 'AWS', items: ['S3'] }, false],
+  ])('validates the group %j as %s', (group, valid) => {
+    expect(skillsSchema.safeParse({ groups: [group] }).success).toBe(valid);
   });
 });
 

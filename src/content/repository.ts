@@ -4,7 +4,7 @@ import { type Locale, locales } from '../lib/i18n/locales.ts';
 import { missingTranslations, sortProjects } from '../lib/projects.ts';
 import type { Link, Profile, Skills } from './schemas.ts';
 
-type LocalizedCollection = 'experience' | 'education' | 'projects';
+type LocalizedCollection = 'experience' | 'education' | 'research' | 'projects';
 
 /** A Markdown entry of one locale, addressed by its language-independent slug. */
 export interface LocalizedEntry<C extends LocalizedCollection> {
@@ -21,6 +21,7 @@ export interface ContentRepository {
   profile(locale: Locale): Promise<Profile | undefined>;
   experience(locale: Locale): Promise<LocalizedEntry<'experience'>[]>;
   education(locale: Locale): Promise<LocalizedEntry<'education'>[]>;
+  research(locale: Locale): Promise<LocalizedEntry<'research'>[]>;
   skills(locale: Locale): Promise<Skills['groups']>;
   links(): Promise<Link[]>;
   projects(locale: Locale): Promise<LocalizedEntry<'projects'>[]>;
@@ -63,6 +64,11 @@ export const content: ContentRepository = {
   async education(locale) {
     const entries = await localized('education', locale);
     return entries.sort((a, b) => byMostRecent(a.data, b.data));
+  },
+
+  async research(locale) {
+    const entries = await localized('research', locale);
+    return entries.sort((a, b) => a.data.order - b.data.order || a.slug.localeCompare(b.slug));
   },
 
   async skills(locale) {
