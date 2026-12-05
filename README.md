@@ -84,7 +84,8 @@ smoke test and roll back automatically if it fails. The _Rollback_ workflow can
 also be run by hand from the Actions tab.
 
 Deploys need the account ID as a repository secret and one API token per GitHub
-environment; until they exist, deploy jobs are skipped with a notice:
+environment. Without them, PR previews are skipped with a notice, while the
+production deploy and rollback fail:
 
 ```sh
 gh secret set CLOUDFLARE_ACCOUNT_ID

@@ -103,8 +103,10 @@ HTTPS, permanently. Read [subdomains.md](subdomains.md) before adding one.
   `production` (deploy and rollback; only `main` may deploy to it) and `preview`
   (PR previews and their cleanup). There is no repository-level copy.
 - `CLOUDFLARE_ACCOUNT_ID` is a repository secret; it is an identifier, not a credential.
-- Every job that reads the token declares its environment, and callers pass reusable
-  workflows only the account ID, so a job outside an environment never sees a token.
+- Every job that reads the token declares its environment. Callers pass the token to
+  reusable workflows by name, which GitHub requires even for an environment-only secret
+  ([docs](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows#using-inputs-and-secrets-in-a-reusable-workflow));
+  with no repository-level copy, only the job that declares the environment gets a value.
 - Limit of the split: Cloudflare cannot scope a Workers token narrower than
   Workers Scripts:Edit on the account, so the preview token could also deploy
   production. What the split buys is separate revocation, and that code from a PR

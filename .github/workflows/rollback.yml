@@ -20,10 +20,10 @@ on:
         type: string
     secrets:
       CLOUDFLARE_API_TOKEN:
-        description: Not passed by callers; the job reads the `production` environment secret.
-        required: false
+        description: Pass it by name; the `production` environment of the job supplies the value.
+        required: true
       CLOUDFLARE_ACCOUNT_ID:
-        required: false
+        required: true
 
 permissions: {}
 
@@ -48,11 +48,13 @@ jobs:
         with:
           persist-credentials: false
       # Runs inside the environment job, so it checks that environment's token.
+      # Production never skips: a missing secret fails the job.
       - id: gate
         uses: ./.github/actions/cloudflare-gate
         with:
           api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          required: "true"
       - if: steps.gate.outputs.enabled == 'true'
         uses: ./.github/actions/setup
       # Free-text inputs reach wrangler through env vars, never through expression interpolation.
