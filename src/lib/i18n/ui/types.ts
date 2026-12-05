@@ -1,11 +1,12 @@
 import type { ProjectStatus } from '../../../content/schemas.ts';
-import type { StreamKind } from '../../basin.ts';
 
 /** Every UI string the site renders. Each locale implements it in full. */
 export interface UiDictionary {
   site: {
     name: string;
     description: string;
+    /** `{role}`, `{organization}`, `{program}`, `{institution}`, all from the CV. */
+    profileDescription: string;
   };
   a11y: {
     skipToContent: string;
@@ -23,12 +24,8 @@ export interface UiDictionary {
     tagline: string;
     basinTitle: string;
     basinIntro: string;
-    legend: string;
-    channelMain: string;
-    channelTributary: string;
     mouth: string;
-    undated: string;
-    kinds: Record<StreamKind, string>;
+    fullCareer: string;
   };
   experience: {
     title: string;

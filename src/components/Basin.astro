@@ -4,8 +4,6 @@ import { formatPeriod } from '../lib/dates.ts';
 import { type Locale, uiFor } from '../lib/i18n/index.ts';
 
 export interface BasinEntry extends Stream {
-  /** Where the full entry lives on this site. */
-  href: string;
   title: string;
   place?: string | undefined;
   /** The organization's own site. */
@@ -22,10 +20,6 @@ const ui = uiFor(locale);
 ---
 
 <div class="basin">
-  <ul class="legend" aria-label={ui.home.legend}>
-    <li class="legend-main">{ui.home.channelMain}</li>
-    <li class="legend-tributary">{ui.home.channelTributary}</li>
-  </ul>
   <p class="mouth"><span aria-hidden="true">↑</span> {ui.home.mouth}</p>
   <ol>
     {
@@ -38,13 +32,10 @@ const ui = uiFor(locale);
             </p>
           </li>
         ) : (
-          <li class:list={['station', reach.channel, `flow-${reach.flow}`]}>
+          <li class:list={['station', `flow-${reach.flow}`]}>
             <span class="junction" aria-hidden="true" />
             <div class="label">
-              <h3>
-                <span class="visually-hidden">{ui.home.kinds[reach.item.kind]}: </span>
-                <a href={reach.item.href}>{reach.item.title}</a>
-              </h3>
+              <h3>{reach.item.title}</h3>
               {reach.item.place && (
                 <p class="place">
                   {reach.item.url ? <a href={reach.item.url}>{reach.item.place}</a> : reach.item.place}
@@ -61,20 +52,6 @@ const ui = uiFor(locale);
       )
     }
   </ol>
-  {
-    basin.undated.length > 0 && (
-      <div class="undated">
-        <h3>{ui.home.undated}</h3>
-        <ul>
-          {basin.undated.map((entry) => (
-            <li>
-              <a href={entry.href}>{entry.title}</a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    )
-  }
 </div>
 
 <style>
@@ -82,34 +59,14 @@ const ui = uiFor(locale);
     --stem: var(--flow-5);
   }
 
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-4);
-    margin: 0 0 var(--space-4);
-    padding: 0;
-    color: var(--color-text-muted);
-    font-size: var(--font-size-sm);
-    list-style: none;
-  }
-
-  .legend li::before {
-    content: "";
-    display: inline-block;
-    width: 1.75rem;
-    margin-inline-end: var(--space-2);
-    vertical-align: middle;
-    border-block-start: 3px solid var(--color-water);
-  }
-
-  .legend .legend-tributary::before {
-    border-block-start: 2px dashed var(--color-water);
-  }
-
-  .mouth {
+  .mouth,
+  ol {
     display: grid;
     grid-template-columns: var(--stem-gutter) 1fr;
     margin: 0;
+  }
+
+  .mouth {
     color: var(--color-water);
     font-weight: var(--weight-bold);
   }
@@ -119,9 +76,6 @@ const ui = uiFor(locale);
   }
 
   ol {
-    display: grid;
-    grid-template-columns: var(--stem-gutter) 1fr;
-    margin: 0;
     padding: 0;
     list-style: none;
   }
@@ -132,7 +86,7 @@ const ui = uiFor(locale);
     grid-template-columns: subgrid;
   }
 
-  /* The channel segment beside each entry; it widens toward the mouth. */
+  /* The channel beside each entry; it widens toward the mouth. */
   ol > li::before {
     content: "";
     grid-row: 1;
@@ -169,7 +123,7 @@ const ui = uiFor(locale);
     grid-column: 1;
   }
 
-  /* The node where an entry meets the channel. */
+  /* The node where a job meets the channel. */
   .junction::after {
     content: "";
     position: absolute;
@@ -178,26 +132,9 @@ const ui = uiFor(locale);
     width: 0.8rem;
     height: 0.8rem;
     translate: -50% 0;
-    border: 2px solid var(--color-water);
+    border: 2px solid var(--color-bg);
     border-radius: 50%;
-    background: var(--color-bg);
-  }
-
-  .main .junction::after {
     background: var(--color-water);
-  }
-
-  /* A tributary's own stream, from the node to its label. */
-  .junction::before {
-    content: "";
-    position: absolute;
-    inset-block-start: 1.05rem;
-    inset-inline: 50% 0;
-    border-block-start: 2px solid var(--color-water);
-  }
-
-  .tributary .junction::before {
-    border-block-start-style: dashed;
   }
 
   /* A town is a settlement: a square, named upright and bold. */
@@ -209,16 +146,12 @@ const ui = uiFor(locale);
     background: var(--color-text);
   }
 
-  .town .junction::before {
-    display: none;
-  }
-
   .label {
     grid-row: 1;
     grid-column: 2;
     min-width: 0;
     margin: 0;
-    padding-block: var(--space-2) var(--space-3);
+    padding-block: var(--space-2) var(--space-4);
     padding-inline-start: var(--space-2);
   }
 
@@ -228,8 +161,8 @@ const ui = uiFor(locale);
 
   .town .label {
     padding-block-start: 0.2rem;
-    line-height: 1.3;
     font-size: var(--font-size-lg);
+    line-height: 1.3;
   }
 
   .town .period {
@@ -241,46 +174,9 @@ const ui = uiFor(locale);
     font-weight: var(--weight-light);
   }
 
-  .undated {
-    margin-block-start: var(--space-4);
-    padding-inline-start: var(--stem-gutter);
-  }
-
-  .undated ul {
-    margin: var(--space-1) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  /* Wide screens: work and studies on the left bank, tributaries join from the right. */
-  @media (min-width: 52rem) {
-    ol,
-    .mouth {
-      grid-template-columns: 1fr var(--stem-gutter) 1fr;
-    }
-
-    ol > li::before,
-    .junction,
-    .mouth span {
-      grid-column: 2;
-    }
-
-    .label {
-      grid-column: 3;
-    }
-
-    .main .label {
-      grid-column: 1;
-      padding-inline: 0 var(--space-2);
-      text-align: end;
-    }
-
-    .main .junction::before {
-      inset-inline: 0 50%;
-    }
-
-    .undated {
-      padding-inline-start: calc(50% + var(--stem-gutter) / 2);
-    }
+  .place a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
 </style>

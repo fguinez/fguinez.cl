@@ -4,6 +4,7 @@ export const es = {
   site: {
     name: 'fguinez.cl',
     description: 'Sitio personal: perfil, experiencia y contacto.',
+    profileDescription: '{role} en {organization}. {program}, {institution}.',
   },
   a11y: {
     skipToContent: 'Ir al contenido',
@@ -20,19 +21,9 @@ export const es = {
     tagline: '[marcador: frase de presentación]',
     basinTitle: 'De Temuco a Santiago',
     basinIntro:
-      'Se lee como un río en un mapa con el norte arriba: nace en Temuco y cada etapa se suma al cauce hasta hoy.',
-    legend: 'Leyenda',
-    channelMain: 'Cauce: trabajo y formación',
-    channelTributary: 'Afluente: investigación, actividades y proyectos',
+      'Se lee como un río en un mapa con el norte arriba: nace en Temuco, pasa por Santiago y desemboca en el trabajo de hoy.',
     mouth: 'Hoy',
-    undated: 'Sin fecha en el CV',
-    kinds: {
-      work: 'Trabajo',
-      education: 'Formación',
-      research: 'Investigación',
-      extracurricular: 'Actividad extracurricular',
-      project: 'Proyecto',
-    },
+    fullCareer: 'Ver la trayectoria completa, con formación e investigación',
   },
   experience: {
     title: 'Experiencia',

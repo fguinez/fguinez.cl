@@ -2,7 +2,8 @@
 import { content } from '../../content/repository.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { buildBasin } from '../../lib/basin.ts';
-import { type Locale, localizedPath, routes, uiFor } from '../../lib/i18n/index.ts';
+import { type Locale, routes, uiFor } from '../../lib/i18n/index.ts';
+import { workSince } from '../../lib/profile.ts';
 import Basin, { type BasinEntry } from '../Basin.astro';
 import CvLink from '../CvLink.astro';
 import LinkList from '../LinkList.astro';
@@ -13,55 +14,36 @@ interface Props {
 
 const { locale } = Astro.props;
 const ui = uiFor(locale);
-const [profile, experience, education, research, projects, links] = await Promise.all([
+const [profile, experience, education, links] = await Promise.all([
   content.profile(locale),
   content.experience(locale),
   content.education(locale),
-  content.research(locale),
-  content.projects(locale),
   content.links(),
 ]);
-const detail = (slug: string) => `${routes.experience[locale]}#${slug}`;
-const entries: BasinEntry[] = [
-  ...experience.map(({ slug, data }) => ({
-    kind: data.kind,
-    start: data.start,
-    end: data.end,
-    href: detail(slug),
-    title: data.role,
-    place: data.organization,
-    url: data.url,
-  })),
-  ...education.map(({ slug, data }) => ({
-    kind: 'education' as const,
-    start: data.start,
-    end: data.end,
-    href: detail(slug),
-    title: data.program,
-    place: data.institution,
-    url: data.url,
-  })),
-  ...research.map(({ slug, data }) => ({
-    kind: 'research' as const,
-    start: data.start,
-    end: data.end,
-    href: detail(slug),
-    title: data.title,
-  })),
-  ...projects.map(({ slug, data }) => ({
-    kind: 'project' as const,
-    start: String(data.year),
-    href: localizedPath({ route: 'project', slug }, locale),
-    title: data.name,
-  })),
-];
+// The home page keeps the work since the latest degree; the CV page has the rest.
+const recent = workSince(
+  experience.map(({ data }) => data),
+  education[0]?.data.end,
+);
+const entries: BasinEntry[] = recent.map((data) => ({
+  kind: data.kind,
+  start: data.start,
+  end: data.end,
+  title: data.role,
+  place: data.organization,
+  url: data.url,
+}));
 const basin = buildBasin(
   entries,
   education.map(({ data }) => ({ location: data.location, start: data.start })),
 );
 ---
 
-<BaseLayout locale={locale} page={{ route: 'home' }} {...profile && { description: profile.headline }}>
+<BaseLayout
+  locale={locale}
+  page={{ route: 'home' }}
+  {...profile && { title: profile.name }}
+>
   <div class="home">
     <section class="sheet" aria-labelledby="name">
       <h1 id="name">{profile?.name ?? ui.site.name}</h1>
@@ -75,6 +57,7 @@ const basin = buildBasin(
       <h2 id="basin-title">{ui.home.basinTitle}</h2>
       <p class="intro muted">{ui.home.basinIntro}</p>
       <Basin locale={locale} basin={basin} />
+      <p class="more"><a href={routes.experience[locale]}>{ui.home.fullCareer}</a></p>
     </section>
   </div>
 </BaseLayout>
@@ -102,7 +85,18 @@ const basin = buildBasin(
 
   .intro {
     max-width: 38rem;
-    margin-block: 0 var(--space-3);
+    margin-block: 0 var(--space-4);
+  }
+
+  .more {
+    margin-block: var(--space-3) 0;
+    padding-inline-start: var(--stem-gutter);
+  }
+
+  .more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
 
   @media (min-width: 64rem) {
