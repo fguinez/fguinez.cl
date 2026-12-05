@@ -2,7 +2,7 @@
 import { content } from '../../content/repository.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { type Locale, uiFor } from '../../lib/i18n/index.ts';
-import LinkList from '../LinkList.astro';
+import { linkText } from '../../lib/links.ts';
 
 interface Props {
   locale: Locale;
@@ -14,6 +14,57 @@ const links = await content.links();
 ---
 
 <BaseLayout locale={locale} page={{ route: 'contact' }} title={ui.contact.title}>
-  <h1>{ui.contact.title}</h1>
-  {links.length > 0 && <LinkList links={links} />}
+  <h1 class="heading">{ui.contact.title}</h1>
+  {
+    links.length > 0 && (
+      <dl class="channels">
+        {links.map((link) => (
+          <div>
+            <dt class="muted">{ui.links[link.kind]}</dt>
+            <dd>
+              <a href={link.url} rel={link.kind === 'email' ? undefined : 'me'}>
+                {linkText(link)}
+              </a>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    )
+  }
 </BaseLayout>
+
+<style>
+  .heading {
+    padding-block-start: var(--space-4);
+  }
+
+  .channels {
+    margin: 0;
+    border-block-start: var(--rule-strong);
+  }
+
+  .channels div {
+    display: grid;
+    gap: 0 var(--space-4);
+    padding-block: var(--space-3);
+    border-block-end: var(--rule);
+  }
+
+  @media (min-width: 40rem) {
+    .channels div {
+      grid-template-columns: 10rem minmax(0, 1fr);
+      align-items: baseline;
+    }
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    overflow-wrap: anywhere;
+  }
+
+  a {
+    display: inline-block;
+    padding-block: var(--space-1);
+  }
+</style>

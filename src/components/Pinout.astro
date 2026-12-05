@@ -1,0 +1,298 @@
+---
+import { type Locale, uiFor } from '../lib/i18n/index.ts';
+import { dipLayout } from '../lib/pinout.ts';
+
+export interface Pin {
+  label: string;
+  href: string;
+  /** One short fact about where the pin leads. */
+  detail: string;
+  download?: boolean;
+  rel?: string;
+  type?: string;
+}
+
+interface Props {
+  locale: Locale;
+  pins: readonly Pin[];
+}
+
+const { locale, pins } = Astro.props;
+const ui = uiFor(locale);
+const { rows, slots } = dipLayout(pins.length);
+---
+
+<figure class="pinout">
+  <nav aria-label={ui.a11y.mainNavigation}>
+    <ol class={`pins rows-${rows}`} data-marking={ui.site.name}>
+      {
+        slots.map((slot) => {
+          const pin = pins[slot.number - 1];
+          return (
+            <li class={`pin ${slot.side} row-${slot.row}`} value={slot.number}>
+              {pin ? (
+                <span class="label">
+                  <a href={pin.href} download={pin.download} rel={pin.rel} type={pin.type}>
+                    {pin.label}
+                  </a>
+                  <span class="detail">{pin.detail}</span>
+                </span>
+              ) : (
+                <span class="label nc">
+                  <span lang="en">NC</span>
+                  <span class="detail">{ui.home.notConnected}</span>
+                </span>
+              )}
+              <svg class="lead" viewBox="0 0 28 10" preserveAspectRatio="none" aria-hidden="true">
+                <rect width="28" height="10" />
+              </svg>
+              <span class="number data" aria-hidden="true">
+                {slot.number}
+              </span>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </nav>
+  <figcaption class="muted">{ui.home.pinoutCaption}</figcaption>
+</figure>
+
+<style>
+  .pinout {
+    margin: 0;
+  }
+
+  /*
+   * Seven columns: label, lead and pin number on each side of the marking.
+   * The package body is the list's ::before, spanning both number columns.
+   */
+  .pins {
+    --lead: var(--lead-length);
+    --number: 2rem;
+    --mark: 2.5rem;
+
+    display: grid;
+    grid-template-columns:
+      [l-label] minmax(0, 1fr) [l-lead] var(--lead) [l-num] var(--number) [mark] var(--mark)
+      [r-num] var(--number) [r-lead] var(--lead) [r-label] minmax(0, 1fr) [end];
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rows-1 {
+    grid-template-rows: repeat(1, minmax(var(--pin-pitch), auto));
+  }
+
+  .rows-2 {
+    grid-template-rows: repeat(2, minmax(var(--pin-pitch), auto));
+  }
+
+  .rows-3 {
+    grid-template-rows: repeat(3, minmax(var(--pin-pitch), auto));
+  }
+
+  .rows-4 {
+    grid-template-rows: repeat(4, minmax(var(--pin-pitch), auto));
+  }
+
+  .rows-5 {
+    grid-template-rows: repeat(5, minmax(var(--pin-pitch), auto));
+  }
+
+  .rows-6 {
+    grid-template-rows: repeat(6, minmax(var(--pin-pitch), auto));
+  }
+
+  /* Moulded body: the notch at the top and the dot beside pin 1. */
+  .pins::before {
+    content: "";
+    grid-column: l-num / r-lead;
+    grid-row: 1 / -1;
+    margin-block: calc(var(--space-3) * -1);
+    background:
+      radial-gradient(circle at 50% 0, var(--color-bg) 0.7rem, transparent calc(0.7rem + 1px)),
+      radial-gradient(circle at 1rem 1.1rem, var(--color-marking) 0.3rem, transparent calc(0.3rem + 1px)),
+      var(--color-body);
+    border-radius: var(--radius);
+  }
+
+  /* Laser marking along the body. */
+  .pins::after {
+    content: attr(data-marking) / "";
+    grid-column: mark;
+    grid-row: 1 / -1;
+    place-self: center;
+    color: var(--color-marking);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    letter-spacing: 0.08em;
+    writing-mode: vertical-rl;
+  }
+
+  .pin {
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: center;
+  }
+
+  .left {
+    grid-column: l-label / mark;
+  }
+
+  .right {
+    grid-column: r-num / end;
+  }
+
+  .row-1 {
+    grid-row: 1;
+  }
+
+  .row-2 {
+    grid-row: 2;
+  }
+
+  .row-3 {
+    grid-row: 3;
+  }
+
+  .row-4 {
+    grid-row: 4;
+  }
+
+  .row-5 {
+    grid-row: 5;
+  }
+
+  .row-6 {
+    grid-row: 6;
+  }
+
+  .label {
+    display: flex;
+    flex-direction: column;
+    padding-inline: var(--space-2);
+    line-height: 1.3;
+  }
+
+  .left .label {
+    grid-column: 1;
+    align-items: flex-end;
+    text-align: end;
+  }
+
+  .right .label {
+    grid-column: 3;
+    align-items: flex-start;
+    text-align: start;
+  }
+
+  .label a {
+    padding-block: 0.6rem 0.15rem;
+    font-weight: var(--weight-bold);
+  }
+
+  .detail {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+  }
+
+  .nc {
+    color: var(--color-text-muted);
+  }
+
+  .lead {
+    display: block;
+    width: 100%;
+    height: 0.625rem;
+    fill: var(--color-lead);
+  }
+
+  .left .lead {
+    grid-column: 2;
+  }
+
+  .right .lead {
+    grid-column: 2;
+  }
+
+  .number {
+    z-index: 1;
+    color: var(--color-marking);
+    font-size: var(--font-size-xs);
+    text-align: center;
+  }
+
+  .left .number {
+    grid-column: 3;
+  }
+
+  .right .number {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .right .label,
+  .right .lead {
+    grid-row: 1;
+  }
+
+  .pin:hover .lead,
+  .pin:focus-within .lead {
+    fill: var(--color-link);
+  }
+
+  /* Pin 1 is the way in: the largest label on the package. */
+  .pin:first-child a {
+    font-size: var(--font-size-lg);
+  }
+
+  figcaption {
+    margin-block-start: var(--space-4);
+    font-size: var(--font-size-xs);
+    text-align: center;
+  }
+
+  @media (min-width: 60rem) {
+    .pins {
+      --pin-pitch: 5.5rem;
+      --lead: 2.5rem;
+      --number: 2.5rem;
+      --mark: 3rem;
+    }
+
+    .label a {
+      font-size: 1.125rem;
+    }
+
+    .detail {
+      font-size: var(--font-size-sm);
+    }
+
+    .pins::after {
+      font-size: var(--font-size-md);
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .pins {
+      --lead: 1rem;
+      --number: 1.5rem;
+      --mark: 1.5rem;
+    }
+
+    .label {
+      padding-inline: var(--space-1);
+      font-size: var(--font-size-sm);
+    }
+
+    .pin:first-child a {
+      font-size: var(--font-size-md);
+    }
+
+    .pins::after {
+      font-size: var(--font-size-xs);
+    }
+  }
+</style>

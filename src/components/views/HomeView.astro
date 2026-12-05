@@ -1,8 +1,11 @@
 ---
 import { content } from '../../content/repository.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { type Locale, routes, uiFor } from '../../lib/i18n/index.ts';
-import CvLink from '../CvLink.astro';
+import { earliestYear } from '../../lib/dates.ts';
+import { cvPath, type Locale, routes, uiFor } from '../../lib/i18n/index.ts';
+import { linkHandle } from '../../lib/links.ts';
+import { cvSize } from '../cv-file.ts';
+import Pinout, { type Pin } from '../Pinout.astro';
 
 interface Props {
   locale: Locale;
@@ -10,22 +13,94 @@ interface Props {
 
 const { locale } = Astro.props;
 const ui = uiFor(locale);
-const profile = await content.profile(locale);
+const [profile, experience, projects, links, cvFileSize] = await Promise.all([
+  content.profile(locale),
+  content.experience(locale),
+  content.projects(locale),
+  content.links(),
+  cvSize(locale),
+]);
+const work = experience.filter(({ data }) => data.kind === 'work');
+const since = earliestYear(work.map(({ data }) => data.start));
+
+const pins: Pin[] = [
+  {
+    label: ui.nav.experience,
+    href: routes.experience[locale],
+    detail: since === undefined ? ui.experience.title : ui.home.rolesSince(work.length, since),
+  },
+  ...(projects.length > 0
+    ? [{ label: ui.nav.projects, href: routes.projects[locale], detail: ui.home.projectCount(projects.length) }]
+    : []),
+  {
+    label: ui.experience.downloadCv,
+    href: cvPath(locale),
+    detail: ui.home.cvFile(cvFileSize),
+    download: true,
+    type: 'application/pdf',
+  },
+  { label: ui.nav.contact, href: routes.contact[locale], detail: ui.home.contactPin },
+  ...links.map((link) => ({
+    label: ui.links[link.kind],
+    href: link.url,
+    detail: linkHandle(link),
+    ...(link.kind === 'email' ? {} : { rel: 'me' }),
+  })),
+];
 ---
 
 <BaseLayout locale={locale} page={{ route: 'home' }} {...profile && { description: profile.headline }}>
-  <h1>{profile?.name ?? ui.site.name}</h1>
-  {profile && <p class="headline">{profile.headline}</p>}
-  {profile && <p>{profile.summary}</p>}
-  <ul class="inline-list">
-    <li><a href={routes.experience[locale]}>{ui.nav.experience}</a></li>
-    <li><a href={routes.contact[locale]}>{ui.nav.contact}</a></li>
-    <li><CvLink locale={locale} /></li>
-  </ul>
+  <div class="sheet">
+    <div class="title-block">
+      <h1 translate="no">{profile?.name ?? ui.site.name}</h1>
+      <p class="tagline">{ui.home.taglinePlaceholder}</p>
+      {profile && <p class="headline">{profile.headline}</p>}
+      {profile && <p class="summary">{profile.summary}</p>}
+    </div>
+    <Pinout locale={locale} pins={pins} />
+  </div>
 </BaseLayout>
 
 <style>
-  .headline {
+  .sheet {
+    display: grid;
+    gap: var(--space-5);
+    align-items: start;
+    padding-block: var(--space-4) var(--space-3);
+  }
+
+  @media (min-width: 60rem) {
+    .sheet {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      align-items: center;
+      gap: var(--space-6);
+      padding-block-start: var(--space-5);
+    }
+  }
+
+  h1 {
+    margin-block-end: var(--space-3);
+    font-size: var(--font-size-display);
+    line-height: 1.05;
+  }
+
+  /* Stand-in until the owner writes it: drawn like a pending note on a drawing. */
+  .tagline {
+    display: inline-block;
+    margin-block: 0 var(--space-4);
+    padding: var(--space-1) var(--space-2);
+    border: 1px dashed var(--color-text-muted);
+    color: var(--color-text-muted);
     font-size: var(--font-size-lg);
+  }
+
+  .headline {
+    margin-block: 0 var(--space-3);
+    font-weight: var(--weight-bold);
+  }
+
+  .summary {
+    margin: 0;
+    color: var(--color-text-muted);
   }
 </style>

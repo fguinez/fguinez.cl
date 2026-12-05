@@ -1,0 +1,112 @@
+---
+import { formatPeriod } from '../lib/dates.ts';
+import { type Locale, uiFor } from '../lib/i18n/index.ts';
+
+export interface PeriodRow {
+  title: string;
+  place?: string | undefined;
+  url?: string | undefined;
+  start?: string | undefined;
+  end?: string | undefined;
+  location?: string | undefined;
+  highlights: readonly string[];
+}
+
+interface Props {
+  locale: Locale;
+  /** Header of the column that names each row. */
+  subject: string;
+  rows: readonly PeriodRow[];
+}
+
+const { locale, subject, rows } = Astro.props;
+const ui = uiFor(locale);
+const hasDetails = rows.some((row) => row.highlights.length > 0);
+---
+
+<table class="spec period-table">
+  <thead>
+    <tr>
+      <th scope="col" class="col-period">{ui.experience.period}</th>
+      <th scope="col" class="col-subject">{subject}</th>
+      {hasDetails && <th scope="col">{ui.experience.details}</th>}
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map((row) => (
+        <tr>
+          <td class="period data">
+            {row.start === undefined ? (
+              <span class="muted">{ui.experience.undated}</span>
+            ) : (
+              formatPeriod(row.start, row.end, locale, ui.experience.present)
+            )}
+          </td>
+          <th scope="row" class="subject">
+            <span class="title">{row.title}</span>
+            {row.place && (
+              <span class="place">{row.url ? <a href={row.url}>{row.place}</a> : row.place}</span>
+            )}
+            {row.location && <span class="muted location">{row.location}</span>}
+          </th>
+          {hasDetails && (
+            <td class="details">
+              {row.highlights.length === 1 ? (
+                <p>{row.highlights[0]}</p>
+              ) : (
+                row.highlights.length > 1 && (
+                  <ul>
+                    {row.highlights.map((highlight) => (
+                      <li>{highlight}</li>
+                    ))}
+                  </ul>
+                )
+              )}
+            </td>
+          )}
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  /* Fixed columns, so every table on the sheet lines up. */
+  .period-table {
+    table-layout: fixed;
+  }
+
+  .col-period {
+    width: 12rem;
+  }
+
+  .col-subject {
+    width: 22rem;
+  }
+
+  .period {
+    font-size: var(--font-size-sm);
+  }
+
+  .subject {
+    font-weight: var(--weight-regular);
+  }
+
+  .subject > span {
+    display: block;
+  }
+
+  .title {
+    font-weight: var(--weight-bold);
+  }
+
+  .location {
+    font-size: var(--font-size-sm);
+  }
+
+  .details p {
+    margin: 0;
+  }
+
+</style>

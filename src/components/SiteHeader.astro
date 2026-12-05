@@ -6,9 +6,11 @@ interface Props {
   locale: Locale;
   page: Page;
   showProjects: boolean;
+  /** The home page navigates through its pinout instead. */
+  showNav: boolean;
 }
 
-const { locale, page, showProjects } = Astro.props;
+const { locale, page, showProjects, showNav } = Astro.props;
 const ui = uiFor(locale);
 const current = page.route === 'project' ? 'projects' : page.route;
 const navRoutes: RouteKey[] = showProjects
@@ -17,19 +19,26 @@ const navRoutes: RouteKey[] = showProjects
 ---
 
 <header class="container site-header">
-  <nav aria-label={ui.a11y.mainNavigation}>
-    <ul class="inline-list">
-      {
-        navRoutes.map((route) => (
-          <li>
-            <a href={routes[route][locale]} aria-current={route === current ? 'page' : undefined}>
-              {ui.nav[route]}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
+  {
+    showNav ? (
+      <nav aria-label={ui.a11y.mainNavigation}>
+        <ol class="pin-header">
+          {navRoutes.map((route) => (
+            <li>
+              <span class="pad" aria-hidden="true" />
+              <a href={routes[route][locale]} aria-current={route === current ? 'page' : undefined}>
+                {ui.nav[route]}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    ) : (
+      <span class="site-name" translate="no">
+        {ui.site.name}
+      </span>
+    )
+  }
   <LanguageSwitcher locale={locale} page={page} />
 </header>
 
@@ -37,8 +46,64 @@ const navRoutes: RouteKey[] = showProjects
   .site-header {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    gap: var(--space-3);
+    gap: var(--space-2) var(--space-4);
     padding-block: var(--space-3);
+  }
+
+  .site-name {
+    font-weight: var(--weight-bold);
+  }
+
+  /*
+   * A row of header pins on the board: pin 1 has the square pad, the page
+   * you are on has a filled one.
+   */
+  .pin-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pin-header li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .pin-header a {
+    display: inline-block;
+    padding-block: 0.6rem;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .pin-header a:hover {
+    text-decoration: underline;
+  }
+
+  .pin-header a[aria-current="page"] {
+    font-weight: var(--weight-bold);
+  }
+
+  .pad {
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 2px solid var(--color-lead);
+    border-radius: 50%;
+  }
+
+  li:first-child .pad {
+    border-radius: 0;
+  }
+
+  li:has(a[aria-current="page"]) .pad {
+    background: var(--color-link);
+    border-color: var(--color-link);
   }
 </style>

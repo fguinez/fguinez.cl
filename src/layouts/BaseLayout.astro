@@ -1,4 +1,5 @@
 ---
+import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import Head from '../components/Head.astro';
@@ -20,12 +21,14 @@ const { locale, page, title, description } = Astro.props;
 const ui = uiFor(locale);
 if (Astro.site === undefined) throw new Error('`site` must be set in astro.config');
 
+const profile = await content.profile(locale);
 const meta = buildMeta({
   site: Astro.site,
   siteName: ui.site.name,
   locale,
   page,
   description: description ?? ui.site.description,
+  imageAlt: ui.og.alt(profile?.name ?? ui.site.name),
   ...(title === undefined ? {} : { title }),
 });
 const showProjects = (await content.projects(locale)).length > 0;
@@ -38,7 +41,7 @@ const showProjects = (await content.projects(locale)).length > 0;
   </head>
   <body>
     <a class="skip-link" href="#content">{ui.a11y.skipToContent}</a>
-    <SiteHeader locale={locale} page={page} showProjects={showProjects} />
+    <SiteHeader locale={locale} page={page} showProjects={showProjects} showNav={page.route !== 'home'} />
     <main id="content" class="container">
       <slot />
     </main>
