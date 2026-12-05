@@ -1,0 +1,6 @@
+# zizmor configuration: https://docs.zizmor.sh/configuration/
+rules:
+  dependabot-cooldown:
+    config:
+      # ADR 0013 sets a three-day cooldown; zizmor's default minimum is seven.
+      days: 3

@@ -27,7 +27,7 @@ pnpm build           # astro build + dist/_headers
 pnpm test:e2e        # Playwright e2e + axe (+ visual in CI); needs a build
 pnpm check:links     # needs a build
 pnpm check:budget    # needs a build
-pnpm lighthouse      # needs a build
+pnpm lighthouse      # needs a build; CI shards it by preset and page
 ```
 
 Format with `pnpm format`. Serve the build like production with `pnpm preview`.
@@ -38,7 +38,7 @@ Render `public/favicon.ico` from `public/favicon.svg` with `pnpm favicon` and co
 
 | Change                      | Run                                                                              |
 | --------------------------- | -------------------------------------------------------------------------------- |
-| `src/lib/`                  | `pnpm test:coverage` (add parametrized AAA tests in `tests/unit/`)               |
+| `src/lib/`                  | `pnpm test:coverage` (AAA tests and fast-check properties in `tests/unit/`)      |
 | Schemas or content          | `pnpm check`, `pnpm build`, `pnpm test:e2e`                                      |
 | Components, layouts, CSS    | `pnpm build`, `pnpm test:e2e`, then the visual baselines flow in CONTRIBUTING.md |
 | Headers or `wrangler.jsonc` | `pnpm test` and `pnpm test:e2e` (they assert the headers)                        |

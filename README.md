@@ -1,7 +1,10 @@
 # fguinez.cl
 
 [![CI](https://github.com/fguinez/fguinez.cl/actions/workflows/ci.yml/badge.svg)](https://github.com/fguinez/fguinez.cl/actions/workflows/ci.yml)
+[![Deploy](https://img.shields.io/github/deployments/fguinez/fguinez.cl/production?label=deploy)](https://github.com/fguinez/fguinez.cl/actions/workflows/ci.yml?query=branch%3Amain)
+[![Release](https://img.shields.io/github/v/release/fguinez/fguinez.cl)](CHANGELOG.md)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/fguinez/fguinez.cl/badge)](https://scorecard.dev/viewer/?uri=github.com/fguinez/fguinez.cl)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17520/badge)](https://www.bestpractices.dev/projects/17520)
 
 Source of [fguinez.cl](https://fguinez.cl), the personal site of Francisco Guíñez:
 profile, experience, contact and, later, projects. Spanish at `/`, English at `/en/`.
