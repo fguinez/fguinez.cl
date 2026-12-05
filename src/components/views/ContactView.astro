@@ -20,7 +20,7 @@ const description =
     : undefined;
 ---
 
-<BaseLayout locale={locale} page={{ route: 'contact' }} title={ui.contact.title} description={description}>
+<BaseLayout locale={locale} page={{ route: 'contact' }} title={ui.contact.title} description={description} preloadMono={false}>
   <h1 class="heading">{ui.contact.title}</h1>
   {
     links.length > 0 && (

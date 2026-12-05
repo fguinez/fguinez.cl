@@ -47,6 +47,13 @@ describe('buildCsp', () => {
     expect(csp).toContain("default-src 'none'");
   });
 
+  it('enforces Trusted Types with no policies allowed', () => {
+    const csp = buildCsp({ scripts: [], styles: [] });
+
+    expect(csp).toContain("require-trusted-types-for 'script'");
+    expect(csp).toContain("trusted-types 'none'");
+  });
+
   it('adds hashes to the matching directive', () => {
     const csp = buildCsp({ scripts: ["'sha384-s'"], styles: ["'sha384-t'"] });
 

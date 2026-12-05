@@ -15,9 +15,10 @@ interface Props {
   page: Page;
   title?: string;
   description?: string | undefined;
+  preloadMono?: boolean;
 }
 
-const { locale, page, title, description } = Astro.props;
+const { locale, page, title, description, preloadMono = true } = Astro.props;
 const ui = uiFor(locale);
 if (Astro.site === undefined) throw new Error('`site` must be set in astro.config');
 
@@ -48,7 +49,7 @@ const showProjects = (await content.projects(locale)).length > 0;
 <!doctype html>
 <html lang={meta.lang}>
   <head>
-    <Head meta={meta} />
+    <Head meta={meta} preloadMono={preloadMono} />
   </head>
   <body>
     <a class="skip-link" href="#content">{ui.a11y.skipToContent}</a>
