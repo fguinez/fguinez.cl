@@ -18,6 +18,7 @@ Superseded records stay, marked as such, so the history of a choice is readable.
 | [0010](0010-visual-baselines-on-linux.md)        | Visual baselines recorded in a pinned Linux image |
 | [0011](0011-typescript-6.md)                     | TypeScript 6 until `astro check` supports 7       |
 | [0012](0012-main-ruleset.md)                     | `main` ruleset without a merge queue              |
-| [0013](0013-datasheet-design.md)                 | Datasheet design, B612 and committed OG cards     |
+| [0013](0013-dependabot.md)                       | Dependabot for dependency updates                 |
+| [0014](0014-datasheet-design.md)                 | Datasheet design, B612 and committed OG cards     |
 
 Template: copy any record, keep the headings, and add a row above.

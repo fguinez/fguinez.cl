@@ -1,6 +1,6 @@
 # 0009. Supply-chain defaults
 
-- Status: accepted
+- Status: accepted; the Renovate part is superseded by [0013](0013-dependabot.md)
 - Date: 2026-12-04
 
 ## Context
