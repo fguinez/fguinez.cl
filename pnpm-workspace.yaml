@@ -16,3 +16,7 @@ minimumReleaseAgeExclude:
   - lefthook-windows-arm64@2.3.1
   - lefthook-windows-x64@2.3.1
   - lefthook@2.3.1
+# Patched releases for advisories in linkinator's glob and minimatch (dev-only).
+overrides:
+  linkinator>glob: 14.0.7
+  linkinator>minimatch: 11.0.10
