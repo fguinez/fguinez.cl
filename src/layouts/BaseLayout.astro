@@ -1,4 +1,5 @@
 ---
+import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import Head from '../components/Head.astro';
@@ -6,12 +7,12 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { content } from '../content/repository.ts';
 import { type Locale, type Page, uiFor } from '../lib/i18n/index.ts';
+import { currentPosition } from '../lib/profile.ts';
 import { buildMeta } from '../lib/seo.ts';
 
 interface Props {
   locale: Locale;
   page: Page;
-  /** Omitted on the home page, which is titled by the site name alone. */
   title?: string;
   description?: string;
 }
@@ -20,12 +21,25 @@ const { locale, page, title, description } = Astro.props;
 const ui = uiFor(locale);
 if (Astro.site === undefined) throw new Error('`site` must be set in astro.config');
 
+const [profile, experience, education] = await Promise.all([
+  content.profile(locale),
+  content.experience(locale),
+  content.education(locale),
+]);
+// The default description states only CV facts: current role, employer and degree.
+const role = currentPosition(experience.map(({ data }) => data));
+const degree = education[0]?.data;
+const factualDescription =
+  role && degree
+    ? ui.home.describe(role.role, role.organization, degree.program, degree.institution)
+    : ui.site.description;
 const meta = buildMeta({
   site: Astro.site,
   siteName: ui.site.name,
   locale,
   page,
-  description: description ?? ui.site.description,
+  description: description ?? factualDescription,
+  imageAlt: ui.og.alt(profile?.name ?? ui.site.name),
   ...(title === undefined ? {} : { title }),
 });
 const showProjects = (await content.projects(locale)).length > 0;

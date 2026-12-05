@@ -1,10 +1,9 @@
 ---
 import { content } from '../../content/repository.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { formatPeriod } from '../../lib/dates.ts';
 import { type Locale, uiFor } from '../../lib/i18n/index.ts';
 import CvLink from '../CvLink.astro';
-import Timeline from '../Timeline.astro';
+import PeriodTable from '../PeriodTable.astro';
 
 interface Props {
   locale: Locale;
@@ -22,16 +21,19 @@ const positions = experience.map(({ data }) => ({ ...data, title: data.role, pla
 const work = positions.filter((item) => item.kind === 'work');
 const extracurricular = positions.filter((item) => item.kind === 'extracurricular');
 const studies = education.map(({ data }) => ({ ...data, title: data.program, place: data.institution }));
+const papers = research.map(({ data }) => data);
 ---
 
 <BaseLayout locale={locale} page={{ route: 'experience' }} title={ui.experience.title}>
-  <h1>{ui.experience.title}</h1>
-  <p><CvLink locale={locale} /></p>
+  <div class="intro">
+    <h1>{ui.experience.title}</h1>
+    <CvLink locale={locale} />
+  </div>
   {
     work.length > 0 && (
       <section aria-labelledby="work">
         <h2 id="work">{ui.experience.work}</h2>
-        <Timeline locale={locale} presentLabel={ui.experience.present} items={work} />
+        <PeriodTable locale={locale} caption={ui.experience.captions.work} subject={ui.experience.position} rows={work} />
       </section>
     )
   }
@@ -39,27 +41,15 @@ const studies = education.map(({ data }) => ({ ...data, title: data.program, pla
     studies.length > 0 && (
       <section aria-labelledby="education">
         <h2 id="education">{ui.experience.education}</h2>
-        <Timeline locale={locale} presentLabel={ui.experience.present} items={studies} />
+        <PeriodTable locale={locale} caption={ui.experience.captions.education} subject={ui.experience.program} rows={studies} />
       </section>
     )
   }
   {
-    research.length > 0 && (
+    papers.length > 0 && (
       <section aria-labelledby="research">
         <h2 id="research">{ui.experience.research}</h2>
-        <ul>
-          {research.map(({ data }) => (
-            <li>
-              {data.url ? <a href={data.url}>{data.title}</a> : data.title}
-              {data.start && (
-                <span class="muted"> · {formatPeriod(data.start, data.end, locale, ui.experience.present)}</span>
-              )}
-              {data.highlights.map((highlight) => (
-                <p>{highlight}</p>
-              ))}
-            </li>
-          ))}
-        </ul>
+        <PeriodTable locale={locale} caption={ui.experience.captions.research} subject={ui.experience.researchWork} rows={papers} />
       </section>
     )
   }
@@ -67,7 +57,7 @@ const studies = education.map(({ data }) => ({ ...data, title: data.program, pla
     extracurricular.length > 0 && (
       <section aria-labelledby="extracurricular">
         <h2 id="extracurricular">{ui.experience.extracurricular}</h2>
-        <Timeline locale={locale} presentLabel={ui.experience.present} items={extracurricular} />
+        <PeriodTable locale={locale} caption={ui.experience.captions.extracurricular} subject={ui.experience.position} rows={extracurricular} />
       </section>
     )
   }
@@ -75,15 +65,68 @@ const studies = education.map(({ data }) => ({ ...data, title: data.program, pla
     skills.length > 0 && (
       <section aria-labelledby="skills">
         <h2 id="skills">{ui.experience.skills}</h2>
-        <dl>
-          {skills.map((group) => (
-            <>
-              <dt>{group.category ? `${group.category} · ${group.name}` : group.name}</dt>
-              <dd>{group.items.join(', ')}</dd>
-            </>
-          ))}
-        </dl>
+        <table class="spec skills">
+          <caption>{ui.experience.captions.skills}</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="col-area">{ui.experience.area}</th>
+              <th scope="col">{ui.experience.details}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {skills.map((group) => (
+              <tr>
+                <th scope="row">
+                  {group.category && <span class="muted category">{group.category}</span>}
+                  <span>{group.name}</span>
+                </th>
+                <td>{group.items.join(', ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </section>
     )
   }
 </BaseLayout>
+
+<style>
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-5);
+    padding-block-start: var(--space-4);
+  }
+
+  .intro h1 {
+    margin: 0;
+  }
+
+  section:first-of-type h2 {
+    margin-block-start: var(--space-5);
+  }
+
+  .skills {
+    table-layout: fixed;
+  }
+
+  .col-area {
+    width: 34rem;
+  }
+
+  .skills tbody th {
+    font-weight: var(--weight-bold);
+  }
+
+  .skills tbody th span {
+    display: block;
+  }
+
+  .category {
+    font-size: var(--font-size-sm);
+    font-weight: var(--weight-regular);
+  }
+
+</style>

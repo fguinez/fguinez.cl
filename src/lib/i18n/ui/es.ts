@@ -10,6 +10,29 @@ export const es = {
     mainNavigation: 'Navegación principal',
     languageSwitcher: 'Idioma',
   },
+  home: {
+    describe: (role, organization, program, institution) =>
+      `${role} en ${organization}. ${program}, ${institution}.`,
+    roleAt: 'en',
+    taglinePlaceholder: '[marcador: frase de presentación]',
+    pinoutCaption: 'Configuración de pines, vista superior',
+    rolesSince: (count, year) => `${count} ${count === 1 ? 'cargo' : 'cargos'} desde ${year}`,
+    projectCount: (count) => `${count} ${count === 1 ? 'proyecto' : 'proyectos'}`,
+    cvFile: (size) => `PDF, ${size}`,
+    contactPin: 'Correo y perfiles',
+    ncCode: 'NC',
+    notConnected: 'Sin conexión',
+  },
+  links: {
+    email: 'Correo',
+    github: 'GitHub',
+    linkedin: 'LinkedIn',
+    website: 'Sitio web',
+    other: 'Enlace',
+  },
+  og: {
+    alt: (name) => `Diagrama de pines de un circuito integrado rotulado fguinez.cl, junto al nombre ${name}`,
+  },
   nav: {
     home: 'Inicio',
     experience: 'Experiencia',
@@ -24,10 +47,25 @@ export const es = {
     education: 'Formación',
     skills: 'Habilidades',
     present: 'actualidad',
-    downloadCv: 'Descargar CV (PDF)',
+    downloadCv: 'Descargar CV',
+    period: 'Periodo',
+    position: 'Cargo y organización',
+    program: 'Programa e institución',
+    researchWork: 'Trabajo',
+    details: 'Detalle',
+    area: 'Área',
+    undated: 'Sin fecha',
+    captions: {
+      work: 'Cargos, del más reciente al más antiguo',
+      education: 'Estudios, del más reciente al más antiguo',
+      research: 'Trabajos de investigación',
+      extracurricular: 'Actividades fuera del trabajo, de la más reciente a la más antigua',
+      skills: 'Herramientas y conocimientos, por área',
+    },
   },
   projects: {
     title: 'Proyectos',
+    statusLabel: 'Estado',
     status: {
       active: 'Activo',
       paused: 'En pausa',
@@ -45,7 +83,9 @@ export const es = {
   },
   notFound: {
     title: 'Página no encontrada',
-    message: 'La dirección no existe o cambió de lugar.',
+    heading: 'Pin sin conexión',
+    message:
+      'Esta dirección no lleva a ninguna página. Puede que exista con otro nombre o que nunca haya existido.',
     backHome: 'Volver al inicio',
   },
   footer: {

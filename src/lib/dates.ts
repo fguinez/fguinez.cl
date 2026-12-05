@@ -46,3 +46,9 @@ export function byMostRecent<T extends { start: YearMonth; end?: YearMonth | und
   if (endA !== endB) return endB.localeCompare(endA);
   return b.start.localeCompare(a.start);
 }
+
+/** The earliest year among `YYYY` or `YYYY-MM` values, or `undefined` for none. */
+export function earliestYear(values: readonly YearMonth[]): number | undefined {
+  const years = values.map((value) => parse(value).year);
+  return years.length === 0 ? undefined : Math.min(...years);
+}

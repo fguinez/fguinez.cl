@@ -1,11 +1,42 @@
 ---
 import { cvPath, type Locale, uiFor } from '../lib/i18n/index.ts';
+import { cvSize } from './cv-file.ts';
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
+const ui = uiFor(locale);
+const size = await cvSize(locale);
 ---
 
-<a href={cvPath(locale)} download type="application/pdf">{uiFor(locale).experience.downloadCv}</a>
+<a class="cv-link" href={cvPath(locale)} download type="application/pdf">
+  <span class="label">{ui.experience.downloadCv}</span>
+  <span class="detail">{ui.home.cvFile(size)}</span>
+</a>
+
+<style>
+  /* The one button on the site: a pad you can solder to. */
+  .cv-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    border: 2px solid var(--color-link);
+    border-radius: var(--radius);
+    font-weight: var(--weight-bold);
+    text-decoration: none;
+  }
+
+  .cv-link:hover {
+    text-decoration: underline;
+  }
+
+  .detail {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    font-weight: var(--weight-regular);
+  }
+</style>

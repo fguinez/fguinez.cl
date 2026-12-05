@@ -10,6 +10,29 @@ export const en = {
     mainNavigation: 'Main navigation',
     languageSwitcher: 'Language',
   },
+  home: {
+    describe: (role, organization, program, institution) =>
+      `${role} at ${organization}. ${program}, ${institution}.`,
+    roleAt: 'at',
+    taglinePlaceholder: '[placeholder: tagline]',
+    pinoutCaption: 'Pin configuration, top view',
+    rolesSince: (count, year) => `${count} ${count === 1 ? 'role' : 'roles'} since ${year}`,
+    projectCount: (count) => `${count} ${count === 1 ? 'project' : 'projects'}`,
+    cvFile: (size) => `PDF, ${size}`,
+    contactPin: 'Email and profiles',
+    ncCode: 'NC',
+    notConnected: 'Not connected',
+  },
+  links: {
+    email: 'Email',
+    github: 'GitHub',
+    linkedin: 'LinkedIn',
+    website: 'Website',
+    other: 'Link',
+  },
+  og: {
+    alt: (name) => `Pin diagram of an integrated circuit marked fguinez.cl, next to the name ${name}`,
+  },
   nav: {
     home: 'Home',
     experience: 'Experience',
@@ -24,10 +47,25 @@ export const en = {
     education: 'Education',
     skills: 'Skills',
     present: 'present',
-    downloadCv: 'Download CV (PDF)',
+    downloadCv: 'Download CV',
+    period: 'Period',
+    position: 'Role and organization',
+    program: 'Program and institution',
+    researchWork: 'Work',
+    details: 'Details',
+    area: 'Area',
+    undated: 'Undated',
+    captions: {
+      work: 'Roles, most recent first',
+      education: 'Studies, most recent first',
+      research: 'Research work',
+      extracurricular: 'Activities outside work, most recent first',
+      skills: 'Tools and knowledge, by area',
+    },
   },
   projects: {
     title: 'Projects',
+    statusLabel: 'Status',
     status: {
       active: 'Active',
       paused: 'Paused',
@@ -45,7 +83,8 @@ export const en = {
   },
   notFound: {
     title: 'Page not found',
-    message: 'This address does not exist or has moved.',
+    heading: 'No connection',
+    message: "This address doesn't lead to any page. It may live under another name, or it never existed.",
     backHome: 'Back to home',
   },
   footer: {

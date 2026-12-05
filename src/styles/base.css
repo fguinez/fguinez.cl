@@ -1,4 +1,4 @@
-/* Neutral base layout. Deliberately plain: designs replace it. */
+/* Page-wide rules: paper, ink, links, headings and the datasheet table. */
 *,
 *::before,
 *::after {
@@ -16,40 +16,89 @@ body {
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: var(--font-size-md);
+  font-weight: var(--weight-regular);
   line-height: var(--line-height);
 }
 
 a {
   color: var(--color-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
 }
 
 :focus-visible {
   outline: var(--focus-ring);
-  outline-offset: 2px;
+  outline-offset: 3px;
+}
+
+img,
+svg {
+  max-width: 100%;
 }
 
 img {
-  max-width: 100%;
   height: auto;
 }
 
-h1 {
-  font-size: var(--font-size-xl);
-  line-height: 1.2;
+h1,
+h2,
+h3 {
+  font-weight: var(--weight-bold);
+  line-height: var(--line-height-tight);
+  text-wrap: balance;
 }
 
+h1 {
+  margin-block: 0 var(--space-4);
+  font-size: var(--font-size-xl);
+}
+
+/* A datasheet section opens under a heavy rule, the way printed sheets do. */
 h2 {
+  margin-block: var(--space-6) var(--space-3);
+  padding-block-start: var(--space-2);
+  border-block-start: var(--rule-strong);
   font-size: var(--font-size-lg);
 }
 
-.container {
+h3 {
+  margin-block: 0;
+  font-size: var(--font-size-md);
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+p {
   max-width: var(--measure);
+}
+
+.container {
+  max-width: var(--page-width);
   margin-inline: auto;
   padding-inline: var(--space-3);
 }
 
+@media (min-width: 48rem) {
+  .container {
+    padding-inline: var(--space-5);
+  }
+}
+
 .muted {
   color: var(--color-text-muted);
+}
+
+.data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .skip-link {
@@ -57,7 +106,8 @@ h2 {
   inset-inline-start: var(--space-3);
   inset-block-start: calc(-1 * var(--space-6));
   padding: var(--space-2) var(--space-3);
-  background: var(--color-surface);
+  background: var(--color-bg);
+  border: var(--rule);
 }
 
 .skip-link:focus {
@@ -67,8 +117,100 @@ h2 {
 .inline-list {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-3);
+  gap: var(--space-2) var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/*
+ * Characteristics table: a heavy rule under the header, hairlines between
+ * rows. Under 60rem each row stacks; the header row stays for screen readers.
+ */
+.spec {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-md);
+}
+
+.spec th,
+.spec td {
+  padding: var(--space-3) var(--space-3) var(--space-3) 0;
+  text-align: start;
+  vertical-align: top;
+}
+
+.spec caption {
+  padding-block-end: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-align: start;
+}
+
+.spec thead th {
+  padding-block: var(--space-2);
+  border-block-end: var(--rule-strong);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--weight-bold);
+}
+
+.spec tbody tr + tr > * {
+  border-block-start: var(--rule);
+}
+
+.spec ul {
+  margin: 0;
+  padding-inline-start: 1.1em;
+}
+
+.spec li + li {
+  margin-block-start: var(--space-2);
+}
+
+@media (max-width: 59.99rem) {
+  .spec thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .spec,
+  .spec caption,
+  .spec tbody,
+  .spec tr,
+  .spec th,
+  .spec td {
+    display: block;
+  }
+
+  .spec tr {
+    padding-block: var(--space-3);
+  }
+
+  .spec tbody tr + tr {
+    border-block-start: var(--rule);
+  }
+
+  .spec tbody tr + tr > * {
+    border-block-start: 0;
+  }
+
+  .spec th,
+  .spec td {
+    padding: 0 0 var(--space-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+    transition: none;
+    animation: none;
+  }
 }
