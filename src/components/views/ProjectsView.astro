@@ -17,3 +17,10 @@ const ui = uiFor(locale);
   <h1>{ui.projects.title}</h1>
   <ProjectList locale={locale} projects={projects} />
 </BaseLayout>
+
+<style>
+  h1 {
+    font-size: var(--font-size-sign);
+    line-height: 0.95;
+  }
+</style>

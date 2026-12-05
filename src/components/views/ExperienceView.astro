@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatPeriod } from '../../lib/dates.ts';
 import { type Locale, uiFor } from '../../lib/i18n/index.ts';
 import CvLink from '../CvLink.astro';
-import Timeline from '../Timeline.astro';
+import Timetable from '../Timetable.astro';
 
 interface Props {
   locale: Locale;
@@ -22,16 +22,38 @@ const positions = experience.map(({ data }) => ({ ...data, title: data.role, pla
 const work = positions.filter((item) => item.kind === 'work');
 const extracurricular = positions.filter((item) => item.kind === 'extracurricular');
 const studies = education.map(({ data }) => ({ ...data, title: data.program, place: data.institution }));
+
+const sections = [
+  { id: 'work', label: ui.experience.work, show: work.length > 0 },
+  { id: 'education', label: ui.experience.education, show: studies.length > 0 },
+  { id: 'research', label: ui.experience.research, show: research.length > 0 },
+  { id: 'extracurricular', label: ui.experience.extracurricular, show: extracurricular.length > 0 },
+  { id: 'skills', label: ui.experience.skills, show: skills.length > 0 },
+].filter((section) => section.show);
 ---
 
 <BaseLayout locale={locale} page={{ route: 'experience' }} title={ui.experience.title}>
-  <h1>{ui.experience.title}</h1>
-  <p><CvLink locale={locale} /></p>
+  <div class="intro">
+    <h1>{ui.experience.title}</h1>
+    <p><CvLink locale={locale} class="action" /></p>
+  </div>
+  <nav class="sections" aria-labelledby="on-this-page">
+    <h2 id="on-this-page" class="visually-hidden">{ui.experience.onThisPage}</h2>
+    <ul class="inline-list">
+      {sections.map((section) => <li><a href={`#${section.id}`}>{section.label}</a></li>)}
+    </ul>
+  </nav>
   {
     work.length > 0 && (
       <section aria-labelledby="work">
         <h2 id="work">{ui.experience.work}</h2>
-        <Timeline locale={locale} presentLabel={ui.experience.present} items={work} />
+        <p class="muted">{ui.experience.order}</p>
+        <Timetable
+          locale={locale}
+          caption={ui.experience.work}
+          placeLabel={ui.experience.organization}
+          rows={work}
+        />
       </section>
     )
   }
@@ -39,7 +61,12 @@ const studies = education.map(({ data }) => ({ ...data, title: data.program, pla
     studies.length > 0 && (
       <section aria-labelledby="education">
         <h2 id="education">{ui.experience.education}</h2>
-        <Timeline locale={locale} presentLabel={ui.experience.present} items={studies} />
+        <Timetable
+          locale={locale}
+          caption={ui.experience.education}
+          placeLabel={ui.experience.institution}
+          rows={studies}
+        />
       </section>
     )
   }
@@ -47,12 +74,12 @@ const studies = education.map(({ data }) => ({ ...data, title: data.program, pla
     research.length > 0 && (
       <section aria-labelledby="research">
         <h2 id="research">{ui.experience.research}</h2>
-        <ul>
+        <ul class="research">
           {research.map(({ data }) => (
             <li>
-              {data.url ? <a href={data.url}>{data.title}</a> : data.title}
+              <h3>{data.url ? <a href={data.url}>{data.title}</a> : data.title}</h3>
               {data.start && (
-                <span class="muted"> · {formatPeriod(data.start, data.end, locale, ui.experience.present)}</span>
+                <p class="muted">{formatPeriod(data.start, data.end, locale, ui.experience.present)}</p>
               )}
               {data.highlights.map((highlight) => (
                 <p>{highlight}</p>
@@ -67,7 +94,12 @@ const studies = education.map(({ data }) => ({ ...data, title: data.program, pla
     extracurricular.length > 0 && (
       <section aria-labelledby="extracurricular">
         <h2 id="extracurricular">{ui.experience.extracurricular}</h2>
-        <Timeline locale={locale} presentLabel={ui.experience.present} items={extracurricular} />
+        <Timetable
+          locale={locale}
+          caption={ui.experience.extracurricular}
+          placeLabel={ui.experience.organization}
+          rows={extracurricular}
+        />
       </section>
     )
   }
@@ -75,15 +107,83 @@ const studies = education.map(({ data }) => ({ ...data, title: data.program, pla
     skills.length > 0 && (
       <section aria-labelledby="skills">
         <h2 id="skills">{ui.experience.skills}</h2>
-        <dl>
+        <dl class="skills">
           {skills.map((group) => (
-            <>
-              <dt>{group.category ? `${group.category} · ${group.name}` : group.name}</dt>
+            <div>
+              <dt>
+                {group.category && <span class="muted">{group.category} · </span>}
+                {group.name}
+              </dt>
               <dd>{group.items.join(', ')}</dd>
-            </>
+            </div>
           ))}
         </dl>
       </section>
     )
   }
 </BaseLayout>
+
+<style>
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .intro h1 {
+    font-size: var(--font-size-sign);
+    line-height: 0.95;
+  }
+
+  .sections {
+    padding-block: var(--space-3);
+    border-block: 1px solid var(--color-border);
+    font-weight: var(--weight-strong);
+  }
+
+  .sections a {
+    display: inline-block;
+    padding-block: var(--space-1);
+  }
+
+  section {
+    scroll-margin-block-start: var(--space-4);
+  }
+
+  section h2 {
+    font-size: var(--font-size-xl);
+  }
+
+  .research {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .research h3 {
+    font-size: var(--font-size-lg);
+  }
+
+  .research p {
+    margin-block: var(--space-1) 0;
+  }
+
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--space-4);
+    margin: 0;
+  }
+
+  .skills dt {
+    font-weight: var(--weight-strong);
+  }
+
+  .skills dd {
+    margin: var(--space-1) 0 0;
+  }
+</style>

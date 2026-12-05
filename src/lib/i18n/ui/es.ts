@@ -4,11 +4,16 @@ export const es = {
   site: {
     name: 'fguinez.cl',
     description: 'Sitio personal: perfil, experiencia y contacto.',
+    tagline: '[marcador: frase de presentación]',
   },
   a11y: {
     skipToContent: 'Ir al contenido',
     mainNavigation: 'Navegación principal',
     languageSwitcher: 'Idioma',
+  },
+  home: {
+    routeTitle: 'Recorrido',
+    seeTimetable: 'Ver el itinerario completo',
   },
   nav: {
     home: 'Inicio',
@@ -25,6 +30,14 @@ export const es = {
     skills: 'Habilidades',
     present: 'actualidad',
     downloadCv: 'Descargar CV (PDF)',
+    onThisPage: 'En esta página',
+    order: 'Del cargo actual hacia atrás.',
+    departure: 'Salida',
+    arrival: 'Llegada',
+    station: 'Estación',
+    organization: 'Organización',
+    institution: 'Institución',
+    remarks: 'Observaciones',
   },
   projects: {
     title: 'Proyectos',
@@ -33,6 +46,7 @@ export const es = {
       paused: 'En pausa',
       archived: 'Archivado',
     },
+    statusLabel: 'Estado',
     year: 'Año',
     role: 'Rol',
     stack: 'Tecnologías',
@@ -42,11 +56,20 @@ export const es = {
   },
   contact: {
     title: 'Contacto',
+    kinds: {
+      email: 'Correo',
+      github: 'GitHub',
+      linkedin: 'LinkedIn',
+      website: 'Sitio web',
+      other: 'Otro',
+    },
   },
   notFound: {
-    title: 'Página no encontrada',
-    message: 'La dirección no existe o cambió de lugar.',
+    title: 'Tren no programado',
+    message:
+      'Ningún servicio llega a esta dirección. Puede que la ruta haya cambiado o que el enlace tenga un error.',
     backHome: 'Volver al inicio',
+    seeTimetable: 'Ver el itinerario',
   },
   footer: {
     sourceCode: 'Código fuente',

@@ -2,7 +2,10 @@
 import { content } from '../../content/repository.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { type Locale, routes, uiFor } from '../../lib/i18n/index.ts';
+import { linkText } from '../../lib/links.ts';
+import { buildRoute } from '../../lib/route.ts';
 import CvLink from '../CvLink.astro';
+import Route from '../Route.astro';
 
 interface Props {
   locale: Locale;
@@ -10,22 +13,67 @@ interface Props {
 
 const { locale } = Astro.props;
 const ui = uiFor(locale);
-const profile = await content.profile(locale);
+const [profile, experience, education, links] = await Promise.all([
+  content.profile(locale),
+  content.experience(locale),
+  content.education(locale),
+  content.links(),
+]);
+const stations = buildRoute(
+  education.map(({ data }) => ({ ...data, place: data.institution, title: data.program })),
+  experience
+    .filter(({ data }) => data.kind === 'work')
+    .map(({ data }) => ({ ...data, place: data.organization, title: data.role })),
+);
+const email = links.find((link) => link.kind === 'email');
 ---
 
 <BaseLayout locale={locale} page={{ route: 'home' }} {...profile && { description: profile.headline }}>
-  <h1>{profile?.name ?? ui.site.name}</h1>
+  <h1 class="sign">{profile?.name ?? ui.site.name}</h1>
+  <p class="tagline placeholder">{ui.site.tagline}</p>
   {profile && <p class="headline">{profile.headline}</p>}
-  {profile && <p>{profile.summary}</p>}
-  <ul class="inline-list">
-    <li><a href={routes.experience[locale]}>{ui.nav.experience}</a></li>
-    <li><a href={routes.contact[locale]}>{ui.nav.contact}</a></li>
+  {
+    stations.length > 0 && (
+      <Route locale={locale} title={ui.home.routeTitle} presentLabel={ui.experience.present} stations={stations} />
+    )
+  }
+  <ul class="inline-list actions">
+    <li><a class="action" href={routes.experience[locale]}>{ui.home.seeTimetable}</a></li>
     <li><CvLink locale={locale} /></li>
+    {email && <li><a href={email.url} translate="no">{linkText(email)}</a></li>}
   </ul>
+  {profile && <p class="summary">{profile.summary}</p>}
 </BaseLayout>
 
 <style>
-  .headline {
+  .sign {
+    margin-block: var(--space-4) var(--space-2);
+    font-size: var(--font-size-sign);
+    line-height: 0.92;
+  }
+
+  .tagline {
+    margin-block: 0;
     font-size: var(--font-size-lg);
+  }
+
+  .headline {
+    margin-block: var(--space-2) 0;
+    color: var(--color-text-muted);
+  }
+
+  .actions {
+    align-items: center;
+  }
+
+  .actions a:not(.action) {
+    display: inline-block;
+    padding-block: var(--space-2);
+  }
+
+  .summary {
+    margin-block-start: var(--space-5);
+    padding-block-start: var(--space-4);
+    border-block-start: 1px solid var(--color-border);
   }
 </style>

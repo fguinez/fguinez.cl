@@ -1,0 +1,146 @@
+---
+import { formatPeriod } from '../lib/dates.ts';
+import { type Locale, routes } from '../lib/i18n/index.ts';
+import type { Station } from '../lib/route.ts';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  presentLabel: string;
+  stations: readonly Station[];
+}
+
+const { locale, title, presentLabel, stations } = Astro.props;
+const experience = routes.experience[locale];
+---
+
+<section class="route" aria-labelledby="route-title">
+  <h2 id="route-title" class="route-title">{title}</h2>
+  <ol class="stations">
+    {
+      stations.map((station) => (
+        <li class:list={['station', { current: station.current }]}>
+          <a href={`${experience}#${station.section}`}>
+            <span class="when">{formatPeriod(station.start, station.end, locale, presentLabel)}</span>
+            <span class="name">{station.name}</span>
+            <span class="detail">
+              {station.title}
+              {station.name !== station.place && <>, {station.place}</>}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .route {
+    margin-block: var(--space-5);
+  }
+
+  .route-title {
+    margin-block: 0 var(--space-3);
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+    font-weight: var(--weight-strong);
+    color: var(--color-text-muted);
+  }
+
+  .stations {
+    --gap: var(--space-4);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: var(--gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .station {
+    position: relative;
+    padding-block-start: calc(var(--marker) + var(--space-3));
+  }
+
+  /* The track: each station draws the segment to the next one. */
+  .station:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    inset-block-start: calc((var(--marker) - var(--track)) / 2);
+    inset-inline: 0 calc(-1 * var(--gap));
+    block-size: var(--track);
+    background: var(--color-track);
+  }
+
+  .station::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: var(--marker);
+    block-size: var(--marker);
+    border: var(--track) solid var(--color-track);
+    border-radius: 50%;
+    background: var(--color-bg);
+  }
+
+  .station.current::after {
+    background: var(--color-signal);
+  }
+
+  .station a {
+    display: grid;
+    gap: var(--space-1);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .when {
+    font-family: var(--font-sign);
+    font-weight: var(--weight-time);
+    font-size: var(--font-size-lg);
+    line-height: 1;
+  }
+
+  .name {
+    font-family: var(--font-sign);
+    font-weight: var(--weight-sign);
+    font-size: var(--font-size-station);
+    line-height: 1.05;
+    color: var(--color-link);
+    text-wrap: balance;
+  }
+
+  .station a:hover .name {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+  }
+
+  .detail {
+    max-inline-size: 24rem;
+  }
+
+  @media (max-width: 47.99rem) {
+    .stations {
+      grid-auto-flow: row;
+      gap: var(--space-4);
+    }
+
+    .station {
+      padding-block-start: 0;
+      padding-inline-start: calc(var(--marker) + var(--space-3));
+    }
+
+    .station:not(:last-child)::before {
+      inset-block: calc(var(--marker) / 2) calc(-1 * var(--space-4));
+      inset-inline: calc((var(--marker) - var(--track)) / 2) auto;
+      inline-size: var(--track);
+      block-size: auto;
+    }
+
+    .station::after {
+      inset-block-start: 0.125rem;
+    }
+  }
+</style>

@@ -1,10 +1,11 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import { render } from 'astro:content';
 import type { LocalizedEntry } from '../../content/repository.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { type Locale, routes, uiFor } from '../../lib/i18n/index.ts';
 import { liveUrl } from '../../lib/projects.ts';
+import { ogImageSize } from '../../lib/seo.ts';
 
 interface Props {
   locale: Locale;
@@ -16,24 +17,82 @@ const { slug, data, entry } = project;
 const ui = uiFor(locale);
 const live = liveUrl(data.live, Astro.site?.host ?? 'fguinez.cl');
 const { Content } = await render(entry);
+const cover = data.cover
+  ? await getImage({ src: data.cover.src, format: 'png', fit: 'cover', ...ogImageSize })
+  : undefined;
+const image = cover && data.cover ? { src: cover.src, alt: data.cover.alt, ...ogImageSize } : undefined;
 ---
 
-<BaseLayout locale={locale} page={{ route: 'project', slug }} title={data.name} description={data.summary}>
+<BaseLayout
+  locale={locale}
+  page={{ route: 'project', slug }}
+  title={data.name}
+  description={data.summary}
+  {...image && { image }}
+>
   <p><a href={routes.projects[locale]}>{ui.projects.backToProjects}</a></p>
   <h1>{data.name}</h1>
-  <p>{data.summary}</p>
+  <p class="summary">{data.summary}</p>
   {data.cover && <Image src={data.cover.src} alt={data.cover.alt} />}
-  <dl>
-    <dt>{ui.projects.year}</dt>
-    <dd>{data.year}</dd>
-    <dt>{ui.projects.role}</dt>
-    <dd>{data.role}</dd>
-    <dt>{ui.projects.stack}</dt>
-    <dd>{data.stack.join(', ')}</dd>
+  <dl class="facts">
+    <div>
+      <dt>{ui.projects.year}</dt>
+      <dd>{data.year}</dd>
+    </div>
+    <div>
+      <dt>{ui.projects.role}</dt>
+      <dd>{data.role}</dd>
+    </div>
+    <div>
+      <dt>{ui.projects.stack}</dt>
+      <dd>{data.stack.join(', ')}</dd>
+    </div>
+    <div>
+      <dt>{ui.projects.statusLabel}</dt>
+      <dd>{ui.projects.status[data.status]}</dd>
+    </div>
   </dl>
-  <ul class="inline-list">
+  <ul class="inline-list links">
     {data.repository && <li><a href={data.repository}>{ui.projects.repository}</a></li>}
     {live && <li><a href={live}>{ui.projects.liveSite}</a></li>}
   </ul>
-  <Content />
+  <div class="body">
+    <Content />
+  </div>
 </BaseLayout>
+
+<style>
+  h1 {
+    font-size: var(--font-size-sign);
+    line-height: 0.95;
+  }
+
+  .summary {
+    font-size: var(--font-size-lg);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: var(--space-3);
+    margin: var(--space-4) 0;
+    padding-block: var(--space-3);
+    border-block: 1px solid var(--color-border);
+  }
+
+  dt {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    font-weight: var(--weight-strong);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .links a {
+    display: inline-block;
+    padding-block: var(--space-2);
+    font-weight: var(--weight-strong);
+  }
+</style>

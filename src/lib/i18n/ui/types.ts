@@ -1,15 +1,21 @@
-import type { ProjectStatus } from '../../../content/schemas.ts';
+import type { LinkKind, ProjectStatus } from '../../../content/schemas.ts';
 
 /** Every UI string the site renders. Each locale implements it in full. */
 export interface UiDictionary {
   site: {
     name: string;
     description: string;
+    /** Visible placeholder until the owner writes the home-page tagline. */
+    tagline: string;
   };
   a11y: {
     skipToContent: string;
     mainNavigation: string;
     languageSwitcher: string;
+  };
+  home: {
+    routeTitle: string;
+    seeTimetable: string;
   };
   nav: {
     home: string;
@@ -26,10 +32,19 @@ export interface UiDictionary {
     skills: string;
     present: string;
     downloadCv: string;
+    onThisPage: string;
+    order: string;
+    departure: string;
+    arrival: string;
+    station: string;
+    organization: string;
+    institution: string;
+    remarks: string;
   };
   projects: {
     title: string;
     status: Record<ProjectStatus, string>;
+    statusLabel: string;
     year: string;
     role: string;
     stack: string;
@@ -39,11 +54,13 @@ export interface UiDictionary {
   };
   contact: {
     title: string;
+    kinds: Record<LinkKind, string>;
   };
   notFound: {
     title: string;
     message: string;
     backHome: string;
+    seeTimetable: string;
   };
   footer: {
     sourceCode: string;

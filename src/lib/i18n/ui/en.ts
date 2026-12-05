@@ -4,11 +4,16 @@ export const en = {
   site: {
     name: 'fguinez.cl',
     description: 'Personal website: profile, experience and contact.',
+    tagline: '[placeholder: tagline]',
   },
   a11y: {
     skipToContent: 'Skip to content',
     mainNavigation: 'Main navigation',
     languageSwitcher: 'Language',
+  },
+  home: {
+    routeTitle: 'Route',
+    seeTimetable: 'See the full timetable',
   },
   nav: {
     home: 'Home',
@@ -25,6 +30,14 @@ export const en = {
     skills: 'Skills',
     present: 'present',
     downloadCv: 'Download CV (PDF)',
+    onThisPage: 'On this page',
+    order: 'Latest role first.',
+    departure: 'Departs',
+    arrival: 'Arrives',
+    station: 'Station',
+    organization: 'Organization',
+    institution: 'Institution',
+    remarks: 'Remarks',
   },
   projects: {
     title: 'Projects',
@@ -33,6 +46,7 @@ export const en = {
       paused: 'Paused',
       archived: 'Archived',
     },
+    statusLabel: 'Status',
     year: 'Year',
     role: 'Role',
     stack: 'Stack',
@@ -42,11 +56,19 @@ export const en = {
   },
   contact: {
     title: 'Contact',
+    kinds: {
+      email: 'Email',
+      github: 'GitHub',
+      linkedin: 'LinkedIn',
+      website: 'Website',
+      other: 'Other',
+    },
   },
   notFound: {
-    title: 'Page not found',
-    message: 'This address does not exist or has moved.',
-    backHome: 'Back to home',
+    title: 'Unscheduled train',
+    message: 'No service runs to this address. The route may have changed, or the link may have a typo.',
+    backHome: 'Back to the start',
+    seeTimetable: 'See the timetable',
   },
   footer: {
     sourceCode: 'Source code',

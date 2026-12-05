@@ -12,6 +12,26 @@ const ui = uiFor(locale);
 
 <BaseLayout locale={locale} page={{ route: 'notFound' }} title={ui.notFound.title}>
   <h1>{ui.notFound.title}</h1>
-  <p>{ui.notFound.message}</p>
-  <p><a href={routes.home[locale]}>{ui.notFound.backHome}</a></p>
+  <p class="message">{ui.notFound.message}</p>
+  <ul class="inline-list actions">
+    <li><a class="action" href={routes.home[locale]}>{ui.notFound.backHome}</a></li>
+    <li><a href={routes.experience[locale]}>{ui.notFound.seeTimetable}</a></li>
+  </ul>
 </BaseLayout>
+
+<style>
+  h1 {
+    margin-block-start: var(--space-5);
+    font-size: var(--font-size-sign);
+    line-height: 0.95;
+  }
+
+  .message {
+    font-size: var(--font-size-lg);
+  }
+
+  .actions {
+    align-items: center;
+    margin-block-start: var(--space-4);
+  }
+</style>
