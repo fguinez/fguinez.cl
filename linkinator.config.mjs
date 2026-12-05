@@ -10,7 +10,7 @@ export default {
     // does not serve this build; unit and e2e tests pin those URLs to real pages instead.
     String.raw`^https://fguinez\.cl/`,
     // These sites answer automated requests with 401, 405 or 429; browsers load them.
-    String.raw`^https://www\.bcn\.cl/`,
-    String.raw`^https://www\.instagram\.com/`,
+    String.raw`^https://www\.bcn\.cl/delibera$`,
+    String.raw`^https://www\.instagram\.com/tutores\.inguc/$`,
   ],
 };
