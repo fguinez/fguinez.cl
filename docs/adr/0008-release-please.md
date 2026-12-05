@@ -12,7 +12,7 @@ and `main` is protected, so nothing may push to it directly.
 
 `googleapis/release-please-action` keeps an open release PR that bumps the version
 and the changelog. Merging it tags `vX.Y.Z` and publishes a GitHub release, to which
-the release workflow attaches the built site, its SBOM and signed provenance.
+the release workflow attaches the built site, its SBOM and their Sigstore bundles.
 Versions stay `0.x` until the site launches; a `Release-As: 1.0.0` footer cuts 1.0.0.
 
 ## Alternatives
