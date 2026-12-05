@@ -153,11 +153,32 @@ jobs:
       - run: pnpm check:links
 
   lighthouse:
-    name: Lighthouse
+    name: Lighthouse (${{ matrix.preset }}, ${{ matrix.page }})
     needs: build
     runs-on: ubuntu-24.04
     permissions:
       contents: read
+    # Each audit takes ~10 s and lhci runs them one after another, so the 36 audits
+    # (2 presets × 6 pages × 3 runs) are sharded to keep this off the critical path.
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [desktop, mobile]
+        page: [home, experience, contact]
+        include:
+          - page: home
+            paths: / /en/
+          - page: experience
+            paths: /experiencia/ /en/experience/
+          - page: contact
+            paths: /contacto/ /en/contact/
+          - preset: desktop
+            config: lighthouserc.json
+          - preset: mobile
+            config: lighthouserc.mobile.json
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -167,11 +188,18 @@ jobs:
         with:
           name: dist
           path: dist/
-      - run: pnpm lighthouse
+      - name: Audit this shard's pages
+        env:
+          CONFIG: ${{ matrix.config }}
+          PATHS: ${{ matrix.paths }}
+        run: |
+          urls=()
+          for path in $PATHS; do urls+=("--collect.url=http://localhost$path"); done
+          pnpm exec lhci autorun --config="$CONFIG" "${urls[@]}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: lighthouse
+          name: lighthouse-${{ matrix.preset }}-${{ matrix.page }}
           path: .lighthouse-reports/
           retention-days: 14
 
