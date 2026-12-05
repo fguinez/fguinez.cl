@@ -64,18 +64,19 @@ jobs:
           subject-path: fguinez.cl-${{ env.TAG }}.tar.gz
           sbom-path: fguinez.cl-${{ env.TAG }}.spdx.json
       # The Sigstore bundles go on the release too, so the assets verify without the
-      # attestations API (`gh attestation verify --bundle`) and Scorecard sees signed releases.
+      # attestations API (`gh attestation verify --bundle`). Scorecard counts provenance
+      # only as `.intoto.jsonl` and signatures as `.sigstore.json`.
       - name: Attach to the release
         env:
           GH_TOKEN: ${{ github.token }}
           PROVENANCE_BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
           SBOM_BUNDLE: ${{ steps.sbom.outputs.bundle-path }}
         run: |
-          cp "$PROVENANCE_BUNDLE" "fguinez.cl-$TAG.provenance.sigstore.json"
+          jq --compact-output . "$PROVENANCE_BUNDLE" > "fguinez.cl-$TAG.intoto.jsonl"
           cp "$SBOM_BUNDLE" "fguinez.cl-$TAG.sbom.sigstore.json"
           gh release upload "$TAG" \
             "fguinez.cl-$TAG.tar.gz" \
             "fguinez.cl-$TAG.spdx.json" \
-            "fguinez.cl-$TAG.provenance.sigstore.json" \
+            "fguinez.cl-$TAG.intoto.jsonl" \
             "fguinez.cl-$TAG.sbom.sigstore.json" \
             --repo "$GITHUB_REPOSITORY"
