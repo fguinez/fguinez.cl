@@ -15,39 +15,53 @@ strongest option available, and never a weaker default for convenience.
 
 ## Cloudflare zone (desired state)
 
-None of these is applied yet: zone changes are made by the owner. Mark each row
-as applied, with the date, once it is.
+Zone changes are made by the owner. Mark each row as applied, with the date,
+once it is.
 
-| Setting                    | Desired value                                                                                                                                      | Status      |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| Minimum TLS version        | TLS 1.2, with the TLS 1.2 cipher suites limited to ECDHE with AEAD (see below); TLS 1.3 suites unchanged ([ADR 0015](adr/0015-tls-1-2-minimum.md)) | not applied |
-| Post-quantum key agreement | Hybrid `X25519MLKEM768`, on by default for TLS 1.3 at Cloudflare's edge; verify below                                                              | to verify   |
-| Edge certificate           | ECDSA (Universal SSL); no post-quantum certificates are accepted by browsers yet                                                                   | to verify   |
-| Always Use HTTPS           | on                                                                                                                                                 | not applied |
-| Automatic HTTPS Rewrites   | on                                                                                                                                                 | not applied |
-| HSTS                       | sent by the site itself (see above); do **not** also enable it in the zone                                                                         | —           |
-| HSTS preload               | submit `fguinez.cl` at <https://hstspreload.org> after the first deploy                                                                            | not applied |
-| DNSSEC                     | on in Cloudflare, DS record added at NIC Chile; signatures are classical (ECDSA P-256), there is no post-quantum DNSSEC yet                        | not applied |
-| `www` → apex               | Single Redirect rule, see below ([ADR 0006](adr/0006-www-redirect-rule.md))                                                                        | not applied |
-| Email records              | MX (Cloudflare Email Routing), SPF and DMARC stay exactly as they are                                                                              | in place    |
+| Setting                    | Desired value                                                                                                                                                                   | Status                                                             |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Minimum TLS version        | TLS 1.2; TLS 1.2 cipher suites limited to ECDHE with AEAD is the goal, but the Free plan keeps Cloudflare's default suites (see below, [ADR 0015](adr/0015-tls-1-2-minimum.md)) | applied 2026-12-05 (TLS 1.2 minimum; cipher suites not restricted) |
+| Post-quantum key agreement | Hybrid `X25519MLKEM768`, on by default for TLS 1.3 at Cloudflare's edge; verify below                                                                                           | verified 2026-12-05                                                |
+| Edge certificate           | ECDSA (Universal SSL); no post-quantum certificates are accepted by browsers yet                                                                                                | to verify                                                          |
+| Always Use HTTPS           | on                                                                                                                                                                              | applied 2026-12-05                                                 |
+| Automatic HTTPS Rewrites   | on                                                                                                                                                                              | applied 2026-12-05                                                 |
+| HSTS                       | sent by the site itself (see above); do **not** also enable it in the zone                                                                                                      | —                                                                  |
+| HSTS preload               | submit `fguinez.cl` at <https://hstspreload.org> after the first deploy                                                                                                         | submitted 2026-12-05                                               |
+| DNSSEC                     | on in Cloudflare, DS record added at NIC Chile; signatures are classical (ECDSA P-256), there is no post-quantum DNSSEC yet                                                     | on in Cloudflare 2026-12-05; DS record pending at NIC Chile        |
+| `www` → apex               | Single Redirect rule, see below ([ADR 0006](adr/0006-www-redirect-rule.md))                                                                                                     | applied 2026-12-05                                                 |
+| Email records              | MX (Cloudflare Email Routing), SPF and DMARC stay exactly as they are                                                                                                           | in place                                                           |
 
 ### TLS 1.2 cipher suites
 
-SSL/TLS → Edge Certificates → _Cipher suites_ → Custom, TLS 1.2 only these:
+Desired: TLS 1.2 limited to ECDHE with AEAD, set under SSL/TLS → Edge
+Certificates → _Cipher suites_ → Custom:
 
 - `ECDHE-ECDSA-AES128-GCM-SHA256`, `ECDHE-RSA-AES128-GCM-SHA256`
 - `ECDHE-ECDSA-AES256-GCM-SHA384`, `ECDHE-RSA-AES256-GCM-SHA384`
 - `ECDHE-ECDSA-CHACHA20-POLY1305`, `ECDHE-RSA-CHACHA20-POLY1305`
 
-TLS 1.3 suites are left as Cloudflare sets them.
+Actual: custom cipher suites need Advanced Certificate Manager, a paid add-on, so
+the zone keeps Cloudflare's Free-plan default. TLS 1.2 therefore still accepts
+ECDHE CBC suites (for example `ECDHE-RSA-AES128-SHA`). Every accepted suite uses
+ECDHE, so all connections keep forward secrecy. The owner accepted this risk;
+restrict the suites if the zone moves to a paid plan. TLS 1.3 suites are left as
+Cloudflare sets them.
 
 Allowing TLS 1.2 departs on purpose from the "strongest option" rule above, for
 client reach: a TLS 1.3-only edge locks out Android 9 and older system browsers,
 iOS 12.1 and older, Safari before 12.1, IE11 and pre-Chromium Edge, and some
 corporate proxies that inspect TLS. Recruiters opening the CV from those are
 exactly who the site is for. Modern clients still negotiate TLS 1.3 with hybrid
-`X25519MLKEM768`; TLS 1.2 is limited to forward-secret AEAD suites, with no CBC,
-RSA key exchange or SHA-1.
+`X25519MLKEM768`.
+
+### DNSSEC DS record
+
+DNSSEC is on in Cloudflare. It takes effect once the owner adds this DS record
+at NIC Chile:
+
+```text
+fguinez.cl. 3600 IN DS 2371 13 2 A8BE0ACC3E95C68F2B6891005B90FB1CCAF8AC373EBBF765AD08FC8780114288
+```
 
 ### `www` redirect rule
 
@@ -66,8 +80,11 @@ openssl s_client -connect fguinez.cl:443 -tls1_3 -groups X25519MLKEM768 -brief <
 # TLS 1.2 with an ECDHE AEAD suite works
 openssl s_client -connect fguinez.cl:443 -tls1_2 -cipher ECDHE-ECDSA-AES128-GCM-SHA256 -brief </dev/null
 
-# TLS 1.2 CBC suites and TLS 1.1 must be refused
-openssl s_client -connect fguinez.cl:443 -tls1_2 -cipher ECDHE-ECDSA-AES128-SHA256 </dev/null
+# TLS 1.2 CBC suites are currently accepted (Free plan, see above);
+# refused only once cipher suites can be restricted
+openssl s_client -connect fguinez.cl:443 -tls1_2 -cipher ECDHE-RSA-AES128-SHA -brief </dev/null
+
+# TLS 1.1 must be refused
 openssl s_client -connect fguinez.cl:443 -tls1_1 </dev/null
 
 # Headers and redirect
