@@ -34,8 +34,8 @@ The schemas hold one URL per entry, linked from the organization name. These CV 
 
 ## Missing from the CVs
 
-- Tagline: the home page uses the CV subtitle (degree and university) as its headline.
-- Photo or avatar, and an Open Graph image.
+- Tagline: the home page shows the CV subtitle (degree and university) and a visible `[marcador]` / `[placeholder]` for the tagline, set in `src/lib/i18n/ui/`.
+- Photo or avatar. (Open Graph images are generated from the name and page titles: `pnpm og`.)
 - Current location for the profile (`profile.location` is empty).
 - Project write-ups: the CV names three side projects (QueVotaron, Nueva Constitución,
   Minneapolis: Violencia Policial y Racismo) with repository links only. The `projects`
