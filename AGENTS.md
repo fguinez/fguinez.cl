@@ -38,7 +38,7 @@ Render `public/favicon.ico` from `public/favicon.svg` with `pnpm favicon` and co
 
 | Change                      | Run                                                                              |
 | --------------------------- | -------------------------------------------------------------------------------- |
-| `src/lib/`                  | `pnpm test:coverage` (add parametrized AAA tests in `tests/unit/`)               |
+| `src/lib/`                  | `pnpm test:coverage` (AAA tests and fast-check properties in `tests/unit/`)      |
 | Schemas or content          | `pnpm check`, `pnpm build`, `pnpm test:e2e`                                      |
 | Components, layouts, CSS    | `pnpm build`, `pnpm test:e2e`, then the visual baselines flow in CONTRIBUTING.md |
 | Headers or `wrangler.jsonc` | `pnpm test` and `pnpm test:e2e` (they assert the headers)                        |
