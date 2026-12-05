@@ -23,6 +23,7 @@
     "check:links": "linkinator dist --config linkinator.config.mjs",
     "check:budget": "node scripts/budget.ts",
     "check:agents": "node scripts/agents-commands.ts",
+    "og": "node scripts/og.ts",
     "lighthouse": "lhci autorun",
     "smoke": "bash scripts/smoke.sh",
     "prepare": "lefthook install"

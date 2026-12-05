@@ -1,4 +1,5 @@
 ---
+import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import Head from '../components/Head.astro';
@@ -6,7 +7,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { content } from '../content/repository.ts';
 import { type Locale, type Page, uiFor } from '../lib/i18n/index.ts';
-import { buildMeta } from '../lib/seo.ts';
+import { buildMeta, type OgImageInput, ogImagePath, ogImageSize } from '../lib/seo.ts';
 
 interface Props {
   locale: Locale;
@@ -14,9 +15,11 @@ interface Props {
   /** Omitted on the home page, which is titled by the site name alone. */
   title?: string;
   description?: string;
+  /** Replaces the page's pre-rendered Open Graph image, e.g. with a project cover. */
+  image?: OgImageInput;
 }
 
-const { locale, page, title, description } = Astro.props;
+const { locale, page, title, description, image } = Astro.props;
 const ui = uiFor(locale);
 if (Astro.site === undefined) throw new Error('`site` must be set in astro.config');
 
@@ -26,6 +29,7 @@ const meta = buildMeta({
   locale,
   page,
   description: description ?? ui.site.description,
+  image: image ?? { src: ogImagePath(page, locale), alt: title === undefined ? ui.site.name : `${title} · ${ui.site.name}`, ...ogImageSize },
   ...(title === undefined ? {} : { title }),
 });
 const showProjects = (await content.projects(locale)).length > 0;

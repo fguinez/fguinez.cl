@@ -10,6 +10,15 @@ export interface MetaInput {
   /** Page title; the home page omits it and shows the site name alone. */
   title?: string;
   description: string;
+  /** Open Graph image: a site path such as `/og/es-home.png`, or an absolute URL. */
+  image: OgImageInput;
+}
+
+export interface OgImageInput {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
 }
 
 export interface AlternateLink {
@@ -33,6 +42,8 @@ export interface Meta {
     locale: string;
     alternateLocales: string[];
     url?: string;
+    /** Always absolute: crawlers do not resolve relative image URLs. */
+    image: OgImageInput;
   };
 }
 
@@ -41,6 +52,7 @@ export function buildMeta(input: MetaInput): Meta {
   const { site, siteName, locale, page, description } = input;
   const title = input.title === undefined ? siteName : `${input.title} · ${siteName}`;
   const ogLocale = languageTags[locale].replace('-', '_');
+  const image = { ...input.image, src: new URL(input.image.src, site).href };
   const alternateLocales = locales
     .filter((other) => other !== locale)
     .map((other) => languageTags[other].replace('-', '_'));
@@ -59,6 +71,7 @@ export function buildMeta(input: MetaInput): Meta {
         description,
         locale: ogLocale,
         alternateLocales,
+        image,
       },
     };
   }
@@ -87,6 +100,22 @@ export function buildMeta(input: MetaInput): Meta {
       locale: ogLocale,
       alternateLocales,
       url: canonical,
+      image,
     },
   };
+}
+
+/** Pages with a pre-rendered Open Graph image in `public/og/` (see `scripts/og.ts`). */
+export const ogImagePages = ['home', 'experience', 'projects', 'contact', 'notFound'] as const;
+
+export type OgImagePage = (typeof ogImagePages)[number];
+
+/** Size of every pre-rendered Open Graph image. */
+export const ogImageSize = { width: 1200, height: 630 } as const;
+
+/** Site path of a page's Open Graph image; a project without a cover shares the projects image. */
+export function ogImagePath(page: Page, locale: Locale): string {
+  const key: OgImagePage = page.route === 'project' ? 'projects' : page.route;
+  const slug = key === 'notFound' ? 'not-found' : key;
+  return `/og/${locale}-${slug}.png`;
 }

@@ -1,4 +1,6 @@
 ---
+import barlowCondensed from '../assets/fonts/barlow-condensed-latin-800-normal.woff2?url';
+import barlow from '../assets/fonts/barlow-latin-400-normal.woff2?url';
 import type { Meta } from '../lib/seo.ts';
 
 interface Props {
@@ -16,9 +18,13 @@ const og = meta.openGraph;
 {meta.robots && <meta name="robots" content={meta.robots} />}
 {meta.canonical && <link rel="canonical" href={meta.canonical} />}
 {meta.alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
+<link rel="preload" href={barlow} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={barlowCondensed} as="font" type="font/woff2" crossorigin />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0f1923" media="(prefers-color-scheme: dark)" />
 <meta property="og:type" content={og.type} />
 <meta property="og:site_name" content={og.siteName} />
 <meta property="og:title" content={og.title} />
@@ -26,3 +32,8 @@ const og = meta.openGraph;
 <meta property="og:locale" content={og.locale} />
 {og.alternateLocales.map((locale) => <meta property="og:locale:alternate" content={locale} />)}
 {og.url && <meta property="og:url" content={og.url} />}
+<meta property="og:image" content={og.image.src} />
+<meta property="og:image:width" content={String(og.image.width)} />
+<meta property="og:image:height" content={String(og.image.height)} />
+<meta property="og:image:alt" content={og.image.alt} />
+<meta name="twitter:card" content="summary_large_image" />
