@@ -94,13 +94,22 @@ export function renderHeaders(csp: string): string {
     'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
-    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Referrer-Policy': 'no-referrer',
     'Permissions-Policy': DENIED_FEATURES.map((feature) => `${feature}=()`).join(', '),
     'Cross-Origin-Opener-Policy': 'same-origin',
     'Cross-Origin-Resource-Policy': 'same-origin',
   };
   const lines = ['/*', ...Object.entries(security).map(([name, value]) => `  ${name}: ${value}`)];
   lines.push('', '/_astro/*', '  Cache-Control: public, max-age=31536000, immutable');
+  for (const icon of ['/favicon.svg', '/favicon.ico']) {
+    lines.push('', icon, '  Cache-Control: public, max-age=86400');
+  }
+  lines.push(
+    '',
+    '/.well-known/security.txt',
+    '  Content-Type: text/plain; charset=utf-8',
+    '  Cache-Control: public, max-age=86400',
+  );
   return `${lines.join('\n')}\n`;
 }
 

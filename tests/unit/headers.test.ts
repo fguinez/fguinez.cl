@@ -74,4 +74,21 @@ describe('renderHeaders', () => {
   it('caches fingerprinted assets forever', () => {
     expect(renderHeaders('x')).toContain('/_astro/*\n  Cache-Control: public, max-age=31536000, immutable');
   });
+
+  it('sends no referrer to any destination', () => {
+    expect(renderHeaders('x')).toContain('Referrer-Policy: no-referrer\n');
+  });
+
+  it('caches the favicons for a day', () => {
+    const headers = renderHeaders('x');
+
+    expect(headers).toContain('/favicon.svg\n  Cache-Control: public, max-age=86400');
+    expect(headers).toContain('/favicon.ico\n  Cache-Control: public, max-age=86400');
+  });
+
+  it('serves security.txt as UTF-8 plain text cached for a day', () => {
+    expect(renderHeaders('x')).toContain(
+      '/.well-known/security.txt\n  Content-Type: text/plain; charset=utf-8\n  Cache-Control: public, max-age=86400',
+    );
+  });
 });

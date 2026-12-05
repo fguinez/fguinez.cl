@@ -10,7 +10,8 @@ strongest option available, and never a weaker default for convenience.
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
 | Content-Security-Policy   | `default-src 'none'`, `'self'` for scripts, styles, images, fonts; SHA-384 hashes for any inline block; no `'unsafe-inline'`; `frame-ancestors 'none'`; `base-uri 'none'`; `form-action 'none'`; Trusted Types required with no policies (`require-trusted-types-for 'script'`, `trusted-types 'none'`) | `scripts/headers.ts` → `dist/_headers` |
 | Strict-Transport-Security | `max-age=63072000; includeSubDomains; preload`                                                                                                                                                                                                                                                          | same                                   |
-| Other headers             | `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` denying every unused feature, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`                                               | same                                   |
+| Other headers             | `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer` (no analytics or anything else needs one), `Permissions-Policy` denying every unused feature, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`                         | same                                   |
+| security.txt              | `/.well-known/security.txt` (RFC 9116): contact through GitHub private vulnerability reporting; renew `Expires` before it lapses (a unit test fails once it has)                                                                                                                                        | `public/.well-known/security.txt`      |
 | Third-party resources     | none; fonts and assets are self-hosted, so no SRI is needed                                                                                                                                                                                                                                             | —                                      |
 
 ## Cloudflare zone (desired state)
@@ -42,10 +43,15 @@ Certificates → _Cipher suites_ → Custom:
 
 Actual: custom cipher suites need Advanced Certificate Manager, a paid add-on, so
 the zone keeps Cloudflare's Free-plan default. TLS 1.2 therefore still accepts
-ECDHE CBC suites (for example `ECDHE-RSA-AES128-SHA`). Every accepted suite uses
-ECDHE, so all connections keep forward secrecy. The owner accepted this risk;
-restrict the suites if the zone moves to a paid plan. TLS 1.3 suites are left as
-Cloudflare sets them.
+ECDHE CBC suites (for example `ECDHE-RSA-AES128-SHA`) and static-RSA key exchange
+suites (for example `AES128-GCM-SHA256` and `AES256-SHA`, which SSL Labs lists as
+`TLS_RSA_WITH_AES_*`). A client that negotiates a static-RSA suite gets **no
+forward secrecy**: whoever later obtains the edge's RSA certificate key could decrypt
+a recorded session. Modern clients prefer ECDHE and TLS 1.3, so in practice only
+old or misconfigured clients land on those suites. Removing them needs custom
+cipher suites (Advanced Certificate Manager); that is an owner decision. The
+owner accepted this risk; restrict the suites if the zone moves to a paid plan.
+TLS 1.3 suites are left as Cloudflare sets them.
 
 Allowing TLS 1.2 departs on purpose from the "strongest option" rule above, for
 client reach: a TLS 1.3-only edge locks out Android 9 and older system browsers,
@@ -80,15 +86,17 @@ openssl s_client -connect fguinez.cl:443 -tls1_3 -groups X25519MLKEM768 -brief <
 # TLS 1.2 with an ECDHE AEAD suite works
 openssl s_client -connect fguinez.cl:443 -tls1_2 -cipher ECDHE-ECDSA-AES128-GCM-SHA256 -brief </dev/null
 
-# TLS 1.2 CBC suites are currently accepted (Free plan, see above);
+# TLS 1.2 CBC and static-RSA suites are currently accepted (Free plan, see above);
 # refused only once cipher suites can be restricted
 openssl s_client -connect fguinez.cl:443 -tls1_2 -cipher ECDHE-RSA-AES128-SHA -brief </dev/null
+openssl s_client -connect fguinez.cl:443 -tls1_2 -cipher AES128-GCM-SHA256 -brief </dev/null
 
 # TLS 1.1 must be refused
 openssl s_client -connect fguinez.cl:443 -tls1_1 </dev/null
 
-# Headers and redirect
+# Headers, security.txt and redirect
 curl -sI https://fguinez.cl/
+curl -s https://fguinez.cl/.well-known/security.txt
 curl -sI https://www.fguinez.cl/some/path
 ```
 
