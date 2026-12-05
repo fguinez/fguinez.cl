@@ -16,10 +16,6 @@ export const nativeNames = {
   en: 'English',
 } as const satisfies Record<Locale, string>;
 
-export function isLocale(value: unknown): value is Locale {
-  return typeof value === 'string' && (locales as readonly string[]).includes(value);
-}
-
 export function otherLocales(current: Locale): Locale[] {
   return locales.filter((locale) => locale !== current);
 }

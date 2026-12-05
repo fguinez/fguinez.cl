@@ -1,26 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  cvPath,
-  isLocale,
-  locales,
-  localizedPath,
-  otherLocales,
-  routes,
-  uiFor,
-} from '../../src/lib/i18n/index.ts';
-
-describe('isLocale', () => {
-  it.each([
-    ['es', true],
-    ['en', true],
-    ['fr', false],
-    ['', false],
-    [undefined, false],
-    [42, false],
-  ])('isLocale(%j) is %s', (value, expected) => {
-    expect(isLocale(value)).toBe(expected);
-  });
-});
+import { cvPath, locales, localizedPath, otherLocales, routes, uiFor } from '../../src/lib/i18n/index.ts';
 
 describe('otherLocales', () => {
   it.each(locales)('excludes %s and keeps the rest', (locale) => {
