@@ -32,6 +32,7 @@ pnpm lighthouse      # needs a build
 
 Format with `pnpm format`. Serve the build like production with `pnpm preview`.
 Render the Open Graph cards in `public/og/` with `pnpm og` and commit them ([ADR 0014](docs/adr/0014-datasheet-design.md)).
+Render `public/favicon.ico` from `public/favicon.svg` with `pnpm favicon` and commit it.
 
 ## Which tests for which change
 

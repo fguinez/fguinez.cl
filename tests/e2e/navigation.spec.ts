@@ -49,6 +49,13 @@ test('unknown paths answer 404 with a page in the right language', async ({ page
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
 });
 
+test('/favicon.ico exists for clients that ignore <link rel=icon>', async ({ request }) => {
+  const response = await request.get('/favicon.ico');
+
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toContain('image/');
+});
+
 test('responses carry the security headers', async ({ request }) => {
   const response = await request.get('/');
   const headers = response.headers();

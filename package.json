@@ -27,7 +27,8 @@
     "lighthouse": "lhci autorun",
     "smoke": "bash scripts/smoke.sh",
     "prepare": "lefthook install",
-    "og": "node scripts/og.ts"
+    "og": "node scripts/og.ts",
+    "favicon": "node scripts/favicon.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",
