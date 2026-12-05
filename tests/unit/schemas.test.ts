@@ -75,6 +75,19 @@ describe('experienceSchema kind', () => {
   it('rejects an unknown kind', () => {
     expect(experienceSchema.safeParse({ ...fields, kind: 'hobby' }).success).toBe(false);
   });
+
+  it.each([
+    [{}, true],
+    [{ order: 2 }, true],
+    [{ order: -1 }, false],
+    [{ order: 1.5 }, false],
+  ])('validates order %j as %s', (override, valid) => {
+    expect(experienceSchema.safeParse({ ...fields, ...override }).success).toBe(valid);
+  });
+
+  it('defaults order to 0', () => {
+    expect(experienceSchema.parse(fields).order).toBe(0);
+  });
 });
 
 describe('researchSchema', () => {
