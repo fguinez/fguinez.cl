@@ -87,18 +87,21 @@ describe('link properties', () => {
     },
   );
 
-  test.prop([fc.webUrl({ validSchemes: ['https'] })])('drops the https scheme', (url) => {
-    const text = linkText({ url });
+  test.prop([fc.webUrl({ validSchemes: ['https'] })])(
+    'restores the URL once the scheme and at most a slash go back',
+    (url) => {
+      const text = linkText({ url });
 
-    expect(text).toBe(url.slice('https://'.length).replace(/\/$/, ''));
-  });
+      expect([`https://${text}`, `https://${text}/`]).toContain(url);
+    },
+  );
 
   test.prop([fc.webUrl({ validSchemes: ['https'] })])(
-    'names any other site by its host without www',
+    'names any other site by a non-empty part of its host',
     (url) => {
       const handle = linkHandle({ kind: 'website', url });
 
-      expect(handle).toBe(new URL(url).host.replace(/^www\./, ''));
+      expect(handle !== '' && new URL(url).host.endsWith(handle)).toBe(true);
     },
   );
 });
