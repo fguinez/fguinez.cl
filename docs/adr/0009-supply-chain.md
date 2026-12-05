@@ -22,8 +22,13 @@ package runs with some access.
   OSV database; both upload SARIF to code scanning, on pull requests, on `main`
   and weekly.
 - Releases carry an SPDX SBOM from `pnpm sbom` and Sigstore-signed build provenance
-  and SBOM attestations from `actions/attest`, attached as `.sigstore.json` bundles
-  so they verify without the GitHub attestations API.
+  and SBOM attestations from `actions/attest`, attached as Sigstore bundles so they
+  verify without the GitHub attestations API: the provenance as `.intoto.jsonl` and
+  the SBOM as `.sigstore.json`, the names Scorecard reads as provenance and signature.
+- `osv-scanner.toml` ignores an advisory only with a reason that says why it does not
+  apply, such as a package used only in development and not reachable in the way the
+  advisory needs, and with an `effectiveUntil` date so it is looked at again.
+  Scorecard's Vulnerabilities check reads the same file.
 
 ## Alternatives
 
