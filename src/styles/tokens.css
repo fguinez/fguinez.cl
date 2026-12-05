@@ -1,6 +1,6 @@
 /*
  * Design tokens: the single source for color, type, spacing and layout.
- * Direction: a printed railway timetable and its station signs (ADR 0013).
+ * Direction: a printed railway timetable and its station signs (ADR 0014).
  * Components read only these custom properties.
  */
 :root {

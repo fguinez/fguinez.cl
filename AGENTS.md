@@ -12,7 +12,7 @@ Dependencies point one way: `src/content/` → `src/lib/` → `src/components/` 
 - `src/lib/`: pure, framework-free TypeScript. No Astro imports. Full unit coverage.
 - `src/components/views/`: one view per page. `src/pages/`: routing only, one line of markup.
 - Styles: tokens in `src/styles/tokens.css` are the single source; components use only custom properties.
-- Design: railway timetable ([ADR 0013](docs/adr/0013-railway-timetable-design.md)); yellow means "you are here" only.
+- Design: railway timetable ([ADR 0014](docs/adr/0014-railway-timetable-design.md)); yellow means "you are here" only.
 
 ## Commands
 
