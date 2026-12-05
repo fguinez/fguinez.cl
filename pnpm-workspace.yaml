@@ -16,7 +16,9 @@ minimumReleaseAgeExclude:
   - lefthook-windows-arm64@2.3.1
   - lefthook-windows-x64@2.3.1
   - lefthook@2.3.1
-# Patched releases for advisories in linkinator's glob and minimatch (dev-only).
+# Patched releases for advisories in dev-only dependencies: linkinator's glob and
+# minimatch, and @lhci/cli's chrome-launcher (0.13 pulls rimraf 3 and glob 7).
 overrides:
+  "@lhci/cli>chrome-launcher": 1.2.3
   linkinator>glob: 14.0.7
   linkinator>minimatch: 11.0.10
