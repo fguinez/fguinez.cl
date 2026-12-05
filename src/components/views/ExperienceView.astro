@@ -1,6 +1,7 @@
 ---
 import { content } from '../../content/repository.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatPeriod } from '../../lib/dates.ts';
 import { type Locale, uiFor } from '../../lib/i18n/index.ts';
 import CvLink from '../CvLink.astro';
 import Timeline from '../Timeline.astro';
@@ -11,12 +12,15 @@ interface Props {
 
 const { locale } = Astro.props;
 const ui = uiFor(locale);
-const [experience, education, skills] = await Promise.all([
+const [experience, education, research, skills] = await Promise.all([
   content.experience(locale),
   content.education(locale),
+  content.research(locale),
   content.skills(locale),
 ]);
-const work = experience.map(({ data }) => ({ ...data, title: data.role, place: data.organization }));
+const positions = experience.map(({ data }) => ({ ...data, title: data.role, place: data.organization }));
+const work = positions.filter((item) => item.kind === 'work');
+const extracurricular = positions.filter((item) => item.kind === 'extracurricular');
 const studies = education.map(({ data }) => ({ ...data, title: data.program, place: data.institution }));
 ---
 
@@ -40,13 +44,41 @@ const studies = education.map(({ data }) => ({ ...data, title: data.program, pla
     )
   }
   {
+    research.length > 0 && (
+      <section aria-labelledby="research">
+        <h2 id="research">{ui.experience.research}</h2>
+        <ul>
+          {research.map(({ data }) => (
+            <li>
+              {data.url ? <a href={data.url}>{data.title}</a> : data.title}
+              {data.start && (
+                <span class="muted"> · {formatPeriod(data.start, data.end, locale, ui.experience.present)}</span>
+              )}
+              {data.highlights.map((highlight) => (
+                <p>{highlight}</p>
+              ))}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+  {
+    extracurricular.length > 0 && (
+      <section aria-labelledby="extracurricular">
+        <h2 id="extracurricular">{ui.experience.extracurricular}</h2>
+        <Timeline locale={locale} presentLabel={ui.experience.present} items={extracurricular} />
+      </section>
+    )
+  }
+  {
     skills.length > 0 && (
       <section aria-labelledby="skills">
         <h2 id="skills">{ui.experience.skills}</h2>
         <dl>
           {skills.map((group) => (
             <>
-              <dt>{group.name}</dt>
+              <dt>{group.category ? `${group.category} · ${group.name}` : group.name}</dt>
               <dd>{group.items.join(', ')}</dd>
             </>
           ))}

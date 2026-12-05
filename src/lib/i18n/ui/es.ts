@@ -19,6 +19,8 @@ export const es = {
   experience: {
     title: 'Experiencia',
     work: 'Trayectoria',
+    extracurricular: 'Actividades extracurriculares',
+    research: 'Investigaciones',
     education: 'Formación',
     skills: 'Habilidades',
     present: 'actualidad',

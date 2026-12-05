@@ -20,6 +20,8 @@ export interface UiDictionary {
   experience: {
     title: string;
     work: string;
+    extracurricular: string;
+    research: string;
     education: string;
     skills: string;
     present: string;
