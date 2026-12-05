@@ -1,0 +1,67 @@
+name: Release
+
+# release-please keeps a release PR with the next SemVer version and the
+# CHANGELOG generated from Conventional Commits. Merging it tags the release;
+# this workflow then attaches the built site, its SBOM and signed provenance.
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    name: Release PR
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      created: ${{ steps.release.outputs.release_created }}
+      tag: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - id: release
+        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        with:
+          # A token other than GITHUB_TOKEN lets CI run on the release PR (see CONTRIBUTING.md).
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+
+  artifacts:
+    name: Build, SBOM and provenance
+    needs: release-please
+    if: needs.release-please.outputs.created == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      TAG: ${{ needs.release-please.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release-please.outputs.tag }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm build
+      - name: Package the site and its SBOM
+        run: |
+          tar --create --gzip --file "fguinez.cl-$TAG.tar.gz" --directory dist .
+          pnpm sbom --sbom-format spdx --prod --out "fguinez.cl-$TAG.spdx.json"
+      - name: Attest build provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: fguinez.cl-${{ env.TAG }}.tar.gz
+      - name: Attest SBOM
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: fguinez.cl-${{ env.TAG }}.tar.gz
+          sbom-path: fguinez.cl-${{ env.TAG }}.spdx.json
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" "fguinez.cl-$TAG.tar.gz" "fguinez.cl-$TAG.spdx.json" --repo "$GITHUB_REPOSITORY"
