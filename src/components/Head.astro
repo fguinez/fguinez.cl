@@ -1,6 +1,7 @@
 ---
 import b612Regular from '@fontsource/b612/files/b612-latin-400-normal.woff2?url';
 import b612Bold from '@fontsource/b612/files/b612-latin-700-normal.woff2?url';
+import b612MonoRegular from '@fontsource/b612-mono/files/b612-mono-latin-400-normal.woff2?url';
 import type { Meta } from '../lib/seo.ts';
 
 interface Props {
@@ -20,6 +21,7 @@ const og = meta.openGraph;
 {meta.alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
 <link rel="preload" href={b612Regular} as="font" type="font/woff2" crossorigin />
 <link rel="preload" href={b612Bold} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={b612MonoRegular} as="font" type="font/woff2" crossorigin />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <meta name="color-scheme" content="light dark" />
