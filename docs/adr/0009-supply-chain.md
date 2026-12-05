@@ -22,7 +22,8 @@ package runs with some access.
   OSV database; both upload SARIF to code scanning, on pull requests, on `main`
   and weekly.
 - Releases carry an SPDX SBOM from `pnpm sbom` and Sigstore-signed build provenance
-  and SBOM attestations from `actions/attest`.
+  and SBOM attestations from `actions/attest`, attached as `.sigstore.json` bundles
+  so they verify without the GitHub attestations API.
 
 ## Alternatives
 
