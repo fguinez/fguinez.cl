@@ -5,6 +5,7 @@ export const es = {
     name: 'fguinez.cl',
     description: 'Sitio personal: perfil, experiencia y contacto.',
     tagline: '[marcador: frase de presentación]',
+    roleAt: 'en',
   },
   a11y: {
     skipToContent: 'Ir al contenido',
@@ -13,7 +14,7 @@ export const es = {
   },
   home: {
     routeTitle: 'Recorrido',
-    seeTimetable: 'Ver el itinerario completo',
+    seeTimetable: 'Ver toda la experiencia',
   },
   nav: {
     home: 'Inicio',
@@ -32,9 +33,10 @@ export const es = {
     downloadCv: 'Descargar CV (PDF)',
     onThisPage: 'En esta página',
     order: 'Del cargo actual hacia atrás.',
-    departure: 'Salida',
-    arrival: 'Llegada',
-    station: 'Estación',
+    from: 'Desde',
+    to: 'Hasta',
+    role: 'Cargo',
+    program: 'Programa',
     organization: 'Organización',
     institution: 'Institución',
     remarks: 'Observaciones',
@@ -69,7 +71,7 @@ export const es = {
     message:
       'Ningún servicio llega a esta dirección. Puede que la ruta haya cambiado o que el enlace tenga un error.',
     backHome: 'Volver al inicio',
-    seeTimetable: 'Ver el itinerario',
+    seeTimetable: 'Ver la experiencia',
   },
   footer: {
     sourceCode: 'Código fuente',

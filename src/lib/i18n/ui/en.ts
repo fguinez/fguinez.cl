@@ -5,6 +5,7 @@ export const en = {
     name: 'fguinez.cl',
     description: 'Personal website: profile, experience and contact.',
     tagline: '[placeholder: tagline]',
+    roleAt: 'at',
   },
   a11y: {
     skipToContent: 'Skip to content',
@@ -13,7 +14,7 @@ export const en = {
   },
   home: {
     routeTitle: 'Route',
-    seeTimetable: 'See the full timetable',
+    seeTimetable: 'See every role',
   },
   nav: {
     home: 'Home',
@@ -32,9 +33,10 @@ export const en = {
     downloadCv: 'Download CV (PDF)',
     onThisPage: 'On this page',
     order: 'Latest role first.',
-    departure: 'Departs',
-    arrival: 'Arrives',
-    station: 'Station',
+    from: 'From',
+    to: 'To',
+    role: 'Role',
+    program: 'Program',
     organization: 'Organization',
     institution: 'Institution',
     remarks: 'Remarks',
@@ -68,7 +70,7 @@ export const en = {
     title: 'Unscheduled train',
     message: 'No service runs to this address. The route may have changed, or the link may have a typo.',
     backHome: 'Back to the start',
-    seeTimetable: 'See the timetable',
+    seeTimetable: 'See my experience',
   },
   footer: {
     sourceCode: 'Source code',

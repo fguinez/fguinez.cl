@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildMeta, type MetaInput, ogImagePath } from '../../src/lib/seo.ts';
+import { buildMeta, type MetaInput, ogImagePath, profileDescription } from '../../src/lib/seo.ts';
 
 const base: MetaInput = {
   site: new URL('https://fguinez.cl'),
@@ -78,5 +78,19 @@ describe('ogImagePath', () => {
     [{ route: 'notFound' } as const, 'en', '/og/en-not-found.png'],
   ])('%j in %s uses %s', (page, locale, expected) => {
     expect(ogImagePath(page, locale as 'es' | 'en')).toBe(expected);
+  });
+});
+
+describe('profileDescription', () => {
+  const role = { title: 'Software Engineer', place: 'Acme' };
+  const degree = { title: 'Computer Engineering', place: 'University' };
+
+  it.each([
+    [role, degree, 'Software Engineer at Acme. Computer Engineering, University.'],
+    [role, undefined, 'Software Engineer at Acme.'],
+    [undefined, degree, 'Computer Engineering, University.'],
+    [undefined, undefined, undefined],
+  ])('describes %j and %j', (current, studies, expected) => {
+    expect(profileDescription(current, studies, 'at')).toBe(expected);
   });
 });

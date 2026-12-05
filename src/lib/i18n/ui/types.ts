@@ -7,6 +7,8 @@ export interface UiDictionary {
     description: string;
     /** Visible placeholder until the owner writes the home-page tagline. */
     tagline: string;
+    /** Joins a role and its employer in the meta description: `Role at Employer`. */
+    roleAt: string;
   };
   a11y: {
     skipToContent: string;
@@ -34,9 +36,10 @@ export interface UiDictionary {
     downloadCv: string;
     onThisPage: string;
     order: string;
-    departure: string;
-    arrival: string;
-    station: string;
+    from: string;
+    to: string;
+    role: string;
+    program: string;
     organization: string;
     institution: string;
     remarks: string;

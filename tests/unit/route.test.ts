@@ -42,45 +42,59 @@ const currentJob: RouteEntry = {
 };
 
 describe('buildRoute', () => {
-  it('runs from the first study, named by city, to the current position', () => {
-    const route = buildRoute([university, school], [pastJob, currentJob]);
+  const duringStudies: RouteEntry = { place: 'Campus job', title: 'TA', start: '2019-07', end: '2019-12' };
+  const firstJob: RouteEntry = { place: 'Lab', title: 'Developer', start: '2022-08', end: '2023-06' };
 
-    expect(route.map((s) => [s.name, s.section, s.current])).toEqual([
-      ['Temuco', 'education', false],
-      ['University', 'education', false],
-      ['Santiago', 'work', true],
+  it('names every station by its place and covers every year after the studies', () => {
+    const route = buildRoute([university, school], [currentJob, duringStudies, pastJob, firstJob]);
+
+    expect(route.map((s) => [s.name, s.city, s.section, s.current])).toEqual([
+      ['School', 'Temuco', 'education', false],
+      ['University', 'Santiago', 'education', false],
+      ['Lab', 'Santiago', 'work', false],
+      ['Company', 'Santiago', 'work', true],
     ]);
-    expect(route[2]).toMatchObject({ title: 'Engineer', place: 'Company', start: '2024-05', end: undefined });
   });
 
-  it('prefers an ongoing position over a later finished one', () => {
-    const later: RouteEntry = { ...pastJob, start: '2025-01', end: '2025-06', place: 'Later' };
+  it('joins consecutive roles at one organization into one station', () => {
+    const route = buildRoute([university], [pastJob, firstJob]);
 
-    const route = buildRoute([], [currentJob, later]);
-
-    expect(route.map((s) => s.place)).toEqual(['Company']);
+    expect(route[1]).toMatchObject({
+      name: 'Lab',
+      titles: ['Developer', 'Tech Lead'],
+      start: '2022-08',
+      end: '2024-05',
+      current: false,
+    });
   });
 
-  it('ends at the latest position when none is ongoing', () => {
-    const earlier: RouteEntry = { ...pastJob, start: '2020-01', end: '2020-06', place: 'Earlier' };
+  it.each([
+    [undefined, '2025-01', undefined, true],
+    ['2025-01', undefined, undefined, true],
+    ['2023-01', '2022-01', '2023-01', false],
+  ])('a joined station ending %s and %s ends %s', (firstEnd, secondEnd, end, current) => {
+    const first: RouteEntry = { place: 'Lab', title: 'A', start: '2020-01', end: firstEnd };
+    const second: RouteEntry = { place: 'Lab', title: 'B', start: '2021-01', end: secondEnd };
 
-    const route = buildRoute([], [pastJob, earlier]);
-
-    expect(route.map((s) => [s.place, s.current])).toEqual([['Lab', false]]);
+    expect(buildRoute([], [first, second])).toMatchObject([{ end, current }]);
   });
 
-  it('keeps the first ongoing position when another one starts earlier', () => {
-    const olderOngoing: RouteEntry = { ...currentJob, start: '2020-01', place: 'Older' };
+  it('takes the city from a later role when the first has none', () => {
+    const { location: _omitted, ...noCity } = firstJob;
 
-    expect(buildRoute([], [currentJob, olderOngoing]).map((s) => s.place)).toEqual(['Company']);
-    expect(buildRoute([], [olderOngoing, currentJob]).map((s) => s.place)).toEqual(['Company']);
+    expect(buildRoute([], [noCity, { ...pastJob, location: 'Valparaíso, Chile' }])[0]?.city).toBe(
+      'Valparaíso',
+    );
   });
 
-  it('falls back to the place when an entry has no location', () => {
-    const { location: _a, ...noCity } = school;
-    const { location: _b, ...remote } = currentJob;
+  it('keeps only the studies while the last one is ongoing', () => {
+    const { end: _omitted, ...studying } = university;
 
-    expect(buildRoute([noCity], [remote]).map((s) => s.name)).toEqual(['School', 'Company']);
+    expect(buildRoute([studying], [currentJob]).map((s) => s.name)).toEqual(['University']);
+  });
+
+  it('lists every position without studies', () => {
+    expect(buildRoute([], [duringStudies, currentJob]).map((s) => s.name)).toEqual(['Campus job', 'Company']);
   });
 
   it('is empty without content', () => {

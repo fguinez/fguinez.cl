@@ -7,7 +7,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { content } from '../content/repository.ts';
 import { type Locale, type Page, uiFor } from '../lib/i18n/index.ts';
-import { buildMeta, type OgImageInput, ogImagePath, ogImageSize } from '../lib/seo.ts';
+import { buildMeta, type OgImageInput, ogImagePath, ogImageSize, profileDescription } from '../lib/seo.ts';
 
 interface Props {
   locale: Locale;
@@ -23,12 +23,21 @@ const { locale, page, title, description, image } = Astro.props;
 const ui = uiFor(locale);
 if (Astro.site === undefined) throw new Error('`site` must be set in astro.config');
 
+const [experience, education] = await Promise.all([content.experience(locale), content.education(locale)]);
+const currentRole = experience.find(({ data }) => data.kind === 'work' && data.end === undefined)?.data;
+const degree = education[0]?.data;
+const factual = profileDescription(
+  currentRole && { title: currentRole.role, place: currentRole.organization },
+  degree && { title: degree.program, place: degree.institution },
+  ui.site.roleAt,
+);
+
 const meta = buildMeta({
   site: Astro.site,
   siteName: ui.site.name,
   locale,
   page,
-  description: description ?? ui.site.description,
+  description: description ?? factual ?? ui.site.description,
   image: image ?? { src: ogImagePath(page, locale), alt: title === undefined ? ui.site.name : `${title} · ${ui.site.name}`, ...ogImageSize },
   ...(title === undefined ? {} : { title }),
 });

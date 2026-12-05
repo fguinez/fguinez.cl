@@ -23,10 +23,8 @@ const experience = routes.experience[locale];
           <a href={`${experience}#${station.section}`}>
             <span class="when">{formatPeriod(station.start, station.end, locale, presentLabel)}</span>
             <span class="name">{station.name}</span>
-            <span class="detail">
-              {station.title}
-              {station.name !== station.place && <>, {station.place}</>}
-            </span>
+            <span class="detail">{station.titles.join(', ')}</span>
+            {station.city && <span class="city">{station.city}</span>}
           </a>
         </li>
       ))
@@ -48,7 +46,7 @@ const experience = routes.experience[locale];
   }
 
   .stations {
-    --gap: var(--space-4);
+    --gap: var(--space-3);
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
@@ -99,14 +97,14 @@ const experience = routes.experience[locale];
   .when {
     font-family: var(--font-sign);
     font-weight: var(--weight-time);
-    font-size: var(--font-size-lg);
-    line-height: 1;
+    font-size: var(--font-size-md);
+    line-height: 1.1;
   }
 
   .name {
     font-family: var(--font-sign);
     font-weight: var(--weight-sign);
-    font-size: var(--font-size-station);
+    font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem);
     line-height: 1.05;
     color: var(--color-link);
     text-wrap: balance;
@@ -119,6 +117,12 @@ const experience = routes.experience[locale];
 
   .detail {
     max-inline-size: 24rem;
+    line-height: 1.35;
+  }
+
+  .city {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
   }
 
   @media (max-width: 47.99rem) {

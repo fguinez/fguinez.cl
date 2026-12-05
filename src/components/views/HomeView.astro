@@ -28,20 +28,20 @@ const stations = buildRoute(
 const email = links.find((link) => link.kind === 'email');
 ---
 
-<BaseLayout locale={locale} page={{ route: 'home' }} {...profile && { description: profile.headline }}>
+<BaseLayout locale={locale} page={{ route: 'home' }} {...profile && { title: profile.name }}>
   <h1 class="sign">{profile?.name ?? ui.site.name}</h1>
   <p class="tagline placeholder">{ui.site.tagline}</p>
   {profile && <p class="headline">{profile.headline}</p>}
+  <ul class="inline-list actions">
+    <li><CvLink locale={locale} class="action" /></li>
+    <li><a href={routes.experience[locale]}>{ui.home.seeTimetable}</a></li>
+    {email && <li><a href={email.url} translate="no">{linkText(email)}</a></li>}
+  </ul>
   {
     stations.length > 0 && (
       <Route locale={locale} title={ui.home.routeTitle} presentLabel={ui.experience.present} stations={stations} />
     )
   }
-  <ul class="inline-list actions">
-    <li><a class="action" href={routes.experience[locale]}>{ui.home.seeTimetable}</a></li>
-    <li><CvLink locale={locale} /></li>
-    {email && <li><a href={email.url} translate="no">{linkText(email)}</a></li>}
-  </ul>
   {profile && <p class="summary">{profile.summary}</p>}
 </BaseLayout>
 
@@ -64,6 +64,7 @@ const email = links.find((link) => link.kind === 'email');
 
   .actions {
     align-items: center;
+    margin-block-start: var(--space-4);
   }
 
   .actions a:not(.action) {

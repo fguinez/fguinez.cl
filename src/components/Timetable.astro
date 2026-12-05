@@ -15,12 +15,14 @@ export interface TimetableRow {
 interface Props {
   locale: Locale;
   caption: string;
+  /** Header of the role column: a role or a program. */
+  titleLabel: string;
   /** Header of the organization column: an organization or an institution. */
   placeLabel: string;
   rows: readonly TimetableRow[];
 }
 
-const { locale, caption, placeLabel, rows } = Astro.props;
+const { locale, caption, titleLabel, placeLabel, rows } = Astro.props;
 const ui = uiFor(locale).experience;
 ---
 
@@ -29,9 +31,9 @@ const ui = uiFor(locale).experience;
     <caption class="visually-hidden">{caption}</caption>
     <thead>
       <tr>
-        <th scope="col">{ui.departure}</th>
-        <th scope="col">{ui.arrival}</th>
-        <th scope="col">{ui.station}</th>
+        <th scope="col">{ui.from}</th>
+        <th scope="col">{ui.to}</th>
+        <th scope="col">{titleLabel}</th>
         <th scope="col">{placeLabel}</th>
         <th scope="col">{ui.remarks}</th>
       </tr>

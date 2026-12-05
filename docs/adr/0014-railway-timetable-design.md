@@ -11,10 +11,13 @@ from the owner's own story: school in Temuco, then the university and work in Sa
 ## Decision
 
 - **Direction:** a printed railway timetable and its station signs. The home page
-  draws the route as a line with three stations, built from content by
-  `src/lib/route.ts` (first study by city, later studies by institution, the current
-  position by city). The experience page is a real `<table>` per section: departure
-  and arrival are the dates, the station is the role. The 404 page is an unscheduled train.
+  draws the route as a line of stations built from content by `src/lib/route.ts`:
+  every study, then every position that starts after the last study, so no year is
+  missing. Every station is named by its institution or organization, with the city
+  under it; consecutive roles at one organization share a station. The experience
+  page is a real `<table>` per section with plain headers (from, to, role,
+  organization, remarks). The 404 page is an unscheduled train. The CV PDF is the
+  main action on the home page.
 - **Type:** Barlow, self-hosted from `src/assets/fonts/` (SIL OFL, latin subset), four
   files: Barlow 400 and 600 for reading, Barlow Condensed 300 for dates and 800 for
   station names. Barlow was drawn from Californian public lettering (plates, highway

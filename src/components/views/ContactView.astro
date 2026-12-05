@@ -65,6 +65,17 @@ const links = await content.links();
     font-weight: var(--weight-sign);
     font-size: var(--font-size-station);
     line-height: 1.1;
-    overflow-wrap: anywhere;
+  }
+
+  /* Addresses stay whole: the label moves above them instead of breaking them. */
+  @media (max-width: 47.99rem) {
+    .links div {
+      grid-template-columns: 1fr;
+      gap: var(--space-1);
+    }
+
+    dd {
+      font-size: var(--font-size-lg);
+    }
   }
 </style>

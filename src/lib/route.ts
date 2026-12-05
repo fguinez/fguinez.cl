@@ -15,14 +15,16 @@ export interface RouteEntry {
 }
 
 export interface Station {
-  /** The name on the station sign: a city, or the institution itself. */
+  /** The institution or organization: every station is named the same way. */
   name: string;
-  title: string;
-  place: string;
+  /** Programs or roles held there, oldest first. */
+  titles: string[];
+  /** City from the location, shown under the name. */
+  city?: string | undefined;
   start: YearMonth;
   end?: YearMonth | undefined;
   section: RouteSection;
-  /** True for the terminus while the position is ongoing. */
+  /** True while the study or position is ongoing. */
   current: boolean;
 }
 
@@ -33,14 +35,20 @@ export function cityOf(location: string | undefined): string | undefined {
 }
 
 function byStart(a: RouteEntry, b: RouteEntry): number {
-  return a.start.localeCompare(b.start);
+  return a.start.localeCompare(b.start) || (a.end ?? '9999').localeCompare(b.end ?? '9999');
 }
 
-function station(entry: RouteEntry, name: string, section: RouteSection): Station {
+/** The later of two ends, where `undefined` (ongoing) is the latest. */
+function laterEnd(a: YearMonth | undefined, b: YearMonth | undefined): YearMonth | undefined {
+  if (a === undefined || b === undefined) return undefined;
+  return a >= b ? a : b;
+}
+
+function station(entry: RouteEntry, section: RouteSection): Station {
   return {
-    name,
-    title: entry.title,
-    place: entry.place,
+    name: entry.place,
+    titles: [entry.title],
+    city: cityOf(entry.location),
     start: entry.start,
     end: entry.end,
     section,
@@ -49,26 +57,27 @@ function station(entry: RouteEntry, name: string, section: RouteSection): Statio
 }
 
 /**
- * The home page's line, oldest first: the first study is the origin, named by
- * its city; later studies are named by their institution; the terminus is the
- * ongoing position (or the latest one), named by its city.
+ * The home page's line, oldest first and without gaps: every study, then every
+ * position that starts once the last study has ended. Consecutive positions at
+ * the same organization share one station.
  */
 export function buildRoute(education: readonly RouteEntry[], work: readonly RouteEntry[]): Station[] {
-  const [origin, ...studies] = [...education].sort(byStart);
-  const stations: Station[] = [];
-  if (origin !== undefined) {
-    stations.push(station(origin, cityOf(origin.location) ?? origin.place, 'education'));
-  }
-  for (const study of studies) stations.push(station(study, study.place, 'education'));
+  const studies = [...education].sort(byStart);
+  const stations = studies.map((study) => station(study, 'education'));
+  const lastStudy = studies.at(-1);
+  const studiesEnd = lastStudy === undefined ? undefined : (lastStudy.end ?? '9999');
 
-  const terminus = [...work].sort(byStart).reduce<RouteEntry | undefined>((latest, entry) => {
-    if (latest === undefined) return entry;
-    if (latest.end === undefined && entry.end !== undefined) return latest;
-    if (entry.end === undefined && latest.end !== undefined) return entry;
-    return entry.start >= latest.start ? entry : latest;
-  }, undefined);
-  if (terminus !== undefined) {
-    stations.push(station(terminus, cityOf(terminus.location) ?? terminus.place, 'work'));
+  for (const position of [...work].sort(byStart)) {
+    if (studiesEnd !== undefined && position.start < studiesEnd) continue;
+    const previous = stations.at(-1);
+    if (previous?.section === 'work' && previous.name === position.place) {
+      previous.titles.push(position.title);
+      previous.end = laterEnd(previous.end, position.end);
+      previous.current = previous.end === undefined;
+      previous.city ??= cityOf(position.location);
+    } else {
+      stations.push(station(position, 'work'));
+    }
   }
   return stations;
 }

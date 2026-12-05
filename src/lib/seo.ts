@@ -119,3 +119,26 @@ export function ogImagePath(page: Page, locale: Locale): string {
   const slug = key === 'notFound' ? 'not-found' : key;
   return `/og/${locale}-${slug}.png`;
 }
+
+export interface Credential {
+  /** Role or program. */
+  title: string;
+  /** Organization or institution. */
+  place: string;
+}
+
+/**
+ * A factual description from content alone: `Role at Employer. Degree, University.`
+ * `at` is the locale's word between role and employer. Undefined without either fact.
+ */
+export function profileDescription(
+  role: Credential | undefined,
+  degree: Credential | undefined,
+  at: string,
+): string | undefined {
+  const sentences = [
+    role && `${role.title} ${at} ${role.place}.`,
+    degree && `${degree.title}, ${degree.place}.`,
+  ].filter((sentence) => sentence !== undefined);
+  return sentences.length > 0 ? sentences.join(' ') : undefined;
+}
