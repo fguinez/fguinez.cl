@@ -1,0 +1,15 @@
+# Workflow rules
+
+- `ci.yml` runs on every PR and on `main`; `CI passed` aggregates every gate and is the
+  required check in the `main` ruleset. Renaming a job or check means updating the ruleset.
+- Docs-only changes skip heavy jobs through the `changes` path filter; keep that list in sync
+  when adding top-level folders.
+- Pin every action to a full commit SHA with its version in a trailing comment.
+- Set `permissions: {}` at the workflow level and grant the least each job needs.
+- Use `persist-credentials: false` on checkout unless the job pushes.
+- Never interpolate untrusted input (`github.event.*` text, `inputs.*`) into `run:`; pass it through `env:`.
+- Shared steps live in composite actions under `.github/actions/`; deploy logic in reusable
+  workflows (`preview.yml`, `deploy.yml`, `rollback.yml`).
+- Deploy jobs must skip, not fail, when Cloudflare secrets are missing (`cloudflare-gate` action).
+- The Playwright container tag in `ci.yml` and `visual-baselines.yml` must match `@playwright/test`.
+- Biome formats workflow YAML too: run `pnpm format` before committing.
