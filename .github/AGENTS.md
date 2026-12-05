@@ -12,7 +12,10 @@
   workflows (`preview.yml`, `deploy.yml`, `rollback.yml`).
 - Reusable workflows declare the secrets they use under `workflow_call.secrets`, and callers pass
   them by name; never `secrets: inherit`.
-- Deploy jobs must skip, not fail, when Cloudflare secrets are missing (`cloudflare-gate` action).
+- Every job that reads `CLOUDFLARE_API_TOKEN` declares `environment:` (`production` or `preview`);
+  callers pass reusable workflows only `CLOUDFLARE_ACCOUNT_ID`.
+- Deploy jobs must skip, not fail, when Cloudflare secrets are missing: run the `cloudflare-gate`
+  action as a step of the environment job and guard the later steps with its output.
 - The Playwright container tag in `ci.yml` and `visual-baselines.yml` must match `@playwright/test`;
   bump it in the Dependabot PR that updates the package.
 - Biome formats workflow YAML too: run `pnpm format` before committing.

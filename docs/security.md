@@ -97,6 +97,19 @@ curl -sI https://www.fguinez.cl/some/path
 `includeSubDomains` plus preload means **every** `*.fguinez.cl` host must serve
 HTTPS, permanently. Read [subdomains.md](subdomains.md) before adding one.
 
+## GitHub Actions credentials
+
+- `CLOUDFLARE_API_TOKEN` is an **environment** secret, one token per environment:
+  `production` (deploy and rollback; only `main` may deploy to it) and `preview`
+  (PR previews and their cleanup). There is no repository-level copy.
+- `CLOUDFLARE_ACCOUNT_ID` is a repository secret; it is an identifier, not a credential.
+- Every job that reads the token declares its environment, and callers pass reusable
+  workflows only the account ID, so a job outside an environment never sees a token.
+- Limit of the split: Cloudflare cannot scope a Workers token narrower than
+  Workers Scripts:Edit on the account, so the preview token could also deploy
+  production. What the split buys is separate revocation, and that code from a PR
+  branch (its lockfile, its setup action, its wrangler) never sees the production token.
+
 ## Git and GitHub
 
 - Secret scanning with push protection, Dependabot alerts and security updates, and private vulnerability reporting are on.

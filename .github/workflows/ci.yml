@@ -248,8 +248,8 @@ jobs:
       contents: read
       pull-requests: write
     uses: ./.github/workflows/preview.yml
+    # The token comes from the called workflow's environment, never from here.
     secrets:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
   deploy:
@@ -263,6 +263,6 @@ jobs:
     permissions:
       contents: read
     uses: ./.github/workflows/deploy.yml
+    # The token comes from the called workflow's environment, never from here.
     secrets:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

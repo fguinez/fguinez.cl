@@ -83,13 +83,18 @@ linked from a comment on the PR. Merges to `main` deploy to production, run a
 smoke test and roll back automatically if it fails. The _Rollback_ workflow can
 also be run by hand from the Actions tab.
 
-Deploys need two repository secrets; until they exist, deploy jobs are skipped
-with a notice:
+Deploys need the account ID as a repository secret and one API token per GitHub
+environment; until they exist, deploy jobs are skipped with a notice:
 
 ```sh
 gh secret set CLOUDFLARE_ACCOUNT_ID
-gh secret set CLOUDFLARE_API_TOKEN   # "Edit Cloudflare Workers" template, scoped to this account and zone
+gh secret set CLOUDFLARE_API_TOKEN --env production   # deploy and rollback
+gh secret set CLOUDFLARE_API_TOKEN --env preview      # PR previews and their cleanup
 ```
+
+Create each token from the "Edit Cloudflare Workers" template, scoped to this account
+and zone, and keep no repository-level `CLOUDFLARE_API_TOKEN` (see
+[docs/security.md](docs/security.md#github-actions-credentials)).
 
 Zone settings that live outside this repository (TLS, DNSSEC, the `www` redirect)
 are listed in [docs/security.md](docs/security.md).

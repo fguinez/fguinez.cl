@@ -64,7 +64,8 @@ Render `public/favicon.ico` from `public/favicon.svg` with `pnpm favicon` and co
 
 ## Security
 
-- Never commit secrets; Cloudflare credentials exist only as GitHub secrets.
+- Never commit secrets; Cloudflare credentials exist only as GitHub secrets: the API token
+  per environment (`production`, `preview`), the account ID per repository ([docs/security.md](docs/security.md#github-actions-credentials)).
 - Never change DNS records, especially MX and TXT (email). Zone settings are documented in [docs/security.md](docs/security.md) and changed only by the owner.
 - Cryptography: post-quantum where deployable, otherwise the strongest available option.
 
