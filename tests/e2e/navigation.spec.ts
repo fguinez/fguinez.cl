@@ -73,3 +73,18 @@ test('pages work without JavaScript errors', async ({ page }) => {
 
   expect(errors).toEqual([]);
 });
+
+test('every page has its own Open Graph card', async ({ page, request }) => {
+  const seen = new Set<string>();
+  for (const { path } of pages) {
+    await page.goto(path);
+    const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+    const cardPath = new URL(image ?? '').pathname;
+
+    const response = await request.get(cardPath);
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('image/png');
+    seen.add(cardPath);
+  }
+  expect(seen.size).toBe(pages.length);
+});
