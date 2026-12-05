@@ -27,7 +27,7 @@ pnpm build           # astro build + dist/_headers
 pnpm test:e2e        # Playwright e2e + axe (+ visual in CI); needs a build
 pnpm check:links     # needs a build
 pnpm check:budget    # needs a build
-pnpm lighthouse      # needs a build
+pnpm lighthouse      # needs a build; CI shards it by preset and page
 ```
 
 Format with `pnpm format`. Serve the build like production with `pnpm preview`.
