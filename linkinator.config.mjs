@@ -9,7 +9,7 @@ export default {
     // The site's own absolute URLs (canonical, hreflang, og:url) name production, which
     // does not serve this build; unit and e2e tests pin those URLs to real pages instead.
     String.raw`^https://fguinez\.cl/`,
-    // TODO: remove once public/cv/francisco-guinez-cv-{es,en}.pdf are committed.
-    String.raw`/cv/francisco-guinez-cv-(es|en)\.pdf$`,
+    // The Chilean Congress library answers automated requests with 401/405; browsers load it.
+    String.raw`^https://www\.bcn\.cl/`,
   ],
 };

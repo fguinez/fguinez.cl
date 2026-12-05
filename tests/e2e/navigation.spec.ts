@@ -1,4 +1,3 @@
-import { existsSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { pages } from './pages.ts';
 
@@ -33,7 +32,6 @@ for (const locale of ['es', 'en'] as const) {
     const link = page.locator(`a[href="${pdf}"]`);
 
     await expect(link).toHaveAttribute('download', '');
-    test.skip(!existsSync(`public${pdf}`), 'The CV PDFs have not been added yet');
     const response = await request.get(pdf);
     expect(response.status()).toBe(200);
     expect(response.headers()['content-type']).toContain('application/pdf');
