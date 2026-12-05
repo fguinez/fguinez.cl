@@ -10,6 +10,8 @@
 - Never interpolate untrusted input (`github.event.*` text, `inputs.*`) into `run:`; pass it through `env:`.
 - Shared steps live in composite actions under `.github/actions/`; deploy logic in reusable
   workflows (`preview.yml`, `deploy.yml`, `rollback.yml`).
+- Reusable workflows declare the secrets they use under `workflow_call.secrets`, and callers pass
+  them by name; never `secrets: inherit`.
 - Deploy jobs must skip, not fail, when Cloudflare secrets are missing (`cloudflare-gate` action).
 - The Playwright container tag in `ci.yml` and `visual-baselines.yml` must match `@playwright/test`;
   bump it in the Dependabot PR that updates the package.

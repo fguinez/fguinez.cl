@@ -4,6 +4,11 @@ name: Preview
 # version under the alias pr-<number> and keeps one comment with its URL.
 on:
   workflow_call:
+    secrets:
+      CLOUDFLARE_API_TOKEN:
+        required: false
+      CLOUDFLARE_ACCOUNT_ID:
+        required: false
 
 permissions: {}
 
