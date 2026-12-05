@@ -33,6 +33,12 @@ describe('splitEmphasis properties', () => {
 
     expect(runs.every((run) => run.text !== '' && !(run.emphasis && run.text.includes('*')))).toBe(true);
   });
+
+  test.prop([fc.stringMatching(/^[^*]+$/)])('reads a starred word as one emphasis run', (word) => {
+    const runs = splitEmphasis(`*${word}*`);
+
+    expect(runs).toEqual([{ text: word, emphasis: true }]);
+  });
 });
 
 describe('localizedPath properties', () => {
@@ -40,6 +46,13 @@ describe('localizedPath properties', () => {
     const path = localizedPath(target, lang);
 
     expect(path).toMatch(/^\/(?:.*\/)?$/);
+    expect(path).not.toContain('//');
+  });
+
+  test.prop([slug, locale])('nests a project under the projects page', (s, lang) => {
+    const path = localizedPath({ route: 'project', slug: s }, lang);
+
+    expect(path.startsWith(routes.projects[lang]) && path.endsWith(`/${s}/`)).toBe(true);
   });
 
   test.prop([page, locale])('prefixes English paths with /en/ and only those', (target, lang) => {
@@ -78,7 +91,7 @@ describe('date properties', () => {
 });
 
 describe('link properties', () => {
-  test.prop([fc.webUrl({ validSchemes: ['https'] }), fc.string()])(
+  test.prop([fc.webUrl({ validSchemes: ['https'] }), fc.string({ minLength: 1 })])(
     'prefers the label when there is one',
     (url, label) => {
       const text = linkText({ url, label });
@@ -95,6 +108,12 @@ describe('link properties', () => {
       expect([`https://${text}`, `https://${text}/`]).toContain(url);
     },
   );
+
+  test.prop([fc.emailAddress()])('shows a mailto link as its bare address', (address) => {
+    const text = linkText({ url: `mailto:${address}` });
+
+    expect(text).toBe(address);
+  });
 
   test.prop([fc.webUrl({ validSchemes: ['https'] })])(
     'names any other site by a non-empty part of its host',
