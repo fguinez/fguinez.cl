@@ -18,8 +18,8 @@ jobs:
     name: Release PR
     runs-on: ubuntu-24.04
     permissions:
-      contents: write
-      pull-requests: write
+      contents: write # create the release, its tag and the changelog commit
+      pull-requests: write # open and update the release PR
     outputs:
       created: ${{ steps.release.outputs.release_created }}
       tag: ${{ steps.release.outputs.tag_name }}
@@ -36,9 +36,9 @@ jobs:
     if: needs.release-please.outputs.created == 'true'
     runs-on: ubuntu-24.04
     permissions:
-      contents: write
-      id-token: write
-      attestations: write
+      contents: write # upload assets to the release
+      id-token: write # sign the build provenance attestation
+      attestations: write # store the attestation
     env:
       TAG: ${{ needs.release-please.outputs.tag }}
     steps:
@@ -46,7 +46,7 @@ jobs:
         with:
           ref: ${{ needs.release-please.outputs.tag }}
           persist-credentials: false
-      - uses: ./.github/actions/setup
+      - uses: $/.github/actions/setup
       - run: pnpm build
       - name: Package the site and its SBOM
         run: |
