@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+.wrangler/
+
+# test output
+coverage/
+playwright-report/
+test-results/
+.lighthouseci/
+
+# env and local files
+.env
+.env.*
+!.env.example
+.dev.vars*
+*.local.*
+.DS_Store
