@@ -27,7 +27,8 @@ package runs with some access.
   the SBOM as `.sigstore.json`, the names Scorecard reads as provenance and signature.
 - `osv-scanner.toml` ignores an advisory only with a reason that says why it does not
   apply, such as a package used only in development and not reachable in the way the
-  advisory needs. Scorecard's Vulnerabilities check reads the same file.
+  advisory needs, and with an `effectiveUntil` date so it is looked at again.
+  Scorecard's Vulnerabilities check reads the same file.
 
 ## Alternatives
 
