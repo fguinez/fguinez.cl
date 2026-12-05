@@ -9,6 +9,14 @@ export const es = {
     skipToContent: 'Ir al contenido',
     mainNavigation: 'Navegación principal',
     languageSwitcher: 'Idioma',
+    removed: 'Quitado:',
+    added: 'Agregado:',
+  },
+  home: {
+    hunk: 'lema',
+    taglinePlaceholder: '[marcador: frase propia]',
+    now: 'Desde {since} soy {role} en {org}.',
+    seeExperience: 'Ver la experiencia completa',
   },
   nav: {
     home: 'Inicio',
@@ -25,6 +33,7 @@ export const es = {
     skills: 'Habilidades',
     present: 'actualidad',
     downloadCv: 'Descargar CV (PDF)',
+    onThisPage: 'En esta página',
   },
   projects: {
     title: 'Proyectos',
@@ -36,17 +45,26 @@ export const es = {
     year: 'Año',
     role: 'Rol',
     stack: 'Tecnologías',
+    links: 'Enlaces',
     repository: 'Repositorio',
     liveSite: 'Ver en línea',
     backToProjects: 'Volver a proyectos',
   },
   contact: {
     title: 'Contacto',
+    kinds: {
+      email: 'Correo',
+      linkedin: 'LinkedIn',
+      github: 'GitHub',
+      website: 'Sitio web',
+      other: 'Otro',
+    },
   },
   notFound: {
     title: 'Página no encontrada',
     message: 'La dirección no existe o cambió de lugar.',
     backHome: 'Volver al inicio',
+    missing: 'esta dirección',
   },
   footer: {
     sourceCode: 'Código fuente',

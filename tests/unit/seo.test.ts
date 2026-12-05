@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildMeta, type MetaInput } from '../../src/lib/seo.ts';
+import { buildMeta, type MetaInput, ogImagePath } from '../../src/lib/seo.ts';
 
 const base: MetaInput = {
   site: new URL('https://fguinez.cl'),
@@ -56,5 +56,23 @@ describe('buildMeta', () => {
     expect(meta.canonical).toBeUndefined();
     expect(meta.alternates).toEqual([]);
     expect(meta.openGraph.url).toBeUndefined();
+  });
+});
+
+describe('ogImagePath', () => {
+  it.each([
+    [{ route: 'home' }, 'es', '/og/es/home.png'],
+    [{ route: 'experience' }, 'en', '/og/en/experience.png'],
+    [{ route: 'project', slug: 'quevotaron' }, 'es', '/og/es/project-quevotaron.png'],
+    [{ route: 'notFound' }, 'en', '/og/en/not-found.png'],
+  ] as const)('maps %o in %s to %s', (page, locale, expected) => {
+    expect(ogImagePath(page, locale)).toBe(expected);
+  });
+
+  it('gives every page, the 404 included, an absolute card URL', () => {
+    expect(buildMeta(base).openGraph.image).toBe('https://fguinez.cl/og/en/experience.png');
+    expect(buildMeta({ ...base, page: { route: 'notFound' } }).openGraph.image).toBe(
+      'https://fguinez.cl/og/en/not-found.png',
+    );
   });
 });

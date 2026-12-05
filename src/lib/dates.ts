@@ -46,3 +46,14 @@ export function byMostRecent<T extends { start: YearMonth; end?: YearMonth | und
   if (endA !== endB) return endB.localeCompare(endA);
   return b.start.localeCompare(a.start);
 }
+
+/** For prose: `2024-05` becomes `mayo de 2024` (es) or `May 2024` (en); a year stays as is. */
+export function formatMonthYearLong(value: YearMonth, locale: Locale): string {
+  const { year, month } = parse(value);
+  if (month === undefined) return String(year);
+  return new Intl.DateTimeFormat(languageTags[locale], {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(Date.UTC(year, month - 1, 1));
+}

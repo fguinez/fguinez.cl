@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { byMostRecent, formatPeriod, formatYearMonth } from '../../src/lib/dates.ts';
+import { byMostRecent, formatMonthYearLong, formatPeriod, formatYearMonth } from '../../src/lib/dates.ts';
 
 describe('formatYearMonth', () => {
   it.each([
@@ -42,5 +42,15 @@ describe('byMostRecent', () => {
     const sorted = [...entries].sort(byMostRecent).map((entry) => entry.id);
 
     expect(sorted).toEqual(['current', 'recent-short', 'recent-long', 'old']);
+  });
+});
+
+describe('formatMonthYearLong', () => {
+  it.each([
+    ['2024-05', 'es', 'mayo de 2024'],
+    ['2024-05', 'en', 'May 2024'],
+    ['2019', 'es', '2019'],
+  ] as const)('formats %s in %s as %s', (value, locale, expected) => {
+    expect(formatMonthYearLong(value, locale)).toBe(expected);
   });
 });

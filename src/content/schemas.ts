@@ -13,6 +13,8 @@ export const profileSchema = z.strictObject({
   name: nonEmpty,
   headline: nonEmpty,
   summary: nonEmpty,
+  /** The owner's own one-line phrase; until written, the home page shows a visible placeholder. */
+  tagline: nonEmpty.optional(),
   location: nonEmpty.optional(),
 });
 

@@ -33,7 +33,27 @@ export interface Meta {
     locale: string;
     alternateLocales: string[];
     url?: string;
+    /** Absolute URL of the page's own 1200×630 PNG card. */
+    image: string;
   };
+}
+
+/** Size of every Open Graph card, as rendered at build time. */
+export const ogImageSize = { width: 1200, height: 630 } as const;
+
+/** Site-relative path of a page's Open Graph card, e.g. `/og/en/experience.png`. */
+export function ogImagePath(page: Page, locale: Locale): string {
+  const name = (() => {
+    switch (page.route) {
+      case 'project':
+        return `project-${page.slug}`;
+      case 'notFound':
+        return 'not-found';
+      default:
+        return page.route;
+    }
+  })();
+  return `/og/${locale}/${name}.png`;
 }
 
 /** Builds every `<head>` value for a page from its language-independent identity. */
@@ -41,6 +61,7 @@ export function buildMeta(input: MetaInput): Meta {
   const { site, siteName, locale, page, description } = input;
   const title = input.title === undefined ? siteName : `${input.title} · ${siteName}`;
   const ogLocale = languageTags[locale].replace('-', '_');
+  const image = new URL(ogImagePath(page, locale), site).href;
   const alternateLocales = locales
     .filter((other) => other !== locale)
     .map((other) => languageTags[other].replace('-', '_'));
@@ -59,6 +80,7 @@ export function buildMeta(input: MetaInput): Meta {
         description,
         locale: ogLocale,
         alternateLocales,
+        image,
       },
     };
   }
@@ -87,6 +109,7 @@ export function buildMeta(input: MetaInput): Meta {
       locale: ogLocale,
       alternateLocales,
       url: canonical,
+      image,
     },
   };
 }
