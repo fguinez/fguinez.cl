@@ -23,5 +23,5 @@ Locally, visual tests run only with `VISUAL=1`.
 
 ## Consequences
 
-- Renovate updates the package and the image together.
+- A `@playwright/test` update PR must bump the image tag too ([0013](0013-dependabot.md)).
 - A UI change needs one extra workflow run before its PR is green.

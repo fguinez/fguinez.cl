@@ -1,0 +1,43 @@
+# Version updates. Security updates are enabled in the repository settings.
+version: 2
+updates:
+  - package-ecosystem: npm # reads pnpm-lock.yaml
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: America/Santiago
+    cooldown:
+      default-days: 3
+    versioning-strategy: increase
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      npm:
+        update-types: [minor, patch]
+        exclude-patterns: ["@playwright/test"]
+    ignore:
+      # ADR 0011: @astrojs/check supports TypeScript 6 at most.
+      - dependency-name: typescript
+        versions: [">=7"]
+      # Node types follow the Node line in .nvmrc.
+      - dependency-name: "@types/node"
+        versions: [">=27"]
+
+  - package-ecosystem: github-actions
+    directories: ["/", "/.github/actions/*"]
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: America/Santiago
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      actions:
+        update-types: [minor, patch]
