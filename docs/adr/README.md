@@ -20,5 +20,6 @@ Superseded records stay, marked as such, so the history of a choice is readable.
 | [0012](0012-main-ruleset.md)                     | `main` ruleset without a merge queue              |
 | [0013](0013-dependabot.md)                       | Dependabot for dependency updates                 |
 | [0014](0014-datasheet-design.md)                 | Datasheet design, B612 and committed OG cards     |
+| [0015](0015-tls-1-2-minimum.md)                  | TLS 1.2 minimum with ECDHE AEAD suites only       |
 
 Template: copy any record, keep the headings, and add a row above.

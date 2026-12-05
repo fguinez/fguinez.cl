@@ -16,8 +16,6 @@ export interface UiDictionary {
     describe: (role: string, organization: string, program: string, institution: string) => string;
     /** `Software Engineer en Toku`, with the employer linked by the caller. */
     roleAt: string;
-    /** Visible stand-in until the owner writes the tagline. */
-    taglinePlaceholder: string;
     pinoutCaption: string;
     rolesSince: (count: number, year: number) => string;
     projectCount: (count: number) => string;
