@@ -172,7 +172,7 @@ jobs:
         if: always()
         with:
           name: lighthouse
-          path: .lighthouseci/
+          path: .lighthouse-reports/
           retention-days: 14
 
   e2e:
