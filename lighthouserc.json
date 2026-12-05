@@ -21,6 +21,6 @@
         "categories:seo": ["error", { "minScore": 1 }]
       }
     },
-    "upload": { "target": "filesystem", "outputDir": ".lighthouseci" }
+    "upload": { "target": "filesystem", "outputDir": ".lighthouse-reports/desktop" }
   }
 }

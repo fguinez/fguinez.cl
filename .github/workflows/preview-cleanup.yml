@@ -9,29 +9,11 @@ on:
 permissions: {}
 
 jobs:
-  gate:
-    name: Cloudflare credentials
-    if: github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: read
-    outputs:
-      enabled: ${{ steps.gate.outputs.enabled }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - id: gate
-        uses: ./.github/actions/cloudflare-gate
-        with:
-          api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-
   remove:
     name: Remove preview
-    needs: gate
-    if: needs.gate.outputs.enabled == 'true'
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
+    environment: preview
     permissions:
       contents: read
       pull-requests: write
@@ -39,12 +21,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ./.github/actions/setup
+      # Runs inside the environment job, so it checks that environment's token.
+      - id: gate
+        uses: ./.github/actions/cloudflare-gate
+        with:
+          api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - if: steps.gate.outputs.enabled == 'true'
+        uses: ./.github/actions/setup
       - name: Write the notice page
+        if: steps.gate.outputs.enabled == 'true'
         run: |
           mkdir -p removed
           printf '%s\n' '<!doctype html><html lang="en"><meta charset="utf-8"><title>Preview removed</title><p>This preview was removed when its pull request closed. See <a href="https://fguinez.cl/">fguinez.cl</a>.</p></html>' > removed/index.html
-      - uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+      - if: steps.gate.outputs.enabled == 'true'
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -53,7 +44,8 @@ jobs:
             versions upload --assets ./removed
             --preview-alias pr-${{ github.event.pull_request.number }}
             --message "Remove preview of PR #${{ github.event.pull_request.number }}"
-      - uses: ./.github/actions/pr-comment
+      - if: steps.gate.outputs.enabled == 'true'
+        uses: ./.github/actions/pr-comment
         with:
           token: ${{ github.token }}
           marker: "<!-- preview-deployment -->"

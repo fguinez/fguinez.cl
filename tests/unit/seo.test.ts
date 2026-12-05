@@ -40,8 +40,8 @@ describe('buildMeta', () => {
   });
 
   it.each([
-    ['es', 'es-CL', 'es_CL', ['en']],
-    ['en', 'en', 'en', ['es_CL']],
+    ['es', 'es-CL', 'es_CL', ['en_US']],
+    ['en', 'en', 'en_US', ['es_CL']],
   ] as const)('sets lang and Open Graph locales for %s', (locale, lang, ogLocale, alternates) => {
     const meta = buildMeta({ ...base, locale });
 

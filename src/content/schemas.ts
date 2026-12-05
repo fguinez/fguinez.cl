@@ -31,6 +31,8 @@ export const experienceSchema = z
     url: z.url({ protocol: /^https$/ }).optional(),
     highlights: z.array(nonEmpty).default([]),
     stack: z.array(nonEmpty).default([]),
+    /** Breaks ties between entries with the same dates; lower comes first, then the slug. */
+    order: z.int().min(0).default(0),
   })
   .refine(endNotBeforeStart, { message: '`end` must not be before `start`', path: ['end'] });
 

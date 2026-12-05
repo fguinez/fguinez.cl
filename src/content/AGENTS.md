@@ -12,15 +12,15 @@ Data only: no styling, no markup beyond Markdown. Schemas are in [`schemas.ts`](
 
 ## Layout
 
-| Collection   | Files                                     | Notes                                                                                                                                                    |
-| ------------ | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `profile`    | `profile/<locale>.yaml`                   | `name`, `headline`, `summary`, optional `location`                                                                                                       |
-| `experience` | `experience/<locale>/<slug>.md`           | `organization`, `role`, `start`, optional `kind` (`work` default, `extracurricular`), `end` (absent = current), `location`, `url`, `highlights`, `stack` |
-| `education`  | `education/<locale>/<slug>.md`            | `institution`, `program`, `start`, optional `end`, `location`, `url`, `highlights`                                                                       |
-| `research`   | `research/<locale>/<slug>.md`             | `title`, optional `start`, `end`, `url`, `highlights`, `order`                                                                                           |
-| `skills`     | `skills/<locale>.yaml`                    | `groups: [{ name, items, category? }]`                                                                                                                   |
-| `links`      | `links/<id>.yaml` (shared by all locales) | `kind` (`email`, `github`, `linkedin`, `website`, `other`), `url` (`https:` or `mailto:`), optional `label`, `order`                                     |
-| `projects`   | `projects/<locale>/<slug>.md`             | see below                                                                                                                                                |
+| Collection   | Files                                     | Notes                                                                                                                                                                    |
+| ------------ | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `profile`    | `profile/<locale>.yaml`                   | `name`, `headline`, `summary`, optional `location`                                                                                                                       |
+| `experience` | `experience/<locale>/<slug>.md`           | `organization`, `role`, `start`, optional `kind` (`work` default, `extracurricular`), `end` (absent = current), `location`, `url`, `highlights`, `stack`, `order` (ties) |
+| `education`  | `education/<locale>/<slug>.md`            | `institution`, `program`, `start`, optional `end`, `location`, `url`, `highlights`                                                                                       |
+| `research`   | `research/<locale>/<slug>.md`             | `title`, optional `start`, `end`, `url`, `highlights`, `order`                                                                                                           |
+| `skills`     | `skills/<locale>.yaml`                    | `groups: [{ name, items, category? }]`                                                                                                                                   |
+| `links`      | `links/<id>.yaml` (shared by all locales) | `kind` (`email`, `github`, `linkedin`, `website`, `other`), `url` (`https:` or `mailto:`), optional `label`, `order`                                                     |
+| `projects`   | `projects/<locale>/<slug>.md`             | see below                                                                                                                                                                |
 
 Dates are `YYYY` or `YYYY-MM`. URLs are `https:` only. Unknown fields fail the build.
 

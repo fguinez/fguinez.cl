@@ -14,7 +14,7 @@ export interface UiDictionary {
   home: {
     /** The page description: current role and employer, then the degree. */
     describe: (role: string, organization: string, program: string, institution: string) => string;
-    /** `Software Engineer en Toku`, with the employer linked by the caller. */
+    /** The word between role and organization (`<role> en <organization>`); the caller links the organization. */
     roleAt: string;
     pinoutCaption: string;
     rolesSince: (count: number, year: number) => string;
@@ -37,6 +37,8 @@ export interface UiDictionary {
   };
   experience: {
     title: string;
+    /** The page description, naming the person whose CV it is. */
+    describe: (name: string) => string;
     work: string;
     extracurricular: string;
     research: string;
@@ -72,6 +74,8 @@ export interface UiDictionary {
   };
   contact: {
     title: string;
+    /** The page description: the person and the names of the listed channels. */
+    describe: (name: string, channels: readonly string[]) => string;
   };
   notFound: {
     title: string;

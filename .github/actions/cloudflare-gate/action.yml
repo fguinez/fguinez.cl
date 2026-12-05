@@ -1,7 +1,8 @@
 name: Cloudflare gate
 description: >
   Reports whether Cloudflare credentials are configured, so deploy jobs skip
-  cleanly, with a notice, until the repository secrets exist.
+  cleanly, with a notice, until the secrets exist. Call it from the job that
+  declares the deploy environment, so it sees that environment's token.
 inputs:
   api-token:
     description: CLOUDFLARE_API_TOKEN secret.
@@ -26,5 +27,5 @@ runs:
           echo "enabled=true" >> "$GITHUB_OUTPUT"
         else
           echo "enabled=false" >> "$GITHUB_OUTPUT"
-          echo "::notice title=Cloudflare deploy skipped::Set the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets to enable deploys (see README.md#deploy)."
+          echo "::notice title=Cloudflare deploy skipped::Set CLOUDFLARE_API_TOKEN as a secret of this job's environment and CLOUDFLARE_ACCOUNT_ID as a repository secret to enable deploys (see README.md#deploy)."
         fi
