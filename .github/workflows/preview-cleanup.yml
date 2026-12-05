@@ -8,6 +8,10 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: preview-cleanup-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
 jobs:
   remove:
     name: Remove preview
@@ -16,19 +20,19 @@ jobs:
     environment: preview
     permissions:
       contents: read
-      pull-requests: write
+      pull-requests: write # update the preview comment on the PR
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       # Runs inside the environment job, so it checks that environment's token.
       - id: gate
-        uses: ./.github/actions/cloudflare-gate
+        uses: $/.github/actions/cloudflare-gate
         with:
           api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       - if: steps.gate.outputs.enabled == 'true'
-        uses: ./.github/actions/setup
+        uses: $/.github/actions/setup
       - name: Write the notice page
         if: steps.gate.outputs.enabled == 'true'
         run: |
@@ -45,7 +49,7 @@ jobs:
             --preview-alias pr-${{ github.event.pull_request.number }}
             --message "Remove preview of PR #${{ github.event.pull_request.number }}"
       - if: steps.gate.outputs.enabled == 'true'
-        uses: ./.github/actions/pr-comment
+        uses: $/.github/actions/pr-comment
         with:
           token: ${{ github.token }}
           marker: "<!-- preview-deployment -->"
