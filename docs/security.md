@@ -18,18 +18,36 @@ strongest option available, and never a weaker default for convenience.
 None of these is applied yet: zone changes are made by the owner. Mark each row
 as applied, with the date, once it is.
 
-| Setting                    | Desired value                                                                                                               | Status      |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| Minimum TLS version        | TLS 1.3                                                                                                                     | not applied |
-| Post-quantum key agreement | Hybrid `X25519MLKEM768`, on by default for TLS 1.3 at Cloudflare's edge; verify below                                       | to verify   |
-| Edge certificate           | ECDSA (Universal SSL); no post-quantum certificates are accepted by browsers yet                                            | to verify   |
-| Always Use HTTPS           | on                                                                                                                          | not applied |
-| Automatic HTTPS Rewrites   | on                                                                                                                          | not applied |
-| HSTS                       | sent by the site itself (see above); do **not** also enable it in the zone                                                  | —           |
-| HSTS preload               | submit `fguinez.cl` at <https://hstspreload.org> after the first deploy                                                     | not applied |
-| DNSSEC                     | on in Cloudflare, DS record added at NIC Chile; signatures are classical (ECDSA P-256), there is no post-quantum DNSSEC yet | not applied |
-| `www` → apex               | Single Redirect rule, see below ([ADR 0006](adr/0006-www-redirect-rule.md))                                                 | not applied |
-| Email records              | MX (Cloudflare Email Routing), SPF and DMARC stay exactly as they are                                                       | in place    |
+| Setting                    | Desired value                                                                                                                                      | Status      |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Minimum TLS version        | TLS 1.2, with the TLS 1.2 cipher suites limited to ECDHE with AEAD (see below); TLS 1.3 suites unchanged ([ADR 0015](adr/0015-tls-1-2-minimum.md)) | not applied |
+| Post-quantum key agreement | Hybrid `X25519MLKEM768`, on by default for TLS 1.3 at Cloudflare's edge; verify below                                                              | to verify   |
+| Edge certificate           | ECDSA (Universal SSL); no post-quantum certificates are accepted by browsers yet                                                                   | to verify   |
+| Always Use HTTPS           | on                                                                                                                                                 | not applied |
+| Automatic HTTPS Rewrites   | on                                                                                                                                                 | not applied |
+| HSTS                       | sent by the site itself (see above); do **not** also enable it in the zone                                                                         | —           |
+| HSTS preload               | submit `fguinez.cl` at <https://hstspreload.org> after the first deploy                                                                            | not applied |
+| DNSSEC                     | on in Cloudflare, DS record added at NIC Chile; signatures are classical (ECDSA P-256), there is no post-quantum DNSSEC yet                        | not applied |
+| `www` → apex               | Single Redirect rule, see below ([ADR 0006](adr/0006-www-redirect-rule.md))                                                                        | not applied |
+| Email records              | MX (Cloudflare Email Routing), SPF and DMARC stay exactly as they are                                                                              | in place    |
+
+### TLS 1.2 cipher suites
+
+SSL/TLS → Edge Certificates → _Cipher suites_ → Custom, TLS 1.2 only these:
+
+- `ECDHE-ECDSA-AES128-GCM-SHA256`, `ECDHE-RSA-AES128-GCM-SHA256`
+- `ECDHE-ECDSA-AES256-GCM-SHA384`, `ECDHE-RSA-AES256-GCM-SHA384`
+- `ECDHE-ECDSA-CHACHA20-POLY1305`, `ECDHE-RSA-CHACHA20-POLY1305`
+
+TLS 1.3 suites are left as Cloudflare sets them.
+
+Allowing TLS 1.2 departs on purpose from the "strongest option" rule above, for
+client reach: a TLS 1.3-only edge locks out Android 9 and older system browsers,
+iOS 12.1 and older, Safari before 12.1, IE11 and pre-Chromium Edge, and some
+corporate proxies that inspect TLS. Recruiters opening the CV from those are
+exactly who the site is for. Modern clients still negotiate TLS 1.3 with hybrid
+`X25519MLKEM768`; TLS 1.2 is limited to forward-secret AEAD suites, with no CBC,
+RSA key exchange or SHA-1.
 
 ### `www` redirect rule
 
@@ -45,8 +63,12 @@ Rules → Redirect Rules → _Create rule_:
 # TLS 1.3 with hybrid post-quantum key agreement (OpenSSL 3.5 or newer)
 openssl s_client -connect fguinez.cl:443 -tls1_3 -groups X25519MLKEM768 -brief </dev/null
 
-# TLS 1.2 must be refused
-openssl s_client -connect fguinez.cl:443 -tls1_2 </dev/null
+# TLS 1.2 with an ECDHE AEAD suite works
+openssl s_client -connect fguinez.cl:443 -tls1_2 -cipher ECDHE-ECDSA-AES128-GCM-SHA256 -brief </dev/null
+
+# TLS 1.2 CBC suites and TLS 1.1 must be refused
+openssl s_client -connect fguinez.cl:443 -tls1_2 -cipher ECDHE-ECDSA-AES128-SHA256 </dev/null
+openssl s_client -connect fguinez.cl:443 -tls1_1 </dev/null
 
 # Headers and redirect
 curl -sI https://fguinez.cl/
