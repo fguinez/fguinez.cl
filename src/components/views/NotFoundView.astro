@@ -11,7 +11,34 @@ const ui = uiFor(locale);
 ---
 
 <BaseLayout locale={locale} page={{ route: 'notFound' }} title={ui.notFound.title}>
-  <h1>{ui.notFound.title}</h1>
-  <p>{ui.notFound.message}</p>
-  <p><a href={routes.home[locale]}>{ui.notFound.backHome}</a></p>
+  <div class="lost">
+    <span class="dry" aria-hidden="true"></span>
+    <div>
+      <h1>{ui.notFound.title}</h1>
+      <p class="lead">{ui.notFound.message}</p>
+      <p><a href={routes.home[locale]}>{ui.notFound.backHome}</a></p>
+    </div>
+  </div>
 </BaseLayout>
+
+<style>
+  .lost {
+    display: grid;
+    grid-template-columns: var(--stem-gutter) 1fr;
+    gap: var(--space-3);
+    padding-block: var(--space-5) var(--space-6);
+  }
+
+  /* A channel that runs dry: the river ends in an intermittent trace. */
+  .dry {
+    justify-self: center;
+    width: 0;
+    min-height: 16rem;
+    border-inline-start: 3px dashed var(--color-water);
+    mask-image: linear-gradient(to bottom, #000 40%, transparent);
+  }
+
+  .lead {
+    max-width: var(--measure);
+  }
+</style>

@@ -1,26 +1,36 @@
 /*
  * Design tokens: the single source for color, type, spacing and layout.
- * Components read only these custom properties, so a new design swaps this
- * file (and the component styles) without touching markup or content.
+ * The palette follows the plates of a printed hydrographic map: black for
+ * names, blue for water, sepia for relief. Here sepia carries time instead of height.
  */
 :root {
   color-scheme: light dark;
 
-  --color-bg: #ffffff;
-  --color-surface: #f4f4f5;
-  --color-text: #18181b;
-  --color-text-muted: #52525b;
-  --color-border: #d4d4d8;
-  --color-link: #1d4ed8;
-  --color-focus: #1d4ed8;
+  /* Map paper, the black plate, the water plate and the relief plate. */
+  --color-bg: #f4f7f6;
+  --color-surface: #e6eeed;
+  --color-text: #15232a;
+  --color-text-muted: #485a62;
+  --color-water: #0b5fa5;
+  --color-water-ink: #ffffff;
+  --color-time: #85552a;
+  --color-border: #c3d0d3;
+  --color-link: var(--color-water);
+  --color-focus: #15232a;
+  --color-target: #d9e8f3;
 
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --font-size-sm: 0.875rem;
-  --font-size-md: 1rem;
-  --font-size-lg: 1.25rem;
-  --font-size-xl: clamp(1.75rem, 1.2rem + 2.5vw, 2.5rem);
-  --line-height: 1.6;
+  --font-body: "Signika", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  /* Signika's grade axis: 0 on paper, negative for light text on a dark ground. */
+  --font-grade: 0;
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-bold: 700;
+  --font-size-xs: 0.8125rem;
+  --font-size-sm: 0.9375rem;
+  --font-size-md: 1.0625rem;
+  --font-size-lg: 1.375rem;
+  --font-size-xl: clamp(2.25rem, 1.4rem + 3.6vw, 3.5rem);
+  --line-height: 1.55;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -30,18 +40,31 @@
   --space-6: 4rem;
 
   --measure: 42rem;
-  --radius: 0.25rem;
+  --page: 74rem;
+  --radius: 0.1875rem;
   --focus-ring: 2px solid var(--color-focus);
+
+  /* The river: gutter for the channel, and its width from headwaters to mouth. */
+  --stem-gutter: 2.75rem;
+  --flow-1: 2px;
+  --flow-2: 3px;
+  --flow-3: 4px;
+  --flow-4: 6px;
+  --flow-5: 8px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: #121214;
-    --color-surface: #1e1e22;
-    --color-text: #f4f4f5;
-    --color-text-muted: #a1a1aa;
-    --color-border: #3f3f46;
-    --color-link: #93b4ff;
-    --color-focus: #93b4ff;
+    --color-bg: #0e191f;
+    --color-surface: #17262e;
+    --color-text: #e2ebee;
+    --color-text-muted: #9fb2ba;
+    --color-water: #7db6e4;
+    --color-water-ink: #0e191f;
+    --color-time: #d4a172;
+    --color-border: #2c3e47;
+    --color-focus: #e2ebee;
+    --color-target: #1b3445;
+    --font-grade: -30;
   }
 }

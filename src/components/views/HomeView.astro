@@ -1,8 +1,11 @@
 ---
 import { content } from '../../content/repository.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { type Locale, routes, uiFor } from '../../lib/i18n/index.ts';
+import { buildBasin } from '../../lib/basin.ts';
+import { type Locale, localizedPath, routes, uiFor } from '../../lib/i18n/index.ts';
+import Basin, { type BasinEntry } from '../Basin.astro';
 import CvLink from '../CvLink.astro';
+import LinkList from '../LinkList.astro';
 
 interface Props {
   locale: Locale;
@@ -10,22 +13,108 @@ interface Props {
 
 const { locale } = Astro.props;
 const ui = uiFor(locale);
-const profile = await content.profile(locale);
+const [profile, experience, education, research, projects, links] = await Promise.all([
+  content.profile(locale),
+  content.experience(locale),
+  content.education(locale),
+  content.research(locale),
+  content.projects(locale),
+  content.links(),
+]);
+const detail = (slug: string) => `${routes.experience[locale]}#${slug}`;
+const entries: BasinEntry[] = [
+  ...experience.map(({ slug, data }) => ({
+    kind: data.kind,
+    start: data.start,
+    end: data.end,
+    href: detail(slug),
+    title: data.role,
+    place: data.organization,
+    url: data.url,
+  })),
+  ...education.map(({ slug, data }) => ({
+    kind: 'education' as const,
+    start: data.start,
+    end: data.end,
+    href: detail(slug),
+    title: data.program,
+    place: data.institution,
+    url: data.url,
+  })),
+  ...research.map(({ slug, data }) => ({
+    kind: 'research' as const,
+    start: data.start,
+    end: data.end,
+    href: detail(slug),
+    title: data.title,
+  })),
+  ...projects.map(({ slug, data }) => ({
+    kind: 'project' as const,
+    start: String(data.year),
+    href: localizedPath({ route: 'project', slug }, locale),
+    title: data.name,
+  })),
+];
+const basin = buildBasin(
+  entries,
+  education.map(({ data }) => ({ location: data.location, start: data.start })),
+);
 ---
 
 <BaseLayout locale={locale} page={{ route: 'home' }} {...profile && { description: profile.headline }}>
-  <h1>{profile?.name ?? ui.site.name}</h1>
-  {profile && <p class="headline">{profile.headline}</p>}
-  {profile && <p>{profile.summary}</p>}
-  <ul class="inline-list">
-    <li><a href={routes.experience[locale]}>{ui.nav.experience}</a></li>
-    <li><a href={routes.contact[locale]}>{ui.nav.contact}</a></li>
-    <li><CvLink locale={locale} /></li>
-  </ul>
+  <div class="home">
+    <section class="sheet" aria-labelledby="name">
+      <h1 id="name">{profile?.name ?? ui.site.name}</h1>
+      {profile && <p class="lead">{profile.headline}</p>}
+      <p class="tagline">{ui.home.tagline}</p>
+      {profile && <p class="summary">{profile.summary}</p>}
+      <p><CvLink locale={locale} class="action" /></p>
+      {links.length > 0 && <LinkList links={links} />}
+    </section>
+    <section class="river" aria-labelledby="basin-title">
+      <h2 id="basin-title">{ui.home.basinTitle}</h2>
+      <p class="intro muted">{ui.home.basinIntro}</p>
+      <Basin locale={locale} basin={basin} />
+    </section>
+  </div>
 </BaseLayout>
 
 <style>
-  .headline {
-    font-size: var(--font-size-lg);
+  .home {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-4) var(--space-6);
+  }
+
+  .tagline {
+    margin-block: 0 var(--space-3);
+    color: var(--color-text-muted);
+  }
+
+  .summary {
+    max-width: 34rem;
+    margin-block: 0 var(--space-4);
+  }
+
+  .river h2 {
+    margin-block-start: 0;
+  }
+
+  .intro {
+    max-width: 38rem;
+    margin-block: 0 var(--space-3);
+  }
+
+  @media (min-width: 64rem) {
+    .home {
+      grid-template-columns: minmax(18rem, 25rem) 1fr;
+      gap: var(--space-6);
+    }
+
+    .sheet {
+      position: sticky;
+      inset-block-start: var(--space-4);
+      align-self: start;
+    }
   }
 </style>

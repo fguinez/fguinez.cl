@@ -16,8 +16,27 @@ export const en = {
     projects: 'Projects',
     contact: 'Contact',
   },
+  home: {
+    tagline: '[placeholder: tagline]',
+    basinTitle: 'From Temuco to Santiago',
+    basinIntro:
+      'Read it like a river on a north-up map: it rises in Temuco, and every stage joins the channel on its way to today.',
+    legend: 'Legend',
+    channelMain: 'Channel: work and education',
+    channelTributary: 'Tributary: research, activities and projects',
+    mouth: 'Today',
+    undated: 'Undated in the CV',
+    kinds: {
+      work: 'Work',
+      education: 'Education',
+      research: 'Research',
+      extracurricular: 'Extracurricular activity',
+      project: 'Project',
+    },
+  },
   experience: {
     title: 'Experience',
+    onThisPage: 'On this page',
     work: 'Work',
     extracurricular: 'Extracurricular activities',
     research: 'Research',
@@ -44,7 +63,7 @@ export const en = {
     title: 'Contact',
   },
   notFound: {
-    title: 'Page not found',
+    title: 'This channel is not on the map',
     message: 'This address does not exist or has moved.',
     backHome: 'Back to home',
   },

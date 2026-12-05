@@ -37,8 +37,27 @@ const navRoutes: RouteKey[] = showProjects
   .site-header {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    gap: var(--space-3);
-    padding-block: var(--space-3);
+    gap: 0 var(--space-4);
+    padding-block: var(--space-2);
+  }
+
+  .site-header a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .site-header a:hover {
+    text-decoration: underline;
+  }
+
+  /* The page you are on is marked like a channel: a water-blue underline. */
+  .site-header a[aria-current="page"] {
+    font-weight: var(--weight-bold);
+    text-decoration: underline;
+    text-decoration-color: var(--color-water);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.35em;
   }
 </style>

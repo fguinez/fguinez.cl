@@ -19,21 +19,52 @@ const { Content } = await render(entry);
 ---
 
 <BaseLayout locale={locale} page={{ route: 'project', slug }} title={data.name} description={data.summary}>
-  <p><a href={routes.projects[locale]}>{ui.projects.backToProjects}</a></p>
-  <h1>{data.name}</h1>
-  <p>{data.summary}</p>
-  {data.cover && <Image src={data.cover.src} alt={data.cover.alt} />}
-  <dl>
-    <dt>{ui.projects.year}</dt>
-    <dd>{data.year}</dd>
-    <dt>{ui.projects.role}</dt>
-    <dd>{data.role}</dd>
-    <dt>{ui.projects.stack}</dt>
-    <dd>{data.stack.join(', ')}</dd>
-  </dl>
-  <ul class="inline-list">
-    {data.repository && <li><a href={data.repository}>{ui.projects.repository}</a></li>}
-    {live && <li><a href={live}>{ui.projects.liveSite}</a></li>}
-  </ul>
-  <Content />
+  <article class="project">
+    <p><a href={routes.projects[locale]}>{ui.projects.backToProjects}</a></p>
+    <h1>{data.name}</h1>
+    <p class="lead">{data.summary}</p>
+    {data.cover && <Image src={data.cover.src} alt={data.cover.alt} />}
+    <dl>
+      <div>
+        <dt>{ui.projects.year}</dt>
+        <dd class="period">{data.year}</dd>
+      </div>
+      <div>
+        <dt>{ui.projects.role}</dt>
+        <dd>{data.role}</dd>
+      </div>
+      <div>
+        <dt>{ui.projects.stack}</dt>
+        <dd>{data.stack.join(', ')}</dd>
+      </div>
+    </dl>
+    <ul class="inline-list">
+      {data.repository && <li><a href={data.repository}>{ui.projects.repository}</a></li>}
+      {live && <li><a href={live}>{ui.projects.liveSite}</a></li>}
+    </ul>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
 </BaseLayout>
+
+<style>
+  .project {
+    padding-block: var(--space-4) var(--space-6);
+  }
+
+  dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+  }
+
+  dt {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  dd {
+    margin: 0;
+  }
+</style>

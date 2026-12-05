@@ -16,8 +16,27 @@ export const es = {
     projects: 'Proyectos',
     contact: 'Contacto',
   },
+  home: {
+    tagline: '[marcador: frase de presentación]',
+    basinTitle: 'De Temuco a Santiago',
+    basinIntro:
+      'Se lee como un río en un mapa con el norte arriba: nace en Temuco y cada etapa se suma al cauce hasta hoy.',
+    legend: 'Leyenda',
+    channelMain: 'Cauce: trabajo y formación',
+    channelTributary: 'Afluente: investigación, actividades y proyectos',
+    mouth: 'Hoy',
+    undated: 'Sin fecha en el CV',
+    kinds: {
+      work: 'Trabajo',
+      education: 'Formación',
+      research: 'Investigación',
+      extracurricular: 'Actividad extracurricular',
+      project: 'Proyecto',
+    },
+  },
   experience: {
     title: 'Experiencia',
+    onThisPage: 'En esta página',
     work: 'Trayectoria',
     extracurricular: 'Actividades extracurriculares',
     research: 'Investigaciones',
@@ -44,7 +63,7 @@ export const es = {
     title: 'Contacto',
   },
   notFound: {
-    title: 'Página no encontrada',
+    title: 'Este cauce no está en el mapa',
     message: 'La dirección no existe o cambió de lugar.',
     backHome: 'Volver al inicio',
   },

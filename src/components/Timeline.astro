@@ -3,10 +3,12 @@ import { formatPeriod } from '../lib/dates.ts';
 import type { Locale } from '../lib/i18n/index.ts';
 
 export interface TimelineItem {
+  /** Anchor the home page's basin links to. */
+  id: string;
   title: string;
-  place: string;
+  place?: string | undefined;
   url?: string | undefined;
-  start: string;
+  start?: string | undefined;
   end?: string | undefined;
   location?: string | undefined;
   highlights: readonly string[];
@@ -16,29 +18,35 @@ interface Props {
   locale: Locale;
   presentLabel: string;
   items: readonly TimelineItem[];
+  /** Work and studies are drawn as the main channel, the rest as a tributary. */
+  channel: 'main' | 'tributary';
 }
 
-const { locale, presentLabel, items } = Astro.props;
+const { locale, presentLabel, items, channel } = Astro.props;
 ---
 
-<ol class="timeline">
+<ol class:list={['timeline', channel]}>
   {
     items.map((item) => (
-      <li>
-        <h3>
-          {item.title} · {item.url ? <a href={item.url}>{item.place}</a> : item.place}
-        </h3>
-        <p class="muted">
-          {formatPeriod(item.start, item.end, locale, presentLabel)}
-          {item.location && <> · {item.location}</>}
-        </p>
-        {item.highlights.length > 0 && (
-          <ul>
-            {item.highlights.map((highlight) => (
-              <li>{highlight}</li>
-            ))}
-          </ul>
-        )}
+      <li id={item.id}>
+        <p class="period">{item.start ? formatPeriod(item.start, item.end, locale, presentLabel) : ''}</p>
+        <div class="entry">
+          <h3>{item.url && !item.place ? <a href={item.url}>{item.title}</a> : item.title}</h3>
+          {(item.place || item.location) && (
+            <p class="where">
+              {item.place && (item.url ? <a href={item.url}>{item.place}</a> : item.place)}
+              {item.place && item.location && <br />}
+              {item.location && <span class="muted">{item.location}</span>}
+            </p>
+          )}
+          {item.highlights.length > 0 && (
+            <ul>
+              {item.highlights.map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
+          )}
+        </div>
       </li>
     ))
   }
@@ -46,16 +54,71 @@ const { locale, presentLabel, items } = Astro.props;
 
 <style>
   .timeline {
+    margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  h3 {
-    margin-block-end: 0;
-    font-size: var(--font-size-md);
+  .timeline > li {
+    position: relative;
+    display: grid;
+    gap: 0 var(--space-4);
+    padding-block: var(--space-3);
+    padding-inline-start: var(--space-4);
+    border-inline-start: 3px solid var(--color-water);
+    scroll-margin-block-start: var(--space-4);
   }
 
-  p {
+  .tributary > li {
+    border-inline-start: 2px dashed var(--color-water);
+  }
+
+  /* Each entry is a node on the channel. */
+  .timeline > li::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 1.45rem;
+    inset-inline-start: -0.5rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-inline-start: -1.5px;
+    border: 2px solid var(--color-water);
+    border-radius: 50%;
+    background: var(--color-water);
+  }
+
+  .tributary > li::before {
+    margin-inline-start: -1px;
+    background: var(--color-bg);
+  }
+
+  .timeline > li:target {
+    background: var(--color-target);
+  }
+
+  .where {
+    margin: var(--space-1) 0 0;
+    font-weight: var(--weight-light);
+  }
+
+  .entry ul {
+    max-width: var(--measure);
+    margin: var(--space-2) 0 0;
+    padding-inline-start: 1.1rem;
+  }
+
+  .entry ul li + li {
     margin-block-start: var(--space-1);
+  }
+
+  @media (min-width: 48rem) {
+    .timeline > li {
+      grid-template-columns: 11rem 1fr;
+    }
+
+    .period {
+      padding-block-start: 0.1rem;
+      text-align: end;
+    }
   }
 </style>

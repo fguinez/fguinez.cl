@@ -2,7 +2,8 @@
 import { content } from '../../content/repository.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { type Locale, uiFor } from '../../lib/i18n/index.ts';
-import LinkList from '../LinkList.astro';
+import { linkText } from '../../lib/links.ts';
+import CvLink from '../CvLink.astro';
 
 interface Props {
   locale: Locale;
@@ -14,6 +15,50 @@ const links = await content.links();
 ---
 
 <BaseLayout locale={locale} page={{ route: 'contact' }} title={ui.contact.title}>
-  <h1>{ui.contact.title}</h1>
-  {links.length > 0 && <LinkList links={links} />}
+  <div class="contact">
+    <h1>{ui.contact.title}</h1>
+    {
+      links.length > 0 && (
+        <ul>
+          {links.map((link) => (
+            <li class:list={[link.kind]}>
+              <a href={link.url} rel={link.kind === 'email' ? undefined : 'me'} translate="no">
+                {linkText(link)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <p><CvLink locale={locale} /></p>
+  </div>
 </BaseLayout>
+
+<style>
+  .contact {
+    padding-block: var(--space-4) var(--space-6);
+  }
+
+  ul {
+    margin: var(--space-4) 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li a {
+    display: inline-block;
+    padding-block: var(--space-2);
+    overflow-wrap: anywhere;
+  }
+
+  .email {
+    font-size: var(--font-size-xl);
+    font-weight: var(--weight-bold);
+    line-height: 1.15;
+  }
+
+  li:not(.email) {
+    font-size: var(--font-size-lg);
+    font-weight: var(--weight-light);
+  }
+</style>
