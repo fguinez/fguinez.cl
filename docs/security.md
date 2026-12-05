@@ -1,0 +1,66 @@
+# Security configuration
+
+What protects `fguinez.cl`, where each setting lives, and whether it is applied.
+The rule throughout: post-quantum where it can be deployed today, otherwise the
+strongest option available, and never a weaker default for convenience.
+
+## In the repository (applied on every deploy)
+
+| Control                   | Value                                                                                                                                                                                                                                                     | Where                                  |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| Content-Security-Policy   | `default-src 'none'`, `'self'` for scripts, styles, images, fonts; SHA-384 hashes for any inline block; no `'unsafe-inline'`; `frame-ancestors 'none'`; `base-uri 'none'`; `form-action 'none'`                                                           | `scripts/headers.ts` → `dist/_headers` |
+| Strict-Transport-Security | `max-age=63072000; includeSubDomains; preload`                                                                                                                                                                                                            | same                                   |
+| Other headers             | `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` denying every unused feature, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin` | same                                   |
+| Third-party resources     | none; fonts and assets are self-hosted, so no SRI is needed                                                                                                                                                                                               | —                                      |
+
+## Cloudflare zone (desired state)
+
+None of these is applied yet: zone changes are made by the owner. Mark each row
+as applied, with the date, once it is.
+
+| Setting                    | Desired value                                                                                                               | Status      |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Minimum TLS version        | TLS 1.3                                                                                                                     | not applied |
+| Post-quantum key agreement | Hybrid `X25519MLKEM768`, on by default for TLS 1.3 at Cloudflare's edge; verify below                                       | to verify   |
+| Edge certificate           | ECDSA (Universal SSL); no post-quantum certificates are accepted by browsers yet                                            | to verify   |
+| Always Use HTTPS           | on                                                                                                                          | not applied |
+| Automatic HTTPS Rewrites   | on                                                                                                                          | not applied |
+| HSTS                       | sent by the site itself (see above); do **not** also enable it in the zone                                                  | —           |
+| HSTS preload               | submit `fguinez.cl` at <https://hstspreload.org> after the first deploy                                                     | not applied |
+| DNSSEC                     | on in Cloudflare, DS record added at NIC Chile; signatures are classical (ECDSA P-256), there is no post-quantum DNSSEC yet | not applied |
+| `www` → apex               | Single Redirect rule, see below ([ADR 0006](adr/0006-www-redirect-rule.md))                                                 | not applied |
+| Email records              | MX (Cloudflare Email Routing), SPF and DMARC stay exactly as they are                                                       | in place    |
+
+### `www` redirect rule
+
+Rules → Redirect Rules → _Create rule_:
+
+- When incoming requests match: `(http.host eq "www.fguinez.cl")`
+- Then: dynamic redirect to `concat("https://fguinez.cl", http.request.uri.path)`,
+  status 301, preserve query string.
+
+### Verifying from outside
+
+```sh
+# TLS 1.3 with hybrid post-quantum key agreement (OpenSSL 3.5 or newer)
+openssl s_client -connect fguinez.cl:443 -tls1_3 -groups X25519MLKEM768 -brief </dev/null
+
+# TLS 1.2 must be refused
+openssl s_client -connect fguinez.cl:443 -tls1_2 </dev/null
+
+# Headers and redirect
+curl -sI https://fguinez.cl/
+curl -sI https://www.fguinez.cl/some/path
+```
+
+## Subdomains and HSTS
+
+`includeSubDomains` plus preload means **every** `*.fguinez.cl` host must serve
+HTTPS, permanently. Read [subdomains.md](subdomains.md) before adding one.
+
+## Git and GitHub
+
+- Secret scanning with push protection, Dependabot alerts and private vulnerability reporting are on.
+- SSH access to GitHub should use OpenSSH 10 or newer, whose default key exchange
+  is the hybrid post-quantum `mlkem768x25519-sha256`.
+- Commit signing (SSH `ed25519`) is planned; once set up, the `main` ruleset will require signed commits.
