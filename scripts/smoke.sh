@@ -27,6 +27,11 @@ for ((i = 1; i <= attempts; i++)); do
     www="$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 15 "https://www.$host/" || true)"
     # The www redirect lives in a zone rule (docs/adr/0006), so drift warns instead of failing.
     [[ "$www" == "301 $base/" ]] || echo "::warning::www.$host answered '$www', expected a 301 to $base/"
+    # Renewing security.txt is a manual chore, so a near Expires warns instead of failing.
+    expires="$(curl -sS --max-time 15 "$base/.well-known/security.txt" | sed -n 's/^Expires: *//p' || true)"
+    expires_at="$(date -u -d "$expires" +%s 2>/dev/null || echo 0)"
+    ((expires_at > $(date -u +%s) + 30 * 86400)) ||
+      echo "::warning::security.txt Expires '$expires' is past or within 30 days; renew public/.well-known/security.txt"
     exit 0
   fi
   echo "Attempt $i/$attempts failed; retrying in ${delay}s"
