@@ -6,7 +6,7 @@ role: Test role
 stack: [Astro, TypeScript]
 status: paused
 live:
-subdomain: fixture-4
+  subdomain: fixture-4
 ---
 
 Placeholder text for the project detail.

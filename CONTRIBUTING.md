@@ -45,6 +45,12 @@ gh run download <run-id> --name visual-baselines --dir tests/e2e/__screenshots__
 git add tests/e2e/__screenshots__ && git commit -m "test(visual): update baselines"
 ```
 
+## Decisions
+
+A choice a reviewer could reasonably question gets a short record in
+[`docs/adr/`](docs/adr/README.md), in the same pull request: copy an existing
+record, keep its headings, and add a row to the index.
+
 ## Releases
 
 [release-please](https://github.com/googleapis/release-please) keeps a release PR
