@@ -172,7 +172,7 @@ jobs:
         if: always()
         with:
           name: lighthouse
-          path: .lighthouseci/
+          path: .lighthouse-reports/
           retention-days: 14
 
   e2e:
@@ -248,7 +248,11 @@ jobs:
       contents: read
       pull-requests: write
     uses: ./.github/workflows/preview.yml
-    secrets: inherit
+    # Passed by name: the called job's environment supplies the value. An unpassed
+    # secret resolves to an empty string in the called workflow.
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
   deploy:
     name: Production
@@ -261,4 +265,8 @@ jobs:
     permissions:
       contents: read
     uses: ./.github/workflows/deploy.yml
-    secrets: inherit
+    # Passed by name: the called job's environment supplies the value. An unpassed
+    # secret resolves to an empty string in the called workflow.
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

@@ -58,7 +58,9 @@ export const content: ContentRepository = {
 
   async experience(locale) {
     const entries = await localized('experience', locale);
-    return entries.sort((a, b) => byMostRecent(a.data, b.data));
+    return entries.sort(
+      (a, b) => byMostRecent(a.data, b.data) || a.data.order - b.data.order || a.slug.localeCompare(b.slug),
+    );
   },
 
   async education(locale) {

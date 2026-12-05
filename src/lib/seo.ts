@@ -1,4 +1,4 @@
-import { defaultLocale, type Locale, languageTags, locales } from './i18n/locales.ts';
+import { defaultLocale, type Locale, languageTags, locales, ogLocales } from './i18n/locales.ts';
 import { localizedPath, type Page } from './i18n/routes.ts';
 
 export interface MetaInput {
@@ -60,15 +60,25 @@ export function ogImagePath(page: Page, locale: Locale): string {
   return `/og/${ogCard(page)}-${locale}.png`;
 }
 
+/** One link per language plus `x-default`, shared by `<head>` and the sitemap. */
+export function alternateLinks(page: Exclude<Page, { route: 'notFound' }>, site: URL): AlternateLink[] {
+  const absolute = (path: string) => new URL(path, site).href;
+  return [
+    ...locales.map((other) => ({
+      hreflang: languageTags[other],
+      href: absolute(localizedPath(page, other)),
+    })),
+    { hreflang: 'x-default', href: absolute(localizedPath(page, defaultLocale)) },
+  ];
+}
+
 /** Builds every `<head>` value for a page from its language-independent identity. */
 export function buildMeta(input: MetaInput): Meta {
   const { site, siteName, locale, page, description, imageAlt } = input;
   const title = input.title === undefined ? siteName : `${input.title} · ${siteName}`;
-  const ogLocale = languageTags[locale].replace('-', '_');
+  const ogLocale = ogLocales[locale];
   const image = new URL(ogImagePath(page, locale), site).href;
-  const alternateLocales = locales
-    .filter((other) => other !== locale)
-    .map((other) => languageTags[other].replace('-', '_'));
+  const alternateLocales = locales.filter((other) => other !== locale).map((other) => ogLocales[other]);
 
   if (page.route === 'notFound') {
     return {
@@ -90,15 +100,8 @@ export function buildMeta(input: MetaInput): Meta {
     };
   }
 
-  const absolute = (path: string) => new URL(path, site).href;
-  const canonical = absolute(localizedPath(page, locale));
-  const alternates: AlternateLink[] = [
-    ...locales.map((other) => ({
-      hreflang: languageTags[other],
-      href: absolute(localizedPath(page, other)),
-    })),
-    { hreflang: 'x-default', href: absolute(localizedPath(page, defaultLocale)) },
-  ];
+  const canonical = new URL(localizedPath(page, locale), site).href;
+  const alternates = alternateLinks(page, site);
 
   return {
     title,

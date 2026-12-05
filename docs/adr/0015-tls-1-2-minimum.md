@@ -1,4 +1,4 @@
-# 0015. TLS 1.2 minimum with ECDHE AEAD suites only
+# 0015. TLS 1.2 minimum (AEAD-only suites deferred)
 
 - Status: accepted
 - Date: 2026-12-05

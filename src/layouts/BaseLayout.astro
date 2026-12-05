@@ -14,7 +14,7 @@ interface Props {
   locale: Locale;
   page: Page;
   title?: string;
-  description?: string;
+  description?: string | undefined;
 }
 
 const { locale, page, title, description } = Astro.props;

@@ -38,6 +38,7 @@ export const en = {
   },
   experience: {
     title: 'Experience',
+    describe: (name) => `Work experience, education, research and skills of ${name}.`,
     work: 'Work',
     extracurricular: 'Extracurricular activities',
     research: 'Research',
@@ -77,6 +78,8 @@ export const en = {
   },
   contact: {
     title: 'Contact',
+    describe: (name, channels) =>
+      `How to reach ${name}: ${new Intl.ListFormat('en', { type: 'conjunction' }).format(channels)}.`,
   },
   notFound: {
     title: 'Page not found',

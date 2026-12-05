@@ -45,17 +45,18 @@ pnpm preview      # serves dist/ with wrangler, like production
 
 ## Test it
 
-| Command              | What it checks                                                                   |
-| -------------------- | -------------------------------------------------------------------------------- |
-| `pnpm lint`          | Biome lint and format                                                            |
-| `pnpm check`         | `astro check`: types in `.astro` and `.ts` files                                 |
-| `pnpm test:coverage` | Vitest unit tests for `src/lib/` with coverage                                   |
-| `pnpm test:e2e`      | Playwright: both locales, language switch, CV link, 404s, headers, projects, axe |
-| `pnpm check:links`   | Every link in `dist/`                                                            |
-| `pnpm check:budget`  | CSS, JS and HTML size budgets in `budget.json`                                   |
-| `pnpm lighthouse`    | Lighthouse CI: performance ≥ 95, accessibility 100, best practices ≥ 95, SEO 100 |
+| Command              | What it checks                                                                              |
+| -------------------- | ------------------------------------------------------------------------------------------- |
+| `pnpm lint`          | Biome lint and format                                                                       |
+| `pnpm check`         | `astro check`: types in `.astro` and `.ts` files                                            |
+| `pnpm test:coverage` | Vitest unit tests for `src/lib/` with coverage                                              |
+| `pnpm test:e2e`      | Playwright: both locales, language switch, CV link, 404s, headers, projects, axe            |
+| `pnpm check:links`   | Every link in `dist/`                                                                       |
+| `pnpm check:budget`  | CSS, JS and HTML size budgets in `budget.json`                                              |
+| `pnpm lighthouse`    | Lighthouse CI, desktop and mobile: performance ≥ 95, a11y 100, best practices ≥ 95, SEO 100 |
 
 `check:links`, `check:budget`, `test:e2e` and `lighthouse` need a build first.
+`test:e2e` starts its own `wrangler dev` on port 8788 (set `E2E_PORT` to change it) and fails if that port is taken.
 Visual regression tests run in CI; see [CONTRIBUTING.md](CONTRIBUTING.md#visual-baselines).
 
 ## Add a project
@@ -69,11 +70,11 @@ For a project on its own subdomain, see [docs/subdomains.md](docs/subdomains.md)
 
 ## Add a locale
 
-1. Add it to `locales`, `languageTags` and `nativeNames` in `src/lib/i18n/locales.ts`
-   and to `i18n` and the sitemap in `astro.config.ts`.
+1. Add it to `locales`, `languageTags`, `ogLocales` and `nativeNames` in `src/lib/i18n/locales.ts`
+   and to `i18n` in `astro.config.ts` (the sitemap takes its alternates from `routes.ts`).
 2. Add a dictionary in `src/lib/i18n/ui/` and register it in `src/lib/i18n/index.ts`.
 3. Add its paths to `src/lib/i18n/routes.ts` and its pages under `src/pages/<locale>/`.
-4. Add its content files and a `404.astro`, then extend `tests/e2e/pages.ts`.
+4. Add its content files and a `404.astro` (plus its line in `public/_redirects`), then extend `tests/e2e/pages.ts`.
 
 ## Deploy
 
@@ -82,13 +83,19 @@ linked from a comment on the PR. Merges to `main` deploy to production, run a
 smoke test and roll back automatically if it fails. The _Rollback_ workflow can
 also be run by hand from the Actions tab.
 
-Deploys need two repository secrets; until they exist, deploy jobs are skipped
-with a notice:
+Deploys need the account ID as a repository secret and one API token per GitHub
+environment. Without them, PR previews are skipped with a notice, while the
+production deploy and rollback fail:
 
 ```sh
 gh secret set CLOUDFLARE_ACCOUNT_ID
-gh secret set CLOUDFLARE_API_TOKEN   # "Edit Cloudflare Workers" template, scoped to this account and zone
+gh secret set CLOUDFLARE_API_TOKEN --env production   # deploy and rollback
+gh secret set CLOUDFLARE_API_TOKEN --env preview      # PR previews and their cleanup
 ```
+
+Create each token from the "Edit Cloudflare Workers" template, scoped to this account
+and zone, and keep no repository-level `CLOUDFLARE_API_TOKEN` (see
+[docs/security.md](docs/security.md#github-actions-credentials)).
 
 Zone settings that live outside this repository (TLS, DNSSEC, the `www` redirect)
 are listed in [docs/security.md](docs/security.md).
