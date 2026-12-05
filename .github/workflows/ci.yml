@@ -253,7 +253,11 @@ jobs:
   deploy:
     name: Production
     needs: [changes, ci-passed]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.changes.outputs.site == 'true'
+    # PR-only jobs are skipped on main, and a skipped ancestor makes the implicit
+    # success() false, so the gate checks the aggregate result explicitly.
+    if: >-
+      !cancelled() && needs.ci-passed.result == 'success' && github.event_name == 'push'
+      && github.ref == 'refs/heads/main' && needs.changes.outputs.site == 'true'
     permissions:
       contents: read
     uses: ./.github/workflows/deploy.yml
