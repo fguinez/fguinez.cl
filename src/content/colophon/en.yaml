@@ -59,7 +59,7 @@ measures:
     reference: https://web.dev/articles/font-best-practices
   - area: performance
     name: Static pages
-    detail: Astro builds plain HTML and CSS ahead of time; there is no server code and almost no JavaScript.
+    detail: I used Astro to build the HTML and CSS ahead of time; there is no server code and almost no JavaScript loads.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0001-cloudflare-workers-static-assets.md
     reference: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction
   - area: performance
