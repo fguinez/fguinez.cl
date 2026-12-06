@@ -158,7 +158,7 @@ benchmarks:
     reference: https://internet.nl/faqs/
     status: partial
     result: 75 %
-    note: DNSSEC fails until the DS record is published at NIC Chile; the HTTPS test flags TLS 1.2 cipher suites that Cloudflare's free plan does not let the site turn off.
+    note: Once NIC Chile publishes the DS record, the DNSSEC test will pass; the HTTPS test will still flag TLS 1.2 cipher suites that Cloudflare's free plan does not let the site turn off.
     measured: "2026-12-05"
   - tool: internet.nl (email)
     checks: IPv6, DNSSEC, DMARC, DKIM, SPF, STARTTLS, DANE, RPKI
@@ -166,7 +166,7 @@ benchmarks:
     reference: https://internet.nl/faqs/
     status: partial
     result: 81 %
-    note: DNSSEC fails until the DS record is published at NIC Chile; STARTTLS and DANE are set by Cloudflare Email Routing, which receives the mail.
+    note: Once NIC Chile publishes the DS record, the DNSSEC test will pass; STARTTLS and DANE will still depend on Cloudflare Email Routing, which receives the mail.
     measured: "2026-12-05"
   - tool: hstspreload.org
     checks: Inclusion in the browsers' HSTS preload list

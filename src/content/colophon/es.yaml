@@ -158,7 +158,7 @@ benchmarks:
     reference: https://internet.nl/faqs/
     status: partial
     result: 75 %
-    note: DNSSEC falla hasta que NIC Chile publique el registro DS; la prueba HTTPS objeta suites de cifrado de TLS 1.2 que el plan gratuito de Cloudflare no permite desactivar.
+    note: Cuando NIC Chile publique el registro DS, la prueba de DNSSEC pasará; seguirá la objeción a las suites de cifrado de TLS 1.2, que el plan gratuito de Cloudflare no permite desactivar.
     measured: "2026-12-05"
   - tool: internet.nl (correo)
     checks: IPv6, DNSSEC, DMARC, DKIM, SPF, STARTTLS, DANE, RPKI
@@ -166,7 +166,7 @@ benchmarks:
     reference: https://internet.nl/faqs/
     status: partial
     result: 81 %
-    note: DNSSEC falla hasta que NIC Chile publique el registro DS; STARTTLS y DANE dependen de Cloudflare Email Routing, que recibe el correo.
+    note: Cuando NIC Chile publique el registro DS, la prueba de DNSSEC pasará; STARTTLS y DANE seguirán dependiendo de Cloudflare Email Routing, que recibe el correo.
     measured: "2026-12-05"
   - tool: hstspreload.org
     checks: Inclusión en la lista de precarga HSTS de los navegadores
