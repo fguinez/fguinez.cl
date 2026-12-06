@@ -1,3 +1,4 @@
+import { type Institution, institutionNames } from './education.ts';
 import { defaultLocale, type Locale, languageTags, locales, ogLocales } from './i18n/locales.ts';
 import { localizedPath, type Page } from './i18n/routes.ts';
 
@@ -139,7 +140,8 @@ export interface PersonFacts {
   name: string;
   /** The current position; without one, `jobTitle` and `worksFor` stay out. */
   position?: { role: string; organization: string; url?: string | undefined } | undefined;
-  education: readonly { institution: string; url?: string | undefined }[];
+  /** Each entry lists its schools; a `url` belongs to an entry with only one. */
+  education: readonly { institution: Institution; url?: string | undefined }[];
   links: readonly { kind: string; url: string }[];
 }
 
@@ -162,7 +164,10 @@ function personNode(person: PersonFacts, site: URL, locale: Locale): JsonLdNode 
   const { position } = person;
   const institutions = new Map<string, string | undefined>();
   for (const { institution, url } of person.education) {
-    if (!institutions.has(institution)) institutions.set(institution, url);
+    const names = institutionNames(institution);
+    for (const name of names) {
+      if (!institutions.has(name)) institutions.set(name, names.length === 1 ? url : undefined);
+    }
   }
   const alumniOf = [...institutions].map(([name, url]) => organization('EducationalOrganization', name, url));
   const sameAs = [

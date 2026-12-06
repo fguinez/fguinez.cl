@@ -38,7 +38,8 @@ export const experienceSchema = z
 
 export const educationSchema = z
   .strictObject({
-    institution: nonEmpty,
+    /** One school, or a list when one entry covers several schools in the same period. */
+    institution: z.union([nonEmpty, z.array(nonEmpty).min(2)]),
     program: nonEmpty,
     start: yearMonth,
     end: yearMonth.optional(),

@@ -1,5 +1,5 @@
 ---
-institution: "Colegio Bautista / Colegio Santa Cruz"
+institution: ["Colegio Bautista", "Colegio Santa Cruz"]
 program: "Primary and Secondary Education"
 start: "2004"
 end: "2015"

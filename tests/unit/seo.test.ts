@@ -117,7 +117,7 @@ const ada: PersonFacts = {
   education: [
     { institution: 'University', url: 'https://uni.example/' },
     { institution: 'University' },
-    { institution: 'School' },
+    { institution: ['School', 'Other School'], url: 'https://ambiguous.example/' },
   ],
   links: [
     { kind: 'email', url: 'mailto:ada@example.com' },
@@ -161,6 +161,7 @@ describe('structuredData', () => {
       alumniOf: [
         { '@type': 'EducationalOrganization', name: 'University', url: 'https://uni.example/' },
         { '@type': 'EducationalOrganization', name: 'School' },
+        { '@type': 'EducationalOrganization', name: 'Other School' },
       ],
       sameAs: ['https://www.linkedin.com/in/ada/', 'https://github.com/ada'],
     });
