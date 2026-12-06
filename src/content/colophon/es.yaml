@@ -26,7 +26,7 @@ measures:
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/security.md#dnssec-ds-record
   - area: security
     name: Correo
-    detail: SPF, DKIM y una política DMARC de cuarentena, para que el correo que se hace pasar por el dominio quede apartado.
+    detail: SPF, DKIM y una política DMARC de cuarentena, para que cuando alguien intente hacerse pasar por mí, sus correos lleguen a spam.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0020-dmarc-quarantine.md
   - area: security
     name: security.txt
