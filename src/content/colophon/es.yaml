@@ -131,7 +131,9 @@ benchmarks:
   - tool: WebPageTest
     checks: Carga en navegadores y redes reales
     url: https://www.webpagetest.org/
-    status: unmeasured
+    status: pass
+    result: 7 solicitudes y 40 KB por HTTP/3; primer byte en 54 ms y carga completa en 0,3 s
+    measured: "2026-12-06"
   - tool: MDN HTTP Observatory
     checks: Cabeceras de seguridad y configuración HTTPS
     url: https://developer.mozilla.org/en-US/observatory/analyze?host=fguinez.cl
