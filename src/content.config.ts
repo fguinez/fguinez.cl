@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import {
+  colophonSchema,
   educationSchema,
   experienceSchema,
   linkSchema,
@@ -50,6 +51,11 @@ export const collections = {
   links: defineCollection({
     loader: glob({ pattern: '*.yaml', base: base('links') }),
     schema: linkSchema,
+  }),
+  /** `colophon/<locale>.yaml` */
+  colophon: defineCollection({
+    loader: glob({ pattern: '*.yaml', base: base('colophon') }),
+    schema: colophonSchema,
   }),
   /** `projects/<locale>/<slug>.md`, one file per locale. */
   projects: defineCollection({

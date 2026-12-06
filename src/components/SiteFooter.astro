@@ -1,19 +1,24 @@
 ---
-import { type Locale, uiFor } from '../lib/i18n/index.ts';
+import { type Locale, routes, uiFor } from '../lib/i18n/index.ts';
 
 interface Props {
   locale: Locale;
 }
 
-const ui = uiFor(Astro.props.locale);
+const { locale } = Astro.props;
+const ui = uiFor(locale);
 ---
 
 <footer class="container site-footer muted">
+  <a href={routes.colophon[locale]}>{ui.footer.colophon}</a>
   <a href="https://github.com/fguinez/fguinez.cl">{ui.footer.sourceCode}</a>
 </footer>
 
 <style>
   .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
     margin-block-start: var(--space-6);
     padding-block: var(--space-4);
     border-block-start: var(--rule);

@@ -2,7 +2,7 @@ import { type CollectionEntry, getCollection } from 'astro:content';
 import { byMostRecent } from '../lib/dates.ts';
 import { type Locale, locales } from '../lib/i18n/locales.ts';
 import { missingTranslations, sortProjects } from '../lib/projects.ts';
-import type { Link, Profile, Skills } from './schemas.ts';
+import type { Colophon, Link, Profile, Skills } from './schemas.ts';
 
 type LocalizedCollection = 'experience' | 'education' | 'research' | 'projects';
 
@@ -25,6 +25,7 @@ export interface ContentRepository {
   skills(locale: Locale): Promise<Skills['groups']>;
   links(): Promise<Link[]>;
   projects(locale: Locale): Promise<LocalizedEntry<'projects'>[]>;
+  colophon(locale: Locale): Promise<Colophon | undefined>;
 }
 
 async function localized<C extends LocalizedCollection>(
@@ -88,5 +89,10 @@ export const content: ContentRepository = {
   async projects(locale) {
     await assertProjectsTranslated();
     return sortProjects(await localized('projects', locale), (project) => project.data);
+  },
+
+  async colophon(locale) {
+    const entries = await getCollection('colophon');
+    return entries.find((entry) => entry.id === locale)?.data;
   },
 };

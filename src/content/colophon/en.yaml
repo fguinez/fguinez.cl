@@ -1,0 +1,231 @@
+# Results come from runs on the live site; refresh by hand (docs/adr/0022-colophon-page.md).
+measures:
+  - area: security
+    name: Content-Security-Policy
+    detail: "default-src 'none'; scripts, styles, images and fonts only from the site itself; SHA-384 hashes for any inline block, never 'unsafe-inline'; no framing, no base URI, no form targets."
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0007-csp-hashes-at-build.md
+    reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP
+  - area: security
+    name: Trusted Types
+    detail: "require-trusted-types-for 'script' with no policies allowed, so no script can write HTML from a string."
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/security.md
+    reference: https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API
+  - area: security
+    name: HSTS with preload
+    detail: Two years, subdomains included, submitted to the browsers' preload list.
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/security.md
+    reference: https://www.rfc-editor.org/rfc/rfc6797
+  - area: security
+    name: Other headers
+    detail: nosniff, X-Frame-Options DENY, a Permissions-Policy that denies every unused feature, and same-origin opener and resource policies.
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/security.md
+    reference: https://owasp.org/www-project-secure-headers/
+  - area: security
+    name: TLS
+    detail: TLS 1.3 with hybrid post-quantum key agreement ([X25519MLKEM768](https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/)); TLS 1.2 kept for older clients.
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0015-tls-1-2-minimum.md
+    reference: https://www.rfc-editor.org/rfc/rfc8446
+  - area: security
+    name: DNS
+    detail: DNSSEC signed at Cloudflare (classical [ECDSA P-256](https://www.rfc-editor.org/rfc/rfc6605); no post-quantum DNSSEC exists yet); CAA limits which authorities may issue certificates.
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/security.md#dnssec-ds-record
+    reference: https://www.rfc-editor.org/rfc/rfc4033
+  - area: security
+    name: Email
+    detail: SPF, DKIM and a DMARC quarantine policy, so that when someone tries to impersonate me, their emails land in spam.
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0020-dmarc-quarantine.md
+    reference: https://www.rfc-editor.org/rfc/rfc7489
+  - area: security
+    name: security.txt
+    detail: RFC 9116 file pointing to private vulnerability reporting on GitHub.
+    url: https://fguinez.cl/.well-known/security.txt
+    reference: https://www.rfc-editor.org/rfc/rfc9116
+  - area: privacy
+    name: No third parties
+    detail: No outside scripts, fonts, analytics or embeds; every file comes from fguinez.cl.
+    reference: https://web.dev/articles/third-party-javascript
+  - area: privacy
+    name: No cookies
+    detail: The site sets no cookies and stores nothing in the browser.
+    reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies
+  - area: privacy
+    name: No referrer
+    detail: Referrer-Policy is set to no-referrer, so links send no information about this site to others.
+    reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
+  - area: privacy
+    name: Self-hosted fonts
+    detail: "[B612](https://github.com/polarsys/b612), cut to the characters the site uses and served from the site itself."
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0019-subset-unhinted-fonts.md
+    reference: https://web.dev/articles/font-best-practices
+  - area: performance
+    name: Static pages
+    detail: I used [Astro](https://astro.build/) to build the HTML and CSS ahead of time; there is no server code and almost no JavaScript loads.
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0001-cloudflare-workers-static-assets.md
+    reference: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction
+  - area: performance
+    name: Size budgets
+    detail: "Every build fails if a file outgrows its budget: HTML 60 KB, CSS 15 KB, JavaScript 30 KB, fonts 36 KB."
+    url: https://github.com/fguinez/fguinez.cl/blob/main/budget.json
+    reference: https://web.dev/articles/performance-budgets-101
+  - area: performance
+    name: Caching
+    detail: Files with a hash in their name are cached for a year; pages are revalidated on every visit.
+    reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching
+  - area: performance
+    name: One font preloaded
+    detail: Only the face that paints the largest text is preloaded, and fallback metrics keep the layout from shifting when fonts load.
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0019-subset-unhinted-fonts.md
+    reference: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preload
+  - area: quality
+    name: Strict TypeScript
+    detail: strict mode, no unchecked index access, exact optional properties; content validated by schemas at build time.
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0004-layers-and-content-repository.md
+    reference: https://www.typescriptlang.org/tsconfig/#strict
+  - area: quality
+    name: Unit tests
+    detail: "[Vitest](https://vitest.dev/) with property-based tests; the build fails below 90 % coverage of the site's logic."
+    reference: https://fast-check.dev/
+  - area: quality
+    name: Browser tests
+    detail: "[Playwright](https://playwright.dev/) end-to-end tests with [axe](https://www.deque.com/axe/) accessibility checks on every page, and visual comparisons on Linux."
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0010-visual-baselines-on-linux.md
+    reference: https://www.w3.org/WAI/standards-guidelines/wcag/
+  - area: quality
+    name: HTML, links and Lighthouse
+    detail: I used [html-validate](https://html-validate.org/) and [linkinator](https://github.com/JustinBeckwith/linkinator) to validate the HTML and links on every build, and set up [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) to check every page in desktop and mobile modes.
+    reference: https://web.dev/articles/lighthouse-ci
+  - area: quality
+    name: Weekly production check
+    detail: Built into the repo's CI, a weekly job checks the live site's headers, TLS, DNS and redirects.
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0017-weekly-production-check.md
+    reference: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
+benchmarks:
+  - tool: Lighthouse
+    checks: Performance, accessibility, best practices and SEO
+    url: https://pagespeed.web.dev/analysis?url=https%3A%2F%2Ffguinez.cl%2F
+    site: https://developer.chrome.com/docs/lighthouse/overview
+    status: pass
+    result: 100/100 in all four categories, mobile, on / and /en/
+    measured: "2026-12-05"
+  - tool: Unlighthouse
+    checks: Lighthouse on every page of the site
+    url: https://unlighthouse.dev/
+    site: https://unlighthouse.dev/
+    status: pass
+    result: 100/100 for accessibility, best practices and SEO on all six pages; performance 99 to 100
+    measured: "2026-12-06"
+  - tool: sitespeed.io and Coach
+    checks: Performance and best-practice advice
+    url: https://www.sitespeed.io/
+    site: https://www.sitespeed.io/
+    status: pass
+    result: Coach 99/100 (privacy 97); LCP 284 ms, 7 requests, 45.5 KB
+    measured: "2026-12-06"
+  - tool: Yellow Lab Tools
+    checks: Front-end quality and weight
+    url: https://yellowlab.tools/
+    site: https://yellowlab.tools/
+    status: pass
+    result: 99/100; the site loads 3 custom fonts and would score 100 with just 1
+    measured: "2026-12-06"
+  - tool: WebPageTest
+    checks: Loading on real browsers and networks
+    url: https://www.webpagetest.org/
+    site: https://www.webpagetest.org/
+    status: pass
+    result: 7 requests and 40 KB over HTTP/3; first byte in 54 ms, fully loaded in 0.3 s
+    measured: "2026-12-06"
+  - tool: MDN HTTP Observatory
+    checks: Security headers and HTTPS setup
+    url: https://developer.mozilla.org/en-US/observatory/analyze?host=fguinez.cl
+    site: https://developer.mozilla.org/en-US/observatory
+    reference: https://developer.mozilla.org/en-US/observatory/docs/faq
+    status: pass
+    result: A+, 140 points, 12 of 12 tests passed
+    measured: "2026-12-05"
+  - tool: securityheaders.com
+    checks: Security headers
+    url: https://securityheaders.com/?q=fguinez.cl&followRedirects=on
+    site: https://securityheaders.com/
+    status: pass
+    result: A+
+    measured: "2026-12-05"
+  - tool: SSL Labs
+    checks: TLS configuration and certificate
+    url: https://www.ssllabs.com/ssltest/analyze.html?d=fguinez.cl
+    site: https://www.ssllabs.com/
+    reference: https://github.com/ssllabs/research/wiki/SSL-Server-Rating-Guide
+    status: pass
+    result: A+ on all four addresses (IPv4 and IPv6)
+    measured: "2026-12-05"
+  - tool: internet.nl (website)
+    checks: IPv6, DNSSEC, HTTPS, security options, RPKI
+    url: https://internet.nl/site/fguinez.cl/
+    site: https://internet.nl/
+    reference: https://internet.nl/faqs/
+    status: partial
+    result: 75 %
+    note: Once NIC Chile publishes the DS record, the DNSSEC test will pass; the HTTPS test will still flag TLS 1.2 cipher suites that Cloudflare's free plan does not let the site turn off.
+    measured: "2026-12-05"
+  - tool: internet.nl (email)
+    checks: IPv6, DNSSEC, DMARC, DKIM, SPF, STARTTLS, DANE, RPKI
+    url: https://internet.nl/mail/fguinez.cl/
+    site: https://internet.nl/
+    reference: https://internet.nl/faqs/
+    status: partial
+    result: 81 %
+    note: Once NIC Chile publishes the DS record, the DNSSEC test will pass; STARTTLS and DANE will still depend on Cloudflare Email Routing, which receives the mail.
+    measured: "2026-12-05"
+  - tool: hstspreload.org
+    checks: Inclusion in the browsers' HSTS preload list
+    url: https://hstspreload.org/?domain=fguinez.cl
+    site: https://hstspreload.org/
+    reference: https://www.chromium.org/hsts/
+    status: partial
+    result: Submitted
+    note: Pending; browsers ship the list on their own schedule.
+    measured: "2026-12-05"
+  - tool: Webbkoll
+    checks: Cookies, third-party requests and privacy headers
+    url: https://webbkoll.5july.net/en/check?url=https%3A%2F%2Ffguinez.cl%2F
+    site: https://webbkoll.5july.net/
+    reference: https://webbkoll.5july.net/en/faq
+    status: pass
+    result: 0 cookies, 0 third-party requests; HTTPS, HSTS, CSP and referrer policy all pass
+    measured: "2026-12-05"
+  - tool: Blacklight
+    checks: Trackers, third-party cookies, fingerprinting, session recording
+    url: https://themarkup.org/blacklight?url=fguinez.cl
+    site: https://themarkup.org/blacklight
+    reference: https://themarkup.org/blacklight/2020/09/22/how-we-built-a-real-time-privacy-inspector
+    status: pass
+    result: Nothing found in any of its tests
+    measured: "2026-12-05"
+  - tool: Nu Html Checker
+    checks: HTML conformance
+    url: https://validator.w3.org/nu/?doc=https%3A%2F%2Ffguinez.cl%2F
+    site: https://validator.github.io/validator/
+    status: pass
+    result: 0 errors, 0 warnings
+    measured: "2026-12-05"
+  - tool: html-validate
+    checks: HTML conformance and accessibility rules, on every build
+    url: https://html-validate.org/
+    site: https://html-validate.org/
+    status: pass
+    result: 0 errors on every page of the build
+    measured: "2026-12-05"
+  - tool: Pa11y
+    checks: Accessibility, with the HTML_CodeSniffer and axe runners
+    url: https://pa11y.org/
+    site: https://pa11y.org/
+    status: pass
+    result: 0 errors with both runners on four pages
+    measured: "2026-12-05"
+  - tool: Schema.org validator
+    checks: Structured data (JSON-LD)
+    url: https://validator.schema.org/#url=https%3A%2F%2Ffguinez.cl%2F
+    site: https://validator.schema.org/
+    status: pass
+    result: 0 errors and 0 warnings
+    measured: "2026-12-06"

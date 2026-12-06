@@ -129,6 +129,67 @@ export function projectSchema<TImage extends z.ZodType>(image: () => TImage) {
   });
 }
 
+/** A calendar day: `2026-12-05`. */
+export const isoDate = z.iso.date();
+
+export const colophonAreas = ['security', 'privacy', 'performance', 'quality'] as const;
+export const benchmarkStatuses = ['pass', 'partial', 'unmeasured'] as const;
+
+/**
+ * How the site is built and how it scores on outside checks. Each result carries
+ * the day it was measured, so a page or a future post can quote it with its date.
+ */
+export const colophonSchema = z.strictObject({
+  measures: z
+    .array(
+      z.strictObject({
+        area: z.enum(colophonAreas),
+        name: nonEmpty,
+        detail: nonEmpty,
+        /** The ADR or document that explains it. */
+        url: z.url({ protocol: /^https$/ }).optional(),
+        /** An outside source (a standard, MDN, a paper) that explains the topic. */
+        reference: z.url({ protocol: /^https$/ }).optional(),
+      }),
+    )
+    .min(1),
+  benchmarks: z
+    .array(
+      z
+        .strictObject({
+          tool: nonEmpty,
+          checks: nonEmpty,
+          /** Where anyone can run the check again against the live site. */
+          url: z.url({ protocol: /^https$/ }),
+          /** The tool's own home page; the tool's name links to it. */
+          site: z.url({ protocol: /^https$/ }),
+          /** A page that explains how the tool scores or what it checks. */
+          reference: z.url({ protocol: /^https$/ }).optional(),
+          status: z.enum(benchmarkStatuses),
+          result: nonEmpty.optional(),
+          /** Why a result is not a full pass. */
+          note: nonEmpty.optional(),
+          measured: isoDate.optional(),
+        })
+        .refine(
+          (b) =>
+            b.status === 'unmeasured'
+              ? b.result === undefined && b.measured === undefined
+              : b.result !== undefined && b.measured !== undefined,
+          {
+            message:
+              'A measured benchmark has a `result` and a `measured` date; an unmeasured one has neither',
+            path: ['status'],
+          },
+        )
+        .refine((b) => b.status !== 'partial' || b.note !== undefined, {
+          message: 'A partial result needs a `note` saying why',
+          path: ['note'],
+        }),
+    )
+    .min(1),
+});
+
 export type Profile = z.infer<typeof profileSchema>;
 export type Experience = z.infer<typeof experienceSchema>;
 export type Education = z.infer<typeof educationSchema>;
@@ -139,3 +200,6 @@ export type Link = z.infer<typeof linkSchema>;
 export type LinkKind = (typeof linkKinds)[number];
 export type ProjectStatus = (typeof projectStatuses)[number];
 export type ProjectData = z.infer<ReturnType<typeof projectSchema<z.ZodString>>>;
+export type Colophon = z.infer<typeof colophonSchema>;
+export type ColophonArea = (typeof colophonAreas)[number];
+export type BenchmarkStatus = (typeof benchmarkStatuses)[number];

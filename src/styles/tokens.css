@@ -41,6 +41,10 @@
   --space-4: 1.5rem;
   --space-5: 2.5rem;
   --space-6: 4rem;
+
+  /* Icons */
+  --icon-size: 1.5rem;
+
   /* Vertical padding that lifts a one-line link to a 44 px target. */
   --tap-padding: 0.6rem;
 

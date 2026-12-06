@@ -1,4 +1,4 @@
-import type { LinkKind, ProjectStatus } from '../../../content/schemas.ts';
+import type { BenchmarkStatus, ColophonArea, LinkKind, ProjectStatus } from '../../../content/schemas.ts';
 import type { OgCard } from '../../seo.ts';
 
 /** The facts a home page description states, all from the CV. */
@@ -54,6 +54,7 @@ export interface UiDictionary {
     experience: string;
     projects: string;
     contact: string;
+    colophon: string;
   };
   experience: {
     title: string;
@@ -99,6 +100,25 @@ export interface UiDictionary {
     /** A position as the contact description names it: `<role> en <organization>`. */
     position: (role: string, organization: string) => string;
   };
+  colophon: {
+    title: string;
+    description: string;
+    intro: string;
+    /** `Last measured <date>`, the newest benchmark date, already formatted. */
+    lastMeasured: (date: string) => string;
+    areas: Record<ColophonArea, string>;
+    measure: string;
+    detail: string;
+    benchmarks: string;
+    tool: string;
+    checks: string;
+    result: string;
+    measured: string;
+    rerun: string;
+    reference: string;
+    newTab: string;
+    status: Record<BenchmarkStatus, string>;
+  };
   notFound: {
     title: string;
     heading: string;
@@ -107,5 +127,6 @@ export interface UiDictionary {
   };
   footer: {
     sourceCode: string;
+    colophon: string;
   };
 }

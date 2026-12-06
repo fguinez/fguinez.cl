@@ -42,6 +42,7 @@ export const en = {
       experience: card('Experience'),
       projects: card('Projects'),
       contact: card('Contact'),
+      colophon: card('Colophon'),
       'not-found': card('Page not found'),
     },
   },
@@ -50,6 +51,7 @@ export const en = {
     experience: 'Experience',
     projects: 'Projects',
     contact: 'Contact',
+    colophon: 'Colophon',
   },
   experience: {
     title: 'Experience',
@@ -98,6 +100,35 @@ export const en = {
       `How to reach ${name}${position === undefined ? '' : `, ${position}`}: ${channelList(channels)}.`,
     position: (role, organization) => `${role} at ${organization}`,
   },
+  colophon: {
+    title: 'Colophon',
+    description:
+      'How fguinez.cl is built: its security, privacy, performance and quality measures, and the outside benchmarks it is checked against, with dated results.',
+    intro:
+      'Here I explain how this site is built and the non-functional requirements I took into account. It is a simple site in what it does, but for the love of the craft I aimed for the highest standards in areas like security and performance. Every result below names the day it was measured; the last column runs the check again against the live site.',
+    lastMeasured: (date) => `Last measured ${date}`,
+    areas: {
+      security: 'Security',
+      privacy: 'Privacy',
+      performance: 'Performance',
+      quality: 'Quality',
+    },
+    measure: 'Measure',
+    detail: 'Detail',
+    benchmarks: 'Benchmarks',
+    tool: 'Tool',
+    checks: 'What it checks',
+    result: 'Result',
+    measured: 'Measured',
+    rerun: 'Run again',
+    reference: 'Reference',
+    newTab: '(opens in a new tab)',
+    status: {
+      pass: 'Pass',
+      partial: 'Partial',
+      unmeasured: 'Not measured',
+    },
+  },
   notFound: {
     title: 'Page not found',
     heading: 'No connection',
@@ -106,5 +137,6 @@ export const en = {
   },
   footer: {
     sourceCode: 'Source code',
+    colophon: 'How this site is built',
   },
 } as const satisfies UiDictionary;
