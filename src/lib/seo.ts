@@ -167,8 +167,10 @@ function organization(type: string, name: string, url: string | undefined): Json
   return { '@type': type, name, ...(url === undefined ? {} : { url }) };
 }
 
-function personNode(person: PersonFacts, site: URL, locale: Locale): JsonLdNode {
+/** One person in every locale: the `@id` and `url` both name the default-locale home page. */
+function personNode(person: PersonFacts, site: URL): JsonLdNode {
   const { position } = person;
+  const url = new URL(localizedPath({ route: 'home' }, defaultLocale), site).href;
   const institutions = new Map<string, string | undefined>();
   for (const { institution, url } of person.education) {
     const names = institutionNames(institution);
@@ -182,9 +184,9 @@ function personNode(person: PersonFacts, site: URL, locale: Locale): JsonLdNode 
   ];
   return {
     '@type': 'Person',
-    '@id': new URL('/#person', site).href,
+    '@id': `${url}#person`,
     name: person.name,
-    url: new URL(localizedPath({ route: 'home' }, locale), site).href,
+    url,
     ...(position === undefined
       ? {}
       : {
@@ -208,7 +210,7 @@ export function structuredData(input: StructuredDataInput): JsonLd {
     inLanguage: languageTags[locale],
   };
   const graph =
-    page.route === 'home' && person !== undefined ? [website, personNode(person, site, locale)] : [website];
+    page.route === 'home' && person !== undefined ? [website, personNode(person, site)] : [website];
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 
