@@ -135,7 +135,7 @@ jobs:
           retention-days: 7
 
   dist-checks:
-    name: Links and bundle budget
+    name: HTML, links and bundle budget
     needs: build
     runs-on: ubuntu-24.04
     permissions:
@@ -150,6 +150,7 @@ jobs:
           name: dist
           path: dist/
       - run: pnpm check:budget
+      - run: pnpm check:html
       - run: pnpm check:links
 
   lighthouse:

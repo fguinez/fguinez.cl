@@ -54,11 +54,14 @@ pnpm preview      # serves dist/ with wrangler, like production
 | `pnpm check`         | `astro check`: types in `.astro` and `.ts` files                                            |
 | `pnpm test:coverage` | Vitest unit tests for `src/lib/` with coverage                                              |
 | `pnpm test:e2e`      | Playwright: both locales, language switch, CV link, 404s, headers, projects, axe            |
+| `pnpm check:html`    | html-validate (recommended + a11y presets) on every page in `dist/`                         |
 | `pnpm check:links`   | Every link in `dist/`                                                                       |
 | `pnpm check:budget`  | CSS, JS and HTML size budgets in `budget.json`                                              |
 | `pnpm lighthouse`    | Lighthouse CI, desktop and mobile: performance ≥ 95, a11y 100, best practices ≥ 95, SEO 100 |
 
-`check:links`, `check:budget`, `test:e2e` and `lighthouse` need a build first.
+`check:html`, `check:links`, `check:budget`, `test:e2e` and `lighthouse` need a build first.
+`pnpm check:production` checks the live site (Observatory grade, security.txt expiry, post-quantum TLS,
+redirects, no cookies); the _Production check_ workflow runs it weekly.
 `test:e2e` starts its own `wrangler dev` on port 8788 (set `E2E_PORT` to change it) and fails if that port is taken.
 Visual regression tests run in CI; see [CONTRIBUTING.md](CONTRIBUTING.md#visual-baselines).
 
