@@ -29,6 +29,10 @@ const licences = [
 
 /** `HB_SUBSET_FLAGS_NO_HINTING`: drops fpgm, prep, cvt and glyph instructions. */
 const noHinting = 0x1;
+/** `HB_SUBSET_SETS_NAME_ID`: the name records kept, 0–6 by default. */
+const nameIdSet = 4;
+/** The OFL licence description and URL, which the licence asks modified fonts to keep. */
+const licenceNameIds = [13, 14];
 
 interface SubsetExports {
   memory: WebAssembly.Memory;
@@ -42,6 +46,7 @@ interface SubsetExports {
   hb_face_destroy(face: number): void;
   hb_face_reference_blob(face: number): number;
   hb_set_add(set: number, codePoint: number): void;
+  hb_subset_input_set(input: number, setType: number): number;
   hb_subset_input_create_or_fail(): number;
   hb_subset_input_destroy(input: number): void;
   hb_subset_input_unicode_set(input: number): number;
@@ -62,22 +67,28 @@ function subset(font: Uint8Array, keep: readonly number[]): Uint8Array {
   const face = hb.hb_face_create(blob, 0);
   hb.hb_blob_destroy(blob);
   const input = hb.hb_subset_input_create_or_fail();
-  const unicodes = hb.hb_subset_input_unicode_set(input);
-  for (const codePoint of keep) hb.hb_set_add(unicodes, codePoint);
-  hb.hb_subset_input_set_flags(input, noHinting);
-  const result = hb.hb_subset_or_fail(face, input);
-  hb.hb_subset_input_destroy(input);
+  let result = 0;
   try {
+    if (input === 0) throw new Error('hb_subset_input_create_or_fail returned no input');
+    const unicodes = hb.hb_subset_input_unicode_set(input);
+    for (const codePoint of keep) hb.hb_set_add(unicodes, codePoint);
+    const nameIds = hb.hb_subset_input_set(input, nameIdSet);
+    for (const nameId of licenceNameIds) hb.hb_set_add(nameIds, nameId);
+    hb.hb_subset_input_set_flags(input, noHinting);
+    result = hb.hb_subset_or_fail(face, input);
     if (result === 0) throw new Error('hb_subset_or_fail returned no face');
     // The result shares unchanged tables with the source, so free it only after serializing.
     const resultBlob = hb.hb_face_reference_blob(result);
-    const data = hb.hb_blob_get_data(resultBlob, 0);
-    const length = hb.hb_blob_get_length(resultBlob);
-    const bytes = new Uint8Array(hb.memory.buffer, data, length).slice();
-    hb.hb_blob_destroy(resultBlob);
-    hb.hb_face_destroy(result);
-    return bytes;
+    try {
+      const data = hb.hb_blob_get_data(resultBlob, 0);
+      const length = hb.hb_blob_get_length(resultBlob);
+      return new Uint8Array(hb.memory.buffer, data, length).slice();
+    } finally {
+      hb.hb_blob_destroy(resultBlob);
+    }
   } finally {
+    if (result !== 0) hb.hb_face_destroy(result);
+    if (input !== 0) hb.hb_subset_input_destroy(input);
     hb.hb_face_destroy(face);
     hb.free(pointer);
   }

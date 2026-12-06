@@ -17,7 +17,8 @@ so they competed with the stylesheet for early bandwidth.
   the pinned `@fontsource` packages with HarfBuzz's subsetter (`harfbuzzjs`),
   drops hinting (`HB_SUBSET_FLAGS_NO_HINTING`), encodes WOFF2 with Google's
   encoder (`wawoff2`), and writes them with the OFL licences to
-  `src/assets/fonts/`, where they are committed. It fails if a font lacks a glyph
+  `src/assets/fonts/`, where they are committed. Each font keeps its copyright
+  and its licence URL (name IDs 0–6 and 14). It fails if a font lacks a glyph
   for a kept character.
 - The kept characters are `fontRanges` in `src/lib/fonts.ts`: printable ASCII,
   Latin-1 and the typographic punctuation (dashes, curly quotes, bullet,
@@ -33,17 +34,19 @@ so they competed with the stylesheet for early bandwidth.
 
 - **`pyftsubset` from fonttools**: the same result within a few bytes, but it
   adds a Python toolchain to a Node repository.
-- **Subsetting but keeping hinting**: 50 684 bytes instead of 34 648; hinting is
+- **Subsetting but keeping hinting**: about 50 700 bytes instead of 34 748; hinting is
   most of the saving, subsetting alone removes under 3 KB.
 - **Inlining the CSS or the fonts**: audits found no time to save, and an
   external stylesheet keeps the CSP free of style hashes ([0007](0007-csp-hashes-at-build.md)).
 
 ## Consequences
 
-- Before → after (bytes): B612 400 21 160 → 11 612, B612 700 13 244 → 11 744,
-  B612 Mono 400 19 048 → 11 292; 53 452 → 34 648 in all (−35 %).
-- Text can render slightly softer at small sizes on Windows; the visual
-  baselines are recorded on Linux ([0010](0010-visual-baselines-on-linux.md)).
+- Before → after (bytes): B612 400 21 160 → 11 616, B612 700 13 244 → 11 796,
+  B612 Mono 400 19 048 → 11 336; 53 452 → 34 748 in all (−35 %).
+- Text can render slightly softer at small sizes on Windows. On Linux, glyphs
+  lose their hinted widths, so some lines break differently; the visual
+  baselines, recorded on Linux ([0010](0010-visual-baselines-on-linux.md)), were
+  re-recorded for this change.
 - A character outside the set falls back to Verdana or Consolas. Add it to
   `fontRanges`, rerun `pnpm fonts` and commit the files; do the same after
   bumping `@fontsource`.
