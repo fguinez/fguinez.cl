@@ -105,7 +105,7 @@ benchmarks:
     url: https://pagespeed.web.dev/analysis?url=https%3A%2F%2Ffguinez.cl%2F
     reference: https://developer.chrome.com/docs/lighthouse/overview
     status: pass
-    result: 100 en las cuatro categorías, en móvil, en / y /en/
+    result: 100/100 en las cuatro categorías, en móvil, en / y /en/
     measured: "2026-12-05"
   - tool: Unlighthouse
     checks: Lighthouse en todas las páginas del sitio
