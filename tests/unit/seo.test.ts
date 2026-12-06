@@ -35,10 +35,10 @@ describe('buildMeta', () => {
     expect(buildMeta({ ...base, person: 'Ada' }).title).toBe('Experience · Ada · fguinez.cl');
   });
 
-  it('does not repeat the person when the page title already is their name', () => {
-    expect(buildMeta({ ...base, page: { route: 'home' }, title: 'Ada', person: 'Ada' }).title).toBe(
-      'Ada · fguinez.cl',
-    );
+  it('leaves the person out of the home title, which names them already', () => {
+    expect(
+      buildMeta({ ...base, page: { route: 'home' }, title: 'Ada, Engineer at Org', person: 'Ada' }).title,
+    ).toBe('Ada, Engineer at Org · fguinez.cl');
   });
 
   it('leaves the person out of the 404 title', () => {

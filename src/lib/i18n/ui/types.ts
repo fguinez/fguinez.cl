@@ -30,6 +30,8 @@ export interface UiDictionary {
     languageSwitcher: string;
   };
   home: {
+    /** The page title: the person and the role line under their name. */
+    title: (facts: Pick<HomeFacts, 'name' | 'role' | 'organization'>) => string;
     /** The page description: the person, current role, employer and place, then the degree. */
     describe: (facts: HomeFacts) => string;
     /** The word between role and organization (`<role> en <organization>`); the caller links the organization. */

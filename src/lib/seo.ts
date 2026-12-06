@@ -10,7 +10,7 @@ export interface MetaInput {
   page: Page;
   /** Page title, suffixed with the site name; without it the site name stands alone. */
   title?: string;
-  /** The person the site is about, named in the title of every indexed page that is not about them already. */
+  /** The person the site is about, named in the title of every indexed page but the home page, which is about them. */
   person?: string | undefined;
   description: string;
   /** Text alternative of the Open Graph image. */
@@ -78,7 +78,7 @@ export function alternateLinks(page: Exclude<Page, { route: 'notFound' }>, site:
 /** Builds every `<head>` value for a page from its language-independent identity. */
 export function buildMeta(input: MetaInput): Meta {
   const { site, siteName, locale, page, person, description, imageAlt } = input;
-  const named = page.route !== 'notFound' && person !== undefined && person !== input.title;
+  const named = page.route !== 'notFound' && page.route !== 'home' && person !== undefined;
   const title =
     input.title === undefined ? siteName : [input.title, ...(named ? [person] : []), siteName].join(' · ');
   const ogLocale = ogLocales[locale];

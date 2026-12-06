@@ -20,6 +20,10 @@ const [profile, experience, projects, links] = await Promise.all([
   content.links(),
 ]);
 const role = currentPosition(experience.map(({ data }) => data));
+// The role line tells the two languages' home titles apart; without it, the name alone.
+const title =
+  profile &&
+  (role ? ui.home.title({ name: profile.name, role: role.role, organization: role.organization }) : profile.name);
 
 const pins: Pin[] = [
   { label: ui.nav.experience, href: routes.experience[locale] },
@@ -42,7 +46,7 @@ const pins: Pin[] = [
 ];
 ---
 
-<BaseLayout locale={locale} page={{ route: 'home' }} {...profile && { title: profile.name }}>
+<BaseLayout locale={locale} page={{ route: 'home' }} {...(title === undefined ? {} : { title })}>
   <div class="sheet">
     <div class="title-block">
       <h1 translate="no">{profile?.name ?? ui.site.name}</h1>

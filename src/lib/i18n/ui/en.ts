@@ -18,6 +18,7 @@ export const en = {
     languageSwitcher: 'Language',
   },
   home: {
+    title: ({ name, role, organization }) => `${name}, ${role} at ${organization}`,
     describe: ({ name, role, organization, location, program, institution }) =>
       `${name}, ${role} at ${organization}${location === undefined ? '' : ` in ${location}`}. ${program}, ${institution}.`,
     roleAt: 'at',
