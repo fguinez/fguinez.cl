@@ -122,6 +122,7 @@ export const es = {
     measured: 'Medido',
     rerun: 'Volver a probar',
     reference: 'Referencia',
+    newTab: '(se abre en una pestaña nueva)',
     status: {
       pass: 'Aprobado',
       partial: 'Parcial',

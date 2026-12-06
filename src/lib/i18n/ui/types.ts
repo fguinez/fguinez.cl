@@ -116,6 +116,7 @@ export interface UiDictionary {
     measured: string;
     rerun: string;
     reference: string;
+    newTab: string;
     status: Record<BenchmarkStatus, string>;
   };
   notFound: {

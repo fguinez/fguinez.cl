@@ -122,6 +122,7 @@ export const en = {
     measured: 'Measured',
     rerun: 'Run again',
     reference: 'Reference',
+    newTab: '(opens in a new tab)',
     status: {
       pass: 'Pass',
       partial: 'Partial',
