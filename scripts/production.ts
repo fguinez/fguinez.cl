@@ -69,6 +69,7 @@ export function cookieOutcome(cookiesByUrl: Readonly<Record<string, readonly str
 
 /** Fails when any response carries a Network Error Logging header (zone setting, off since 2026-12-05). */
 export function reportingOutcome(headersByUrl: Readonly<Record<string, Headers>>): Outcome {
+  if (Object.keys(headersByUrl).length === 0) return { status: 'fail', detail: 'no responses collected' };
   const offenders = Object.entries(headersByUrl).flatMap(([url, headers]) =>
     REPORTING_HEADERS.filter((name) => headers.has(name)).map((name) => `${name} on ${url}`),
   );

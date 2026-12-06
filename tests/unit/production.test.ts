@@ -86,6 +86,12 @@ describe('reportingOutcome', () => {
     expect(outcome.status).toBe('pass');
   });
 
+  it('fails when no response was collected', () => {
+    const outcome = reportingOutcome({});
+
+    expect(outcome).toEqual({ status: 'fail', detail: 'no responses collected' });
+  });
+
   it('names each header and response that carries one', () => {
     const outcome = reportingOutcome({
       'https://fguinez.cl/': new Headers({ NEL: '{}', 'Report-To': '{}' }),
