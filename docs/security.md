@@ -30,7 +30,7 @@ once it is.
 | HSTS preload               | submit `fguinez.cl` at <https://hstspreload.org> after the first deploy                                                                                                         | submitted 2026-12-05                                               |
 | DNSSEC                     | on in Cloudflare, DS record added at NIC Chile; signatures are classical (ECDSA P-256), there is no post-quantum DNSSEC yet                                                     | on in Cloudflare 2026-12-05; DS record pending at NIC Chile        |
 | `www` → apex               | Single Redirect rule, see below ([ADR 0006](adr/0006-www-redirect-rule.md))                                                                                                     | applied 2026-12-05                                                 |
-| Email records              | MX (Cloudflare Email Routing), SPF and DMARC stay exactly as they are                                                                                                           | in place                                                           |
+| Email records              | MX, SPF and DKIM as listed below; DMARC `p=quarantine` ([ADR 0020](adr/0020-dmarc-quarantine.md))                                                                               | applied 2026-12-05 (DMARC)                                         |
 
 ### TLS 1.2 cipher suites
 
@@ -76,6 +76,48 @@ Rules → Redirect Rules → _Create rule_:
 - When incoming requests match: `(http.host eq "www.fguinez.cl")`
 - Then: dynamic redirect to `concat("https://fguinez.cl", http.request.uri.path)`,
   status 301, preserve query string.
+
+### Email
+
+Mail is received with Cloudflare Email Routing and sent with Resend. Nothing else
+sends as `@fguinez.cl`.
+
+- **Receiving:** the MX records point to Email Routing, which forwards
+  `hi@fguinez.cl` to the owner's mailbox. It only forwards: forwarded mail keeps
+  the original sender's `From:` and is judged against that sender's domain.
+- **Sending:** replies as `hi@fguinez.cl` go out through a Gmail "Send mail as"
+  alias whose outgoing server is `smtp.resend.com` (port 587, TLS). The domain is
+  verified in Resend (region `sa-east-1`). Resend signs with `d=fguinez.cl` and
+  uses `rsend.fguinez.cl` as the envelope sender, so both DKIM and SPF align.
+
+| Record                | Type  | Value                                                                | Owner         |
+| --------------------- | ----- | -------------------------------------------------------------------- | ------------- |
+| `fguinez.cl`          | MX    | `route1`, `route2`, `route3.mx.cloudflare.net`                       | Email Routing |
+| `cf2024-1._domainkey` | TXT   | DKIM key                                                             | Email Routing |
+| `resend._domainkey`   | TXT   | DKIM key                                                             | Resend        |
+| `send`, `rsend`       | CNAME | `send.forge.rmta.net`, `rsend-sae1.forge.rmta.net` (envelope, SPF)   | Resend        |
+| `fguinez.cl`          | TXT   | `v=spf1 include:_spf.mx.cloudflare.net include:_spf.google.com ~all` | zone          |
+| `_dmarc`              | TXT   | `v=DMARC1; p=quarantine`                                             | this document |
+
+The apex SPF does not cover Resend's mail, which uses its own envelope domain.
+No current path sends through Google's servers, so `include:_spf.google.com` is
+not needed; removing it is an owner decision.
+
+Any new service that sends as `@fguinez.cl` must sign with `d=fguinez.cl` (or a
+subdomain) before it goes live, or receivers will quarantine its mail. To check a
+sending path, send a message to an outside Gmail inbox and open _Show original_.
+It must read `DMARC: PASS`. `Authentication-Results` should show
+`dkim=pass header.i=@fguinez.cl` and `dmarc=pass`.
+
+Next steps, owner decisions: `p=reject` after a quiet period, and a `rua=`
+address for aggregate reports (Cloudflare's free DMARC Management provides one).
+See [ADR 0020](adr/0020-dmarc-quarantine.md).
+
+```sh
+dig +short TXT _dmarc.fguinez.cl @1.1.1.1      # "v=DMARC1; p=quarantine"
+dig +short TXT resend._domainkey.fguinez.cl @1.1.1.1
+dig +short MX fguinez.cl @1.1.1.1
+```
 
 ### Verifying from outside
 

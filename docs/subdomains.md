@@ -9,7 +9,9 @@ The apex sends HSTS with `includeSubDomains` and is meant for the browser preloa
 list, so **every subdomain must serve HTTPS**, forever. Plain-HTTP services cannot
 be exposed under `fguinez.cl`.
 
-Never edit or delete the zone's MX or TXT records: they carry email.
+Never edit or delete the zone's MX or TXT records: they carry email. The `send`
+and `rsend` names belong to Resend, which sends the domain's mail; see
+[security.md](security.md#email).
 
 ## Choose how the project is served
 
