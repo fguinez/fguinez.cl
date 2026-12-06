@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_STATIC_REDIRECTS, trailingSlashRedirects } from '../../src/lib/redirects.ts';
+import { countRedirectRules, MAX_STATIC_REDIRECTS, trailingSlashRedirects } from '../../src/lib/redirects.ts';
 
 describe('trailingSlashRedirects', () => {
   it('redirects the slash-less and index.html forms of each page permanently', () => {
@@ -28,5 +28,19 @@ describe('trailingSlashRedirects', () => {
     const paths = Array.from({ length: MAX_STATIC_REDIRECTS / 2 + 1 }, (_, i) => `/p${i}/`);
 
     expect(() => trailingSlashRedirects(paths)).toThrow(/exceed/);
+  });
+
+  it('counts the rules already in the file against the limit', () => {
+    const paths = Array.from({ length: MAX_STATIC_REDIRECTS / 2 }, (_, i) => `/p${i}/`);
+
+    expect(() => trailingSlashRedirects(paths, 2)).toThrow(/2002 redirects exceed/);
+  });
+});
+
+describe('countRedirectRules', () => {
+  it('counts only lines that are neither blank nor comments', () => {
+    const file = '# comment\n/404 / 301\n\n  # indented comment\n/en/404 /en/ 301\n';
+
+    expect(countRedirectRules(file)).toBe(2);
   });
 });

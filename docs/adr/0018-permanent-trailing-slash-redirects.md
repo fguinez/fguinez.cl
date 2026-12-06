@@ -31,6 +31,6 @@ these paths; `html_handling` stays as the fallback for anything else.
 ## Consequences
 
 - Two static rules per page against Cloudflare's limit of 2,000; the build fails
-  before exceeding it.
+  before the generated rules plus those in `public/_redirects` exceed it.
 - An e2e test asserts the 301 for every page, and the post-deploy smoke test checks `/en`.
   The rollback's smoke test also accepts a 307, since it may restore a version built before this.

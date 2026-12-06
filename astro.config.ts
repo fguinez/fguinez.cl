@@ -1,10 +1,10 @@
 import { execFileSync } from 'node:child_process';
-import { appendFile, rename, rm } from 'node:fs/promises';
+import { appendFile, readFile, rename, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import sitemap from '@astrojs/sitemap';
 import type { AstroIntegration } from 'astro';
 import { defineConfig } from 'astro/config';
-import { trailingSlashRedirects } from './src/lib/redirects.ts';
+import { countRedirectRules, trailingSlashRedirects } from './src/lib/redirects.ts';
 import { sitemapLinks } from './src/lib/sitemap.ts';
 
 const site = 'https://fguinez.cl';
@@ -33,9 +33,10 @@ const permanentTrailingSlash: AstroIntegration = {
   hooks: {
     'astro:build:done': async ({ dir, pages }) => {
       const paths = pages.map(({ pathname }) => `/${pathname}`).filter((path) => !path.endsWith('/404/'));
-      const rules = trailingSlashRedirects(paths);
+      const file = new URL('_redirects', dir);
+      const rules = trailingSlashRedirects(paths, countRedirectRules(await readFile(file, 'utf8')));
       await appendFile(
-        new URL('_redirects', dir),
+        file,
         `\n# Generated at build: canonical slash form, permanently.\n${rules.join('\n')}\n`,
       );
     },
