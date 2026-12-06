@@ -96,8 +96,12 @@ for (const entry of [...areas.flatMap((area) => area.items), ...colophon.benchma
                 {benchmark.measured ? <time datetime={benchmark.measured}>{formatDay(benchmark.measured, locale)}</time> : '—'}
               </td>
               <td>
-                <a href={benchmark.url} aria-label={`${ui.colophon.rerun}: ${benchmark.tool}`}>
-                  {ui.colophon.rerun}
+                <a href={benchmark.url} class="rerun">
+                  <span class="visually-hidden">{`${ui.colophon.rerun}: ${benchmark.tool}`}</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M8 12h8M12.5 8.5 16 12l-3.5 3.5" />
+                  </svg>
                 </a>
               </td>
             </tr>
@@ -131,6 +135,30 @@ for (const entry of [...areas.flatMap((area) => area.items), ...colophon.benchma
 
   .block {
     display: block;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .rerun {
+    display: inline-flex;
+    padding: var(--space-1);
+  }
+
+  .rerun svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .status {
