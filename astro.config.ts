@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import type { AstroIntegration } from 'astro';
 import { defineConfig } from 'astro/config';
 import { countRedirectRules, trailingSlashRedirects } from './src/lib/redirects.ts';
-import { sitemapLinks } from './src/lib/sitemap.ts';
+import { localizedPageForPath, pageSources, sitemapLinks } from './src/lib/sitemap.ts';
 
 const site = 'https://fguinez.cl';
 
@@ -43,10 +43,29 @@ const permanentTrailingSlash: AstroIntegration = {
   },
 };
 
-/** Date of the commit being built: every page is rendered from it, so it is when the site last changed. */
-const lastCommitDate = new Date(
-  execFileSync('git', ['log', '-1', '--format=%cI'], { encoding: 'utf8' }).trim(),
-);
+const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8' }).trim();
+
+/** A shallow clone dates every file with its one commit, so it gives no `lastmod` at all (docs/adr/0021). */
+const fullHistory = git('rev-parse', '--is-shallow-repository') === 'false';
+if (!fullHistory)
+  console.warn('sitemap: shallow clone, so no <lastmod>; fetch the full history to date pages');
+
+/** Same base as the projects collection in `src/content.config.ts`. */
+const projectsDir = (process.env['PROJECT_FIXTURES'] ?? './src/content/projects').replace(/^\.\//, '');
+
+/** Date of the last commit that touched the files a page renders from, or `undefined` if none did. */
+function lastmod(url: string): string | undefined {
+  const located = fullHistory ? localizedPageForPath(new URL(url).pathname) : undefined;
+  if (located === undefined) return undefined;
+  const date = git(
+    'log',
+    '-1',
+    '--format=%cI',
+    '--',
+    ...pageSources(located.page, located.locale, projectsDir),
+  );
+  return date === '' ? undefined : new Date(date).toISOString();
+}
 
 export default defineConfig({
   site,
@@ -65,11 +84,17 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !page.endsWith('/404/'),
-      lastmod: lastCommitDate,
       // Only hreflang links (xhtml) are used; the other namespaces would declare nothing.
       namespaces: { news: false, image: false, video: false },
-      // Same hreflang links as each page's `<head>`, including localized slugs.
-      serialize: (item) => ({ ...item, links: sitemapLinks(item.url, new URL(site)) }),
+      // Same hreflang links as each page's `<head>`, including localized slugs, and a per-page date.
+      serialize: (item) => {
+        const date = lastmod(item.url);
+        return {
+          ...item,
+          links: sitemapLinks(item.url, new URL(site)),
+          ...(date === undefined ? {} : { lastmod: date }),
+        };
+      },
     }),
     localized404,
     permanentTrailingSlash,
