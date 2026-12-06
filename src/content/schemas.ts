@@ -161,7 +161,9 @@ export const colophonSchema = z.strictObject({
           checks: nonEmpty,
           /** Where anyone can run the check again against the live site. */
           url: z.url({ protocol: /^https$/ }),
-          /** The tool's own documentation or method. */
+          /** The tool's own home page; the tool's name links to it. */
+          site: z.url({ protocol: /^https$/ }),
+          /** A page that explains how the tool scores or what it checks. */
           reference: z.url({ protocol: /^https$/ }).optional(),
           status: z.enum(benchmarkStatuses),
           result: nonEmpty.optional(),

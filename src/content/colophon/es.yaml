@@ -103,40 +103,42 @@ benchmarks:
   - tool: Lighthouse
     checks: Rendimiento, accesibilidad, buenas prácticas y SEO
     url: https://pagespeed.web.dev/analysis?url=https%3A%2F%2Ffguinez.cl%2F
-    reference: https://developer.chrome.com/docs/lighthouse/overview
+    site: https://developer.chrome.com/docs/lighthouse/overview
     status: pass
     result: 100/100 en las cuatro categorías, en móvil, en / y /en/
     measured: "2026-12-05"
   - tool: Unlighthouse
     checks: Lighthouse en todas las páginas del sitio
     url: https://unlighthouse.dev/
-    reference: https://unlighthouse.dev/guide/getting-started/unlighthouse-cli
+    site: https://unlighthouse.dev/
     status: pass
     result: 100/100 en accesibilidad, buenas prácticas y SEO en las seis páginas; rendimiento entre 99 y 100
     measured: "2026-12-06"
   - tool: sitespeed.io y Coach
     checks: Rendimiento y recomendaciones de buenas prácticas
     url: https://www.sitespeed.io/
-    reference: https://www.sitespeed.io/documentation/
+    site: https://www.sitespeed.io/
     status: pass
     result: Coach 99/100 (privacidad 97); LCP 284 ms, 7 solicitudes, 45,5 KB
     measured: "2026-12-06"
   - tool: Yellow Lab Tools
     checks: Calidad y peso del front-end
     url: https://yellowlab.tools/
-    reference: https://github.com/YellowLabTools/YellowLabTools
+    site: https://yellowlab.tools/
     status: pass
     result: 99/100; el sitio carga 3 fuentes propias y con solo 1 llegaría a 100
     measured: "2026-12-06"
   - tool: WebPageTest
     checks: Carga en navegadores y redes reales
     url: https://www.webpagetest.org/
+    site: https://www.webpagetest.org/
     status: pass
     result: 7 solicitudes y 40 KB por HTTP/3; primer byte en 54 ms y carga completa en 0,3 s
     measured: "2026-12-06"
   - tool: MDN HTTP Observatory
     checks: Cabeceras de seguridad y configuración HTTPS
     url: https://developer.mozilla.org/en-US/observatory/analyze?host=fguinez.cl
+    site: https://developer.mozilla.org/en-US/observatory
     reference: https://developer.mozilla.org/en-US/observatory/docs/faq
     status: pass
     result: A+, 140 puntos, 12 de 12 pruebas aprobadas
@@ -144,12 +146,14 @@ benchmarks:
   - tool: securityheaders.com
     checks: Cabeceras de seguridad
     url: https://securityheaders.com/?q=fguinez.cl&followRedirects=on
+    site: https://securityheaders.com/
     status: pass
     result: A+
     measured: "2026-12-05"
   - tool: SSL Labs
     checks: Configuración TLS y certificado
     url: https://www.ssllabs.com/ssltest/analyze.html?d=fguinez.cl
+    site: https://www.ssllabs.com/
     reference: https://github.com/ssllabs/research/wiki/SSL-Server-Rating-Guide
     status: pass
     result: A+ en las cuatro direcciones (IPv4 e IPv6)
@@ -157,6 +161,7 @@ benchmarks:
   - tool: internet.nl (sitio web)
     checks: IPv6, DNSSEC, HTTPS, opciones de seguridad, RPKI
     url: https://internet.nl/site/fguinez.cl/
+    site: https://internet.nl/
     reference: https://internet.nl/faqs/
     status: partial
     result: 75 %
@@ -165,6 +170,7 @@ benchmarks:
   - tool: internet.nl (correo)
     checks: IPv6, DNSSEC, DMARC, DKIM, SPF, STARTTLS, DANE, RPKI
     url: https://internet.nl/mail/fguinez.cl/
+    site: https://internet.nl/
     reference: https://internet.nl/faqs/
     status: partial
     result: 81 %
@@ -173,6 +179,7 @@ benchmarks:
   - tool: hstspreload.org
     checks: Inclusión en la lista de precarga HSTS de los navegadores
     url: https://hstspreload.org/?domain=fguinez.cl
+    site: https://hstspreload.org/
     reference: https://www.chromium.org/hsts/
     status: partial
     result: Inscrito
@@ -181,6 +188,7 @@ benchmarks:
   - tool: Webbkoll
     checks: Cookies, solicitudes a terceros y cabeceras de privacidad
     url: https://webbkoll.5july.net/en/check?url=https%3A%2F%2Ffguinez.cl%2F
+    site: https://webbkoll.5july.net/
     reference: https://webbkoll.5july.net/en/faq
     status: pass
     result: 0 cookies, 0 solicitudes a terceros; HTTPS, HSTS, CSP y política de referrer aprobados
@@ -188,6 +196,7 @@ benchmarks:
   - tool: Blacklight
     checks: Rastreadores, cookies de terceros, huella digital, grabación de sesiones
     url: https://themarkup.org/blacklight?url=fguinez.cl
+    site: https://themarkup.org/blacklight
     reference: https://themarkup.org/blacklight/2020/09/22/how-we-built-a-real-time-privacy-inspector
     status: pass
     result: Nada detectado en ninguna de sus pruebas
@@ -195,27 +204,28 @@ benchmarks:
   - tool: Nu Html Checker
     checks: Conformidad del HTML
     url: https://validator.w3.org/nu/?doc=https%3A%2F%2Ffguinez.cl%2F
-    reference: https://validator.github.io/validator/
+    site: https://validator.github.io/validator/
     status: pass
     result: 0 errores y 0 advertencias
     measured: "2026-12-05"
   - tool: html-validate
     checks: Conformidad del HTML y reglas de accesibilidad, en cada compilación
     url: https://html-validate.org/
-    reference: https://html-validate.org/rules/
+    site: https://html-validate.org/
     status: pass
     result: 0 errores en todas las páginas de la compilación
     measured: "2026-12-05"
   - tool: Pa11y
     checks: Accesibilidad, con los motores HTML_CodeSniffer y axe
     url: https://pa11y.org/
-    reference: https://github.com/pa11y/pa11y
+    site: https://pa11y.org/
     status: pass
     result: 0 errores con ambos motores en cuatro páginas
     measured: "2026-12-05"
   - tool: Validador de Schema.org
     checks: Datos estructurados (JSON-LD)
     url: https://validator.schema.org/#url=https%3A%2F%2Ffguinez.cl%2F
+    site: https://validator.schema.org/
     status: pass
     result: 0 errores y 0 advertencias
     measured: "2026-12-06"

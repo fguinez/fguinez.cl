@@ -21,7 +21,7 @@ Data only: no styling, no markup beyond Markdown. Schemas are in [`schemas.ts`](
 | `skills`     | `skills/<locale>.yaml`                    | `groups: [{ name, items, category? }]`                                                                                                                                   |
 | `links`      | `links/<id>.yaml` (shared by all locales) | `kind` (`email`, `github`, `linkedin`, `website`, `other`), `url` (`https:` or `mailto:`), optional `label`, `order`                                                     |
 | `projects`   | `projects/<locale>/<slug>.md`             | see below                                                                                                                                                                |
-| `colophon`   | `colophon/<locale>.yaml`                  | `measures: [{ area, name, detail, url?, reference? }]`, `benchmarks: [{ tool, checks, url, reference?, status, result?, note?, measured? }]`; `detail` allows `[label](https://…)` links; see [ADR 0022](../../docs/adr/0022-colophon-page.md) |
+| `colophon`   | `colophon/<locale>.yaml`                  | `measures: [{ area, name, detail, url?, reference? }]`, `benchmarks: [{ tool, checks, url, site, reference?, status, result?, note?, measured? }]`; `detail` allows `[label](https://…)` links; see [ADR 0022](../../docs/adr/0022-colophon-page.md) |
 
 Dates are `YYYY` or `YYYY-MM`; colophon `measured` dates are `YYYY-MM-DD`. URLs are `https:` only. Unknown fields fail the build.
 

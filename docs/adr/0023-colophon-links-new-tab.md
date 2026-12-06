@@ -6,7 +6,7 @@
 ## Context
 
 The colophon links to many outside pages: tools, specifications, references and
-the benchmarks to rerun. A reader checks several of them while reading the
+the benchmarks and their reruns. A reader checks several of them while reading the
 colophon and should not lose their place in it. Opening links in a new tab
 without saying so surprises screen reader users (WCAG technique G201).
 

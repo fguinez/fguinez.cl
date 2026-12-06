@@ -76,7 +76,7 @@ for (const entry of [...areas.flatMap((area) => area.items), ...colophon.benchma
         {
           colophon.benchmarks.map((benchmark) => (
             <tr>
-              <th scope="row">{benchmark.tool}</th>
+              <th scope="row"><a href={benchmark.site} target="_blank" rel="noopener noreferrer">{benchmark.tool}<span class="visually-hidden"> {ui.colophon.newTab}</span></a></th>
               <td>
                 {benchmark.checks}
                 {benchmark.reference && (
