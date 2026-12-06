@@ -248,8 +248,10 @@ const { rows, slots } = dipLayout(pins.length);
     grid-column: 2;
   }
 
+  /* The body's own colour behind the number, so contrast checkers can see it. */
   .number {
     z-index: 1;
+    background: var(--color-body);
     color: var(--color-marking);
     font-size: var(--font-size-xs);
     text-align: center;

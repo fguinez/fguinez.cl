@@ -8,7 +8,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import { content } from '../content/repository.ts';
 import { type Locale, type Page, uiFor } from '../lib/i18n/index.ts';
 import { currentPosition } from '../lib/profile.ts';
-import { buildMeta } from '../lib/seo.ts';
+import { buildMeta, ogCard, serializeJsonLd, structuredData } from '../lib/seo.ts';
 
 interface Props {
   locale: Locale;
@@ -21,34 +21,57 @@ const { locale, page, title, description } = Astro.props;
 const ui = uiFor(locale);
 if (Astro.site === undefined) throw new Error('`site` must be set in astro.config');
 
-const [profile, experience, education] = await Promise.all([
+const [profile, experience, education, links] = await Promise.all([
   content.profile(locale),
   content.experience(locale),
   content.education(locale),
+  content.links(),
 ]);
-// The default description states only CV facts: current role, employer and degree.
+// The default description states only CV facts: the person, current role, employer and degree.
 const role = currentPosition(experience.map(({ data }) => data));
 const degree = education[0]?.data;
 const factualDescription =
-  role && degree
-    ? ui.home.describe(role.role, role.organization, degree.program, degree.institution)
+  profile && role && degree
+    ? ui.home.describe({
+        name: profile.name,
+        role: role.role,
+        organization: role.organization,
+        location: role.location,
+        program: degree.program,
+        institution: degree.institution,
+      })
     : ui.site.description;
 const meta = buildMeta({
   site: Astro.site,
   siteName: ui.site.name,
   locale,
   page,
+  person: profile?.name,
   description: description ?? factualDescription,
-  imageAlt: ui.og.alt(profile?.name ?? ui.site.name),
+  imageAlt: ui.og.alt[ogCard(page)](profile?.name ?? ui.site.name),
   ...(title === undefined ? {} : { title }),
 });
+const jsonLd = serializeJsonLd(
+  structuredData({
+    site: Astro.site,
+    siteName: ui.site.name,
+    locale,
+    page,
+    person: profile && {
+      name: profile.name,
+      position: role,
+      education: education.map(({ data }) => data),
+      links,
+    },
+  }),
+);
 const showProjects = (await content.projects(locale)).length > 0;
 ---
 
 <!doctype html>
 <html lang={meta.lang}>
   <head>
-    <Head meta={meta} />
+    <Head meta={meta} jsonLd={jsonLd} />
   </head>
   <body>
     <a class="skip-link" href="#content">{ui.a11y.skipToContent}</a>

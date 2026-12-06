@@ -1,4 +1,22 @@
 import type { LinkKind, ProjectStatus } from '../../../content/schemas.ts';
+import type { OgCard } from '../../seo.ts';
+
+/** The facts a home page description states, all from the CV. */
+export interface HomeFacts {
+  name: string;
+  role: string;
+  organization: string;
+  /** Where the current position is; left out of the sentence when unknown. */
+  location?: string | undefined;
+  program: string;
+  institution: string;
+}
+
+/** A contact channel as a description lists it: its name and its handle. */
+export interface Channel {
+  label: string;
+  handle: string;
+}
 
 /** Every UI string the site renders. Each locale implements it in full. */
 export interface UiDictionary {
@@ -12,8 +30,8 @@ export interface UiDictionary {
     languageSwitcher: string;
   };
   home: {
-    /** The page description: current role and employer, then the degree. */
-    describe: (role: string, organization: string, program: string, institution: string) => string;
+    /** The page description: the person, current role, employer and place, then the degree. */
+    describe: (facts: HomeFacts) => string;
     /** The word between role and organization (`<role> en <organization>`); the caller links the organization. */
     roleAt: string;
     /** Names the pinout for screen readers; the chip has no visible caption. */
@@ -26,7 +44,8 @@ export interface UiDictionary {
   };
   links: Record<LinkKind, string>;
   og: {
-    alt: (name: string) => string;
+    /** Text alternative of each Open Graph card, which shows the person's name and the card title. */
+    alt: Record<OgCard, (name: string) => string>;
   };
   nav: {
     home: string;
@@ -36,7 +55,7 @@ export interface UiDictionary {
   };
   experience: {
     title: string;
-    /** The page description, naming the person whose CV it is. */
+    /** The page description, naming the person whose CV it is and the sections of the page. */
     describe: (name: string) => string;
     work: string;
     extracurricular: string;
@@ -73,8 +92,10 @@ export interface UiDictionary {
   };
   contact: {
     title: string;
-    /** The page description: the person and the names of the listed channels. */
-    describe: (name: string, channels: readonly string[]) => string;
+    /** The page description: the person, their current position if known, and each channel with its handle. */
+    describe: (name: string, position: string | undefined, channels: readonly Channel[]) => string;
+    /** A position as the contact description names it: `<role> en <organization>`. */
+    position: (role: string, organization: string) => string;
   };
   notFound: {
     title: string;
