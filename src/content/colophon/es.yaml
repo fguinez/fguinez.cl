@@ -22,12 +22,12 @@ measures:
     reference: https://owasp.org/www-project-secure-headers/
   - area: security
     name: TLS
-    detail: TLS 1.3 con acuerdo de claves híbrido poscuántico (X25519MLKEM768); TLS 1.2 se mantiene para clientes antiguos.
+    detail: TLS 1.3 con acuerdo de claves híbrido poscuántico ([X25519MLKEM768](https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/)); TLS 1.2 se mantiene para clientes antiguos.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0015-tls-1-2-minimum.md
-    reference: https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/
+    reference: https://www.rfc-editor.org/rfc/rfc8446
   - area: security
     name: DNS
-    detail: DNSSEC firmado en Cloudflare (ECDSA P-256 clásico; aún no existe DNSSEC poscuántico); CAA limita qué autoridades pueden emitir certificados.
+    detail: DNSSEC firmado en Cloudflare ([ECDSA P-256](https://www.rfc-editor.org/rfc/rfc6605) clásico; aún no existe DNSSEC poscuántico); CAA limita qué autoridades pueden emitir certificados.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/security.md#dnssec-ds-record
     reference: https://www.rfc-editor.org/rfc/rfc4033
   - area: security
@@ -189,7 +189,7 @@ benchmarks:
     url: https://validator.w3.org/nu/?doc=https%3A%2F%2Ffguinez.cl%2F
     reference: https://validator.github.io/validator/
     status: pass
-    result: 0 errores y 0 advertencias en cuatro páginas
+    result: 0 errores y 0 advertencias
     measured: "2026-12-05"
   - tool: html-validate
     checks: Conformidad del HTML y reglas de accesibilidad, en cada compilación
