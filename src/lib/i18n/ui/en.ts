@@ -121,7 +121,7 @@ export const en = {
     result: 'Result',
     measured: 'Measured',
     rerun: 'Run again',
-    readMore: 'Read more',
+    reference: 'Reference',
     status: {
       pass: 'Pass',
       partial: 'Partial',

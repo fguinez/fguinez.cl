@@ -16,6 +16,10 @@ const colophon = await content.colophon(locale);
 if (colophon === undefined) throw new Error(`No colophon/${locale}.yaml`);
 const areas = groupBy(colophonAreas, colophon.measures);
 const latest = latestDate(colophon.benchmarks.map((b) => b.measured));
+const referenceNumbers = new Map<object, number>();
+for (const entry of [...areas.flatMap((area) => area.items), ...colophon.benchmarks]) {
+  if (entry.reference) referenceNumbers.set(entry, referenceNumbers.size + 1);
+}
 ---
 
 <BaseLayout locale={locale} page={{ route: 'colophon' }} title={ui.colophon.title} description={ui.colophon.description}>
@@ -42,13 +46,12 @@ const latest = latestDate(colophon.benchmarks.map((b) => b.measured));
                 <td>
                   {splitLinks(item.detail).map((run) => (run.href ? <a href={run.href}>{run.text}</a> : run.text))}
                   {item.reference && (
-                    <>
-                      {' '}
-                      <a href={item.reference} aria-label={`${ui.colophon.readMore}: ${item.name}`}>
-                        {ui.colophon.readMore}
-                      </a>
-                    </>
-                  )}
+  <sup>
+    <a href={item.reference} aria-label={`${ui.colophon.reference} ${referenceNumbers.get(item)}: ${item.name}`}>
+      [{referenceNumbers.get(item)}]
+    </a>
+  </sup>
+)}
                 </td>
               </tr>
             ))}
@@ -77,13 +80,12 @@ const latest = latestDate(colophon.benchmarks.map((b) => b.measured));
               <td>
                 {benchmark.checks}
                 {benchmark.reference && (
-                  <>
-                    {' '}
-                    <a href={benchmark.reference} aria-label={`${ui.colophon.readMore}: ${benchmark.tool}`}>
-                      {ui.colophon.readMore}
-                    </a>
-                  </>
-                )}
+  <sup>
+    <a href={benchmark.reference} aria-label={`${ui.colophon.reference} ${referenceNumbers.get(benchmark)}: ${benchmark.tool}`}>
+      [{referenceNumbers.get(benchmark)}]
+    </a>
+  </sup>
+)}
               </td>
               <td>
                 <span class:list={['status', 'data', benchmark.status]}>{ui.colophon.status[benchmark.status]}</span>

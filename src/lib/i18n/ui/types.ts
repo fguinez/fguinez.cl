@@ -115,7 +115,7 @@ export interface UiDictionary {
     result: string;
     measured: string;
     rerun: string;
-    readMore: string;
+    reference: string;
     status: Record<BenchmarkStatus, string>;
   };
   notFound: {
