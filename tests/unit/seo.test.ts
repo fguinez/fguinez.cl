@@ -1,5 +1,6 @@
 import { fc, test } from '@fast-check/vitest';
 import { describe, expect, it } from 'vitest';
+import { locales } from '../../src/lib/i18n/locales.ts';
 import {
   buildMeta,
   type MetaInput,
@@ -155,7 +156,7 @@ describe('structuredData', () => {
       '@type': 'Person',
       '@id': 'https://fguinez.cl/#person',
       name: 'Ada',
-      url: 'https://fguinez.cl/en/',
+      url: 'https://fguinez.cl/',
       jobTitle: 'Engineer',
       worksFor: { '@type': 'Organization', name: 'Org', url: 'https://org.example/' },
       alumniOf: [
@@ -176,8 +177,15 @@ describe('structuredData', () => {
       '@type': 'Person',
       '@id': 'https://fguinez.cl/#person',
       name: 'Ada',
-      url: 'https://fguinez.cl/en/',
+      url: 'https://fguinez.cl/',
     });
+  });
+
+  it('describes the same person with the same url in every locale', () => {
+    const persons = locales.map((locale) => structuredData({ ...home, locale })['@graph'][1]);
+
+    expect(new Set(persons.map((person) => person?.['url'])).size).toBe(1);
+    expect(new Set(persons.map((person) => person?.['@id'])).size).toBe(1);
   });
 
   it.each([{ route: 'experience' }, { route: 'contact' }, { route: 'notFound' }] as const)(

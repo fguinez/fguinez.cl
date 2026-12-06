@@ -22,6 +22,8 @@ for (const { name, path } of pages) {
     const types = data['@graph'].map((node: { '@type': string }) => node['@type']);
     expect(data['@context']).toBe('https://schema.org');
     expect(types).toEqual(name.startsWith('home') ? ['WebSite', 'Person'] : ['WebSite']);
+    const person = data['@graph'].find((node: { '@type': string }) => node['@type'] === 'Person');
+    if (person !== undefined) expect(new URL(person.url).pathname).toBe('/');
     expect(errors.filter((error) => !error.includes('404'))).toEqual([]);
   });
 }
