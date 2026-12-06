@@ -107,7 +107,6 @@ export interface UiDictionary {
     /** `Last measured <date>`, the newest benchmark date, already formatted. */
     lastMeasured: (date: string) => string;
     areas: Record<ColophonArea, string>;
-    captions: Record<ColophonArea, string> & { benchmarks: string };
     measure: string;
     detail: string;
     benchmarks: string;

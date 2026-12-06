@@ -113,13 +113,6 @@ export const es = {
       performance: 'Rendimiento',
       quality: 'Calidad',
     },
-    captions: {
-      security: 'Lo que protege al sitio y a su dominio',
-      privacy: 'Lo que el sitio no recolecta',
-      performance: 'Cómo el sitio se mantiene liviano y rápido',
-      quality: 'Lo que cada cambio debe aprobar',
-      benchmarks: 'Pruebas externas del sitio en producción, con la fecha de cada resultado',
-    },
     measure: 'Medida',
     detail: 'Detalle',
     benchmarks: 'Pruebas externas',

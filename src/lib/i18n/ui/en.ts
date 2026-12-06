@@ -113,13 +113,6 @@ export const en = {
       performance: 'Performance',
       quality: 'Quality',
     },
-    captions: {
-      security: 'What protects the site and its domain',
-      privacy: 'What the site does not collect',
-      performance: 'How the site stays small and fast',
-      quality: 'What every change must pass',
-      benchmarks: 'Outside checks of the live site, with the date of each result',
-    },
     measure: 'Measure',
     detail: 'Detail',
     benchmarks: 'Benchmarks',

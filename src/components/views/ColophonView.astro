@@ -27,8 +27,7 @@ const latest = latestDate(colophon.benchmarks.map((b) => b.measured));
     areas.map(({ key, items }) => (
       <section aria-labelledby={key}>
         <h2 id={key}>{ui.colophon.areas[key]}</h2>
-        <table class="spec measures">
-          <caption>{ui.colophon.captions[key]}</caption>
+        <table class="spec measures" aria-labelledby={key}>
           <thead>
             <tr>
               <th scope="col" class="col-measure">{ui.colophon.measure}</th>
@@ -49,8 +48,7 @@ const latest = latestDate(colophon.benchmarks.map((b) => b.measured));
   }
   <section aria-labelledby="benchmarks">
     <h2 id="benchmarks">{ui.colophon.benchmarks}</h2>
-    <table class="spec benchmarks">
-      <caption>{ui.colophon.captions.benchmarks}</caption>
+    <table class="spec benchmarks" aria-labelledby="benchmarks">
       <thead>
         <tr>
           <th scope="col">{ui.colophon.tool}</th>
