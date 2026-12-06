@@ -28,7 +28,9 @@ once it is.
 | Automatic HTTPS Rewrites   | on                                                                                                                                                                              | applied 2026-12-05                                                 |
 | HSTS                       | sent by the site itself (see above); do **not** also enable it in the zone                                                                                                      | —                                                                  |
 | HSTS preload               | submit `fguinez.cl` at <https://hstspreload.org> after the first deploy                                                                                                         | submitted 2026-12-05                                               |
-| DNSSEC                     | on in Cloudflare, DS record added at NIC Chile; signatures are classical (ECDSA P-256), there is no post-quantum DNSSEC yet                                                     | on in Cloudflare 2026-12-05; DS record pending at NIC Chile        |
+| DNSSEC                     | on in Cloudflare, DS record added at NIC Chile; signatures are classical (ECDSA P-256), there is no post-quantum DNSSEC yet                                                     | enabled 2026-12-05; _Pending_ until the DS is at NIC Chile (below) |
+| CAA                        | `0 issue "pki.goog"`; Cloudflare adds the other CAs its Universal SSL may use (see below)                                                                                       | applied 2026-12-05                                                 |
+| Network Error Logging      | off (Network → _Network Error Logging_), so no response carries `NEL` or `Report-To`                                                                                            | applied 2026-12-05                                                 |
 | `www` → apex               | Single Redirect rule, see below ([ADR 0006](adr/0006-www-redirect-rule.md))                                                                                                     | applied 2026-12-05                                                 |
 | Email records              | MX, SPF and DKIM as listed below; DMARC `p=quarantine` ([ADR 0020](adr/0020-dmarc-quarantine.md))                                                                               | applied 2026-12-05 (DMARC)                                         |
 
@@ -62,12 +64,40 @@ exactly who the site is for. Modern clients still negotiate TLS 1.3 with hybrid
 
 ### DNSSEC DS record
 
-DNSSEC is on in Cloudflare. It takes effect once the owner adds this DS record
-at NIC Chile:
+DNSSEC is enabled in Cloudflare, which shows it as _Pending_ until the parent
+zone publishes the DS record. Pending owner step: add this DS record at NIC Chile.
 
 ```text
 fguinez.cl. 3600 IN DS 2371 13 2 A8BE0ACC3E95C68F2B6891005B90FB1CCAF8AC373EBBF765AD08FC8780114288
 ```
+
+| Field       | Value                                                              |
+| ----------- | ------------------------------------------------------------------ |
+| Key tag     | `2371`                                                             |
+| Algorithm   | `13` (ECDSA P-256 with SHA-256)                                    |
+| Digest type | `2` (SHA-256)                                                      |
+| Digest      | `A8BE0ACC3E95C68F2B6891005B90FB1CCAF8AC373EBBF765AD08FC8780114288` |
+
+The weekly production check ([ADR 0017](adr/0017-weekly-production-check.md))
+warns while no DS record is published. Once `dig +short DS fguinez.cl` returns it
+and Cloudflare shows DNSSEC as _Active_, set `DS_REQUIRED` to `true` in
+`scripts/production.ts` so a missing DS record fails the run, and mark the row
+above as applied.
+
+### CAA record
+
+The owner added `fguinez.cl CAA 0 issue "pki.goog"`. Once a zone has any CAA
+record, Cloudflare adds `issue` and `issuewild` records for every CA its Universal
+SSL may use, so the published set allows `pki.goog`, `letsencrypt.org`, `ssl.com`,
+`comodoca.com` and `digicert.com`, and no other CA may issue for the domain. The
+weekly production check asserts that a CAA `issue` record allows `pki.goog`.
+
+### Network Error Logging
+
+Off since 2026-12-05. When on, Cloudflare adds `NEL` and `Report-To` headers that
+make browsers send connection-failure reports to Cloudflare, a third party the
+site otherwise never contacts. The weekly production check fails if either header
+returns on `/`, `/en/`, a 404 or the redirects.
 
 ### `www` redirect rule
 
@@ -136,10 +166,16 @@ openssl s_client -connect fguinez.cl:443 -tls1_2 -cipher AES128-GCM-SHA256 -brie
 # TLS 1.1 must be refused
 openssl s_client -connect fguinez.cl:443 -tls1_1 </dev/null
 
-# Headers, security.txt and redirect
+# Headers, security.txt and redirect; no NEL or Report-To header
 curl -sI https://fguinez.cl/
 curl -s https://fguinez.cl/.well-known/security.txt
 curl -sI https://www.fguinez.cl/some/path
+
+# CAA allows pki.goog (and Cloudflare's other CAs)
+dig +short CAA fguinez.cl @1.1.1.1
+
+# DS record at the parent zone (empty until it is added at NIC Chile)
+dig +short DS fguinez.cl @1.1.1.1
 ```
 
 ## Subdomains and HSTS
