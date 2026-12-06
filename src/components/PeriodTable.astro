@@ -23,6 +23,8 @@ interface Props {
 const { locale, caption, subject, rows } = Astro.props;
 const ui = uiFor(locale);
 const hasDetails = rows.some((row) => row.highlights.length > 0);
+// Without a details column, a row header would be the only cell under the subject header.
+const SubjectCell = hasDetails ? 'th' : 'td';
 ---
 
 <table class="spec period-table">
@@ -45,13 +47,13 @@ const hasDetails = rows.some((row) => row.highlights.length > 0);
               formatPeriod(row.start, row.end, locale, ui.experience.present)
             )}
           </td>
-          <th scope="row" class="subject">
+          <SubjectCell scope={hasDetails ? 'row' : undefined} class="subject">
             <span class="title">{row.url && !row.place ? <a href={row.url}>{row.title}</a> : row.title}</span>
             {row.place && (
               <span class="place">{row.url ? <a href={row.url}>{row.place}</a> : row.place}</span>
             )}
             {row.location && <span class="muted location">{row.location}</span>}
-          </th>
+          </SubjectCell>
           {hasDetails && (
             <td class="details">
               {row.highlights.length === 1 ? (
