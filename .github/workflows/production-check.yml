@@ -32,6 +32,6 @@ jobs:
         env:
           SMOKE_ATTEMPTS: "3"
         run: bash scripts/smoke.sh https://fguinez.cl
-      - name: Observatory, security.txt, TLS, redirects and cookies
+      - name: Observatory, security.txt, TLS, redirects, headers and DNS
         if: ${{ !cancelled() }}
         run: node scripts/production.ts fguinez.cl

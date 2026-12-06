@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
+  caaOutcome,
   cookieOutcome,
+  dsOutcome,
   escapeAnnotation,
   expiresOutcome,
   observatoryOutcome,
   redirectOutcome,
+  reportingOutcome,
   securityTxtExpires,
 } from '../../scripts/production.ts';
 
@@ -73,5 +76,54 @@ describe('escapeAnnotation', () => {
     const escaped = escapeAnnotation('100%\r\n::error::forged');
 
     expect(escaped).toBe('100%25%0D%0A::error::forged');
+  });
+});
+
+describe('reportingOutcome', () => {
+  it('passes when no response carries NEL or Report-To', () => {
+    const outcome = reportingOutcome({ 'https://fguinez.cl/': new Headers({ 'x-a': '1' }) });
+
+    expect(outcome.status).toBe('pass');
+  });
+
+  it('names each header and response that carries one', () => {
+    const outcome = reportingOutcome({
+      'https://fguinez.cl/': new Headers({ NEL: '{}', 'Report-To': '{}' }),
+      'https://fguinez.cl/en/': new Headers(),
+    });
+
+    expect(outcome).toEqual({
+      status: 'fail',
+      detail: 'nel on https://fguinez.cl/, report-to on https://fguinez.cl/',
+    });
+  });
+});
+
+describe('caaOutcome', () => {
+  const caa = (data: string) => ({ type: 257, data });
+
+  it.each([
+    [[caa('0 issue "pki.goog; cansignhttpexchanges=yes"'), caa('0 issue "letsencrypt.org"')], 'pass'],
+    [[caa('0 issue "pki.goog"')], 'pass'],
+    [[caa('0 issuewild "pki.goog"'), caa('0 issue "letsencrypt.org"')], 'fail'],
+    [[caa('0 issue "pki.goog.example"')], 'fail'],
+    [[{ type: 5, data: '0 issue "pki.goog"' }], 'fail'],
+    [[], 'fail'],
+  ])('%j is %s', (answers, status) => {
+    expect(caaOutcome(answers, 'pki.goog').status).toBe(status);
+  });
+});
+
+describe('dsOutcome', () => {
+  const ds = { type: 43, data: '2371 13 2 a8be0acc' };
+
+  it.each([
+    [[ds], false, 'pass'],
+    [[ds], true, 'pass'],
+    [[], false, 'warn'],
+    [[], true, 'fail'],
+    [[{ type: 46, data: 'DS 13 2 3600' }], true, 'fail'],
+  ])('%j with required %s is %s', (answers, required, status) => {
+    expect(dsOutcome(answers, required).status).toBe(status);
   });
 });

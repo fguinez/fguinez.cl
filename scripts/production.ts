@@ -1,13 +1,14 @@
 /**
  * Weekly check of the live site: pnpm check:production [host]
  * Asserts what only production shows: the MDN HTTP Observatory grade, the
- * security.txt expiry, the post-quantum TLS key exchange, the zone redirects
- * and the absence of cookies. Unit and e2e tests cover the build itself.
+ * security.txt expiry, the post-quantum TLS key exchange, the zone redirects,
+ * the absence of cookies and Network Error Logging headers, the CAA record and
+ * the DNSSEC DS record. Unit and e2e tests cover the build itself.
  */
 import { connect, createSecureContext } from 'node:tls';
 
 export interface Outcome {
-  status: 'pass' | 'skip' | 'fail';
+  status: 'pass' | 'skip' | 'warn' | 'fail';
   detail: string;
 }
 
@@ -20,6 +21,17 @@ export interface ObservatoryScan {
 
 const DAY_MS = 86_400_000;
 const PQ_GROUP = 'X25519MLKEM768';
+const CAA_ISSUER = 'pki.goog';
+const REPORTING_HEADERS = ['nel', 'report-to'] as const;
+/** False until the DS record is published at NIC Chile; then true, so a missing DS fails the run. */
+const DS_REQUIRED = false;
+const DOH = 'https://cloudflare-dns.com/dns-query';
+const DNS_TYPE = { DS: 43, CAA: 257 } as const;
+
+export interface DnsAnswer {
+  type: number;
+  data: string;
+}
 
 export function observatoryOutcome(scan: ObservatoryScan): Outcome {
   if (scan.error) return { status: 'fail', detail: `scan error: ${scan.error}` };
@@ -55,6 +67,38 @@ export function cookieOutcome(cookiesByUrl: Readonly<Record<string, readonly str
   return { status: 'fail', detail: `Set-Cookie on ${offenders.map(([url]) => url).join(', ')}` };
 }
 
+/** Fails when any response carries a Network Error Logging header (zone setting, off since 2026-12-05). */
+export function reportingOutcome(headersByUrl: Readonly<Record<string, Headers>>): Outcome {
+  const offenders = Object.entries(headersByUrl).flatMap(([url, headers]) =>
+    REPORTING_HEADERS.filter((name) => headers.has(name)).map((name) => `${name} on ${url}`),
+  );
+  if (offenders.length === 0) {
+    return {
+      status: 'pass',
+      detail: `${Object.keys(headersByUrl).length} responses without NEL or Report-To`,
+    };
+  }
+  return { status: 'fail', detail: offenders.join(', ') };
+}
+
+/** Passes when a CAA `issue` record names the issuer, ignoring parameters after `;`. */
+export function caaOutcome(answers: readonly DnsAnswer[], issuer: string): Outcome {
+  const records = answers.filter((answer) => answer.type === DNS_TYPE.CAA).map((answer) => answer.data);
+  const allowed = records.some((data) => {
+    const match = /^\d+\s+issue\s+"([^";]*)/i.exec(data);
+    return match?.[1]?.trim().toLowerCase() === issuer;
+  });
+  const detail = `${records.length} CAA records, issue ${issuer} ${allowed ? 'present' : 'missing'}`;
+  return { status: allowed ? 'pass' : 'fail', detail };
+}
+
+/** Passes when the parent zone publishes a DS record; warns or fails without one, as `required` says. */
+export function dsOutcome(answers: readonly DnsAnswer[], required: boolean): Outcome {
+  const records = answers.filter((answer) => answer.type === DNS_TYPE.DS).map((answer) => answer.data);
+  if (records.length > 0) return { status: 'pass', detail: records.join('; ') };
+  return { status: required ? 'fail' : 'warn', detail: 'no DS record at the parent zone' };
+}
+
 /** Escapes a workflow-command message so outside text cannot end the line or inject another command. */
 export function escapeAnnotation(message: string): string {
   return message.replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A');
@@ -62,6 +106,19 @@ export function escapeAnnotation(message: string): string {
 
 async function fetchManual(url: string, init: RequestInit = {}): Promise<Response> {
   return fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(30_000), ...init });
+}
+
+async function resolve(name: string, type: keyof typeof DNS_TYPE): Promise<DnsAnswer[]> {
+  // DNS over HTTPS: node:dns cannot query DS records.
+  const url = `${DOH}?name=${encodeURIComponent(name)}&type=${type}`;
+  const response = await fetch(url, {
+    headers: { accept: 'application/dns-json' },
+    signal: AbortSignal.timeout(15_000),
+  });
+  if (!response.ok) throw new Error(`DNS over HTTPS: HTTP ${response.status}`);
+  const body = (await response.json()) as { Status: number; Answer?: DnsAnswer[] };
+  if (body.Status !== 0) throw new Error(`DNS over HTTPS: RCODE ${body.Status}`);
+  return body.Answer ?? [];
 }
 
 async function observatory(host: string): Promise<Outcome> {
@@ -117,9 +174,11 @@ async function postQuantumTls(host: string): Promise<Outcome> {
 async function main(host = 'fguinez.cl'): Promise<void> {
   const origin = `https://${host}`;
   const cookies: Record<string, string[]> = {};
+  const headers: Record<string, Headers> = {};
   const redirect = async (from: string, to: string): Promise<Outcome> => {
     const response = await fetchManual(from);
     cookies[from] = response.headers.getSetCookie();
+    headers[from] = response.headers;
     return redirectOutcome(response.status, response.headers.get('location'), to);
   };
   const checks: [string, () => Promise<Outcome>][] = [
@@ -132,11 +191,17 @@ async function main(host = 'fguinez.cl'): Promise<void> {
       'no Set-Cookie',
       async () => {
         for (const path of ['/', '/en/', '/check-production-missing-page/']) {
-          cookies[origin + path] = (await fetchManual(origin + path)).headers.getSetCookie();
+          const response = await fetchManual(origin + path);
+          cookies[origin + path] = response.headers.getSetCookie();
+          headers[origin + path] = response.headers;
         }
         return cookieOutcome(cookies);
       },
     ],
+    // Runs after the redirect and cookie checks, which collect the headers.
+    ['no NEL or Report-To', async () => reportingOutcome(headers)],
+    [`CAA allows ${CAA_ISSUER}`, async () => caaOutcome(await resolve(host, 'CAA'), CAA_ISSUER)],
+    ['DNSSEC DS record published', async () => dsOutcome(await resolve(host, 'DS'), DS_REQUIRED)],
   ];
   const annotate = process.env.GITHUB_ACTIONS === 'true';
   let failures = 0;
@@ -147,9 +212,8 @@ async function main(host = 'fguinez.cl'): Promise<void> {
     console.log(`${outcome.status.toUpperCase().padEnd(4)} ${name}: ${outcome.detail}`);
     if (outcome.status === 'fail') failures += 1;
     if (annotate && outcome.status !== 'pass') {
-      console.log(
-        `::${outcome.status === 'fail' ? 'error' : 'notice'}::${escapeAnnotation(`${name}: ${outcome.detail}`)}`,
-      );
+      const level = { fail: 'error', warn: 'warning', skip: 'notice' }[outcome.status];
+      console.log(`::${level}::${escapeAnnotation(`${name}: ${outcome.detail}`)}`);
     }
   }
   if (failures > 0) process.exitCode = 1;
