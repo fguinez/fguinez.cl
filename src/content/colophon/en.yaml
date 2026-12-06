@@ -96,7 +96,7 @@ measures:
     reference: https://web.dev/articles/lighthouse-ci
   - area: quality
     name: Weekly production check
-    detail: Every week a job checks the live headers, TLS, DNS and redirects, and fails if any has drifted.
+    detail: Built into the repo's CI, a weekly job checks the live site's headers, TLS, DNS and redirects.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0017-weekly-production-check.md
     reference: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
 benchmarks:

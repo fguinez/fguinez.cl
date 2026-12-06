@@ -96,7 +96,7 @@ measures:
     reference: https://web.dev/articles/lighthouse-ci
   - area: quality
     name: Revisión semanal en producción
-    detail: Cada semana una tarea revisa las cabeceras, TLS, DNS y redirecciones del sitio en producción, y falla si algo cambió.
+    detail: Integrado en el CI del repo, cada semana se revisan las cabeceras, TLS, DNS y redirecciones del sitio en producción.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0017-weekly-production-check.md
     reference: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
 benchmarks:
