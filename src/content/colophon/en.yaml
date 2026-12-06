@@ -111,17 +111,23 @@ benchmarks:
     checks: Lighthouse on every page of the site
     url: https://unlighthouse.dev/
     reference: https://unlighthouse.dev/guide/getting-started/unlighthouse-cli
-    status: unmeasured
+    status: pass
+    result: 100/100 for accessibility, best practices and SEO on all six pages; performance 99 to 100
+    measured: "2026-12-06"
   - tool: sitespeed.io and Coach
     checks: Performance and best-practice advice
     url: https://www.sitespeed.io/
     reference: https://www.sitespeed.io/documentation/
-    status: unmeasured
+    status: pass
+    result: Coach 99/100 (privacy 97); LCP 284 ms, 7 requests, 45.5 KB
+    measured: "2026-12-06"
   - tool: Yellow Lab Tools
     checks: Front-end quality and weight
     url: https://yellowlab.tools/
     reference: https://github.com/YellowLabTools/YellowLabTools
-    status: unmeasured
+    status: pass
+    result: 99/100; every category at 100 except fonts (80)
+    measured: "2026-12-06"
   - tool: WebPageTest
     checks: Loading on real browsers and networks
     url: https://www.webpagetest.org/
@@ -208,4 +214,6 @@ benchmarks:
   - tool: Schema.org validator
     checks: Structured data (JSON-LD)
     url: https://validator.schema.org/#url=https%3A%2F%2Ffguinez.cl%2F
-    status: unmeasured
+    status: pass
+    result: 0 errors, 0 warnings on / and /en/ (WebSite and Person)
+    measured: "2026-12-06"
