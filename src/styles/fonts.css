@@ -27,3 +27,42 @@
   src: url("../assets/fonts/b612-mono-400.woff2") format("woff2");
   unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC;
 }
+
+/* Metric-matched fallbacks (ADR 0019): a local Arial or Courier New, or a
+ * metric-compatible clone, scaled to B612's advance widths and given its hhea
+ * ascent and descent, so the swap to B612 moves no text. Values come from
+ * B612's metrics (unitsPerEm 2000, ascent 1930, descent 500, no line gap) and
+ * the fallback's widths over sample site text. */
+
+@font-face {
+  font-family: "B612 Fallback";
+  font-style: normal;
+  font-weight: 400;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
+  size-adjust: 108.36%;
+  ascent-override: 89.06%;
+  descent-override: 23.07%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "B612 Fallback";
+  font-style: normal;
+  font-weight: 700;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold");
+  size-adjust: 101.03%;
+  ascent-override: 95.52%;
+  descent-override: 24.74%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "B612 Mono Fallback";
+  font-style: normal;
+  font-weight: 400;
+  src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono"), local("Cousine");
+  size-adjust: 108.32%;
+  ascent-override: 89.09%;
+  descent-override: 23.08%;
+  line-gap-override: 0%;
+}

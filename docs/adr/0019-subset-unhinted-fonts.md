@@ -29,6 +29,13 @@ so they competed with the stylesheet for early bandwidth.
   paragraph, a body paragraph or the contact links, measured on desktop and
   mobile). Bold and Mono load from the stylesheet.
 - A `.woff2` entry in `budget.json` guards the total.
+- Each family has a metric-matched fallback face (`B612 Fallback`, `B612 Mono
+  Fallback`) next to it in the font stack: a local Arial or Courier New (or the
+  metric-compatible Liberation and Croscore clones) with `size-adjust` scaled to
+  B612's advance widths over sample site text, and `ascent-override`,
+  `descent-override` and `line-gap-override` from B612's `hhea` metrics (ascent
+  1930, descent 500, no gap, 2000 units per em). Text drawn in the fallback
+  before a face arrives takes the same space, so the swap moves nothing.
 
 ## Alternatives
 
@@ -36,6 +43,8 @@ so they competed with the stylesheet for early bandwidth.
   adds a Python toolchain to a Node repository.
 - **Subsetting but keeping hinting**: about 50 700 bytes instead of 34 748; hinting is
   most of the saving, subsetting alone removes under 3 KB.
+- **Preloading B612 700 again**: also removes the shift, for about 12 KB on
+  every page. The fallback faces cost no font bytes and 165 bytes of gzipped CSS.
 - **Inlining the CSS or the fonts**: audits found no time to save, and an
   external stylesheet keeps the CSP free of style hashes ([0007](0007-csp-hashes-at-build.md)).
 
@@ -43,6 +52,13 @@ so they competed with the stylesheet for early bandwidth.
 
 - Before → after (bytes): B612 400 21 160 → 11 616, B612 700 13 244 → 11 796,
   B612 Mono 400 19 048 → 11 336; 53 452 → 34 748 in all (−35 %).
+- Without a bold preload, the bold role line on the home page first drew in
+  Verdana Bold and shifted the page when B612 700 arrived: CLS 0.021 in
+  sitespeed.io on the live site, and 0.020 on desktop (0.005 on mobile) in
+  Lighthouse against `pnpm preview` with the bold and mono faces delayed 1.5 s.
+  With the fallback faces, the same Lighthouse run gives 0.00005 on desktop and
+  0.0002 on mobile. Windows draws B612 with its `win` metrics, which differ from
+  `hhea`, so the vertical match is closest on macOS, Linux and Android.
 - Text can render slightly softer at small sizes on Windows. On Linux, glyphs
   lose their hinted widths, so some lines break differently; the visual
   baselines, recorded on Linux ([0010](0010-visual-baselines-on-linux.md)), were
