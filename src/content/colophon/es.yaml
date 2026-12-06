@@ -43,9 +43,11 @@ measures:
   - area: privacy
     name: Sin terceros
     detail: Sin scripts, fuentes, analítica ni contenido embebido de otros sitios; todo archivo viene de fguinez.cl.
+    reference: https://web.dev/articles/third-party-javascript
   - area: privacy
     name: Sin cookies
     detail: El sitio no crea cookies ni guarda nada en el navegador.
+    reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies
   - area: privacy
     name: Sin referrer
     detail: Referrer-Policy no-referrer, así que seguir un enlace no le cuenta nada de este sitio al siguiente.
@@ -54,10 +56,12 @@ measures:
     name: Fuentes propias
     detail: B612, recortada a los caracteres que usa el sitio y servida desde el propio sitio.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0019-subset-unhinted-fonts.md
+    reference: https://web.dev/articles/font-best-practices
   - area: performance
     name: Páginas estáticas
     detail: Astro genera HTML y CSS de antemano; no hay código de servidor y casi no hay JavaScript.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0001-cloudflare-workers-static-assets.md
+    reference: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction
   - area: performance
     name: Presupuestos de tamaño
     detail: "La compilación falla si un archivo excede su presupuesto: HTML 60 KB, CSS 15 KB, JavaScript 30 KB, fuentes 36 KB."
@@ -89,10 +93,12 @@ measures:
   - area: quality
     name: HTML, enlaces y Lighthouse
     detail: html-validate y un verificador de enlaces en cada compilación; Lighthouse CI en escritorio y móvil para cada página.
+    reference: https://github.com/GoogleChrome/lighthouse-ci
   - area: quality
     name: Revisión semanal en producción
     detail: Cada semana una tarea revisa las cabeceras, TLS, DNS y redirecciones del sitio en producción, y falla si algo cambió.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0017-weekly-production-check.md
+    reference: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
 benchmarks:
   - tool: Lighthouse
     checks: Rendimiento, accesibilidad, buenas prácticas y SEO
@@ -188,14 +194,14 @@ benchmarks:
   - tool: html-validate
     checks: Conformidad del HTML y reglas de accesibilidad, en cada compilación
     url: https://html-validate.org/
-    reference: https://html-validate.org/
+    reference: https://html-validate.org/rules/
     status: pass
     result: 0 errores en todas las páginas de la compilación
     measured: "2026-12-05"
   - tool: Pa11y
     checks: Accesibilidad, con los motores HTML_CodeSniffer y axe
     url: https://pa11y.org/
-    reference: https://pa11y.org/
+    reference: https://github.com/pa11y/pa11y
     status: pass
     result: 0 errores con ambos motores en cuatro páginas
     measured: "2026-12-05"

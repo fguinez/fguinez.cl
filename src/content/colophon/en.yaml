@@ -43,9 +43,11 @@ measures:
   - area: privacy
     name: No third parties
     detail: No outside scripts, fonts, analytics or embeds; every file comes from fguinez.cl.
+    reference: https://web.dev/articles/third-party-javascript
   - area: privacy
     name: No cookies
     detail: The site sets no cookies and stores nothing in the browser.
+    reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies
   - area: privacy
     name: No referrer
     detail: Referrer-Policy no-referrer, so following a link tells the next site nothing about this one.
@@ -54,10 +56,12 @@ measures:
     name: Self-hosted fonts
     detail: B612, cut to the characters the site uses and served from the site itself.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0019-subset-unhinted-fonts.md
+    reference: https://web.dev/articles/font-best-practices
   - area: performance
     name: Static pages
     detail: Astro builds plain HTML and CSS ahead of time; there is no server code and almost no JavaScript.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0001-cloudflare-workers-static-assets.md
+    reference: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction
   - area: performance
     name: Size budgets
     detail: "Every build fails if a file outgrows its budget: HTML 60 KB, CSS 15 KB, JavaScript 30 KB, fonts 36 KB."
@@ -89,10 +93,12 @@ measures:
   - area: quality
     name: HTML, links and Lighthouse
     detail: html-validate and a link checker on every build; Lighthouse CI on desktop and mobile for every page.
+    reference: https://github.com/GoogleChrome/lighthouse-ci
   - area: quality
     name: Weekly production check
     detail: Every week a job checks the live headers, TLS, DNS and redirects, and fails if any has drifted.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0017-weekly-production-check.md
+    reference: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
 benchmarks:
   - tool: Lighthouse
     checks: Performance, accessibility, best practices and SEO
@@ -188,14 +194,14 @@ benchmarks:
   - tool: html-validate
     checks: HTML conformance and accessibility rules, on every build
     url: https://html-validate.org/
-    reference: https://html-validate.org/
+    reference: https://html-validate.org/rules/
     status: pass
     result: 0 errors on every page of the build
     measured: "2026-12-05"
   - tool: Pa11y
     checks: Accessibility, with the HTML_CodeSniffer and axe runners
     url: https://pa11y.org/
-    reference: https://pa11y.org/
+    reference: https://github.com/pa11y/pa11y
     status: pass
     result: 0 errors with both runners on four pages
     measured: "2026-12-05"

@@ -43,7 +43,7 @@ const latest = latestDate(colophon.benchmarks.map((b) => b.measured));
                   {item.reference && (
                     <>
                       {' '}
-                      <a href={item.reference} class="more" aria-label={`${ui.colophon.readMore}: ${item.name}`}>
+                      <a href={item.reference} aria-label={`${ui.colophon.readMore}: ${item.name}`}>
                         {ui.colophon.readMore}
                       </a>
                     </>
@@ -78,7 +78,7 @@ const latest = latestDate(colophon.benchmarks.map((b) => b.measured));
                 {benchmark.reference && (
                   <>
                     {' '}
-                    <a href={benchmark.reference} class="more" aria-label={`${ui.colophon.readMore}: ${benchmark.tool}`}>
+                    <a href={benchmark.reference} aria-label={`${ui.colophon.readMore}: ${benchmark.tool}`}>
                       {ui.colophon.readMore}
                     </a>
                   </>
