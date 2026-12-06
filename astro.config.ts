@@ -26,7 +26,7 @@ const localized404: AstroIntegration = {
 
 /**
  * Appends permanent redirects from the slash-less and `index.html` forms of
- * every page to `dist/_redirects`, ahead of `html_handling`'s 307 (docs/adr/0017).
+ * every page to `dist/_redirects`, ahead of `html_handling`'s 307 (docs/adr/0018).
  */
 const permanentTrailingSlash: AstroIntegration = {
   name: 'permanent-trailing-slash',

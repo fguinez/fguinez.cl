@@ -4,7 +4,7 @@ export const MAX_STATIC_REDIRECTS = 2000;
 /**
  * Permanent `_redirects` rules that send the slash-less and `index.html` forms
  * of each page path to its canonical slash form. Without them, Cloudflare's
- * `html_handling` answers those forms with a temporary 307 (docs/adr/0017).
+ * `html_handling` answers those forms with a temporary 307 (docs/adr/0018).
  */
 export function trailingSlashRedirects(paths: readonly string[]): string[] {
   const rules = [...new Set(paths)]

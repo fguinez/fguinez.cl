@@ -7,7 +7,7 @@ set -euo pipefail
 base="${1:-https://fguinez.cl}"
 attempts="${SMOKE_ATTEMPTS:-10}"
 delay="${SMOKE_DELAY:-30}"
-# A rollback may serve a version built before the permanent redirects (docs/adr/0017).
+# A rollback may serve a version built before the permanent redirects (docs/adr/0018).
 redirect_status="${SMOKE_REDIRECT_STATUS:-301}"
 
 status() { curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "$1"; }

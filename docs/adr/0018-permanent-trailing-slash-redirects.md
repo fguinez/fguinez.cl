@@ -1,4 +1,4 @@
-# 0017. Permanent trailing-slash redirects in `_redirects`
+# 0018. Permanent trailing-slash redirects in `_redirects`
 
 - Status: accepted
 - Date: 2026-12-05
