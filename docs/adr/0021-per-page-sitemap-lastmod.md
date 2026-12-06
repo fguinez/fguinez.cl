@@ -34,7 +34,8 @@ move without the content moving learn to ignore it.
 
 ## Consequences
 
-- Dates can only err toward too recent (a change to a shared entry re-dates every
-  page that renders it), never toward too old.
-- A project cover image changed without its entry does not re-date the page.
+- Dates err toward too recent when a shared entry changes (it re-dates every page
+  that renders it), and toward too old when only code changes the output: the
+  layout, `src/lib/` (meta text, JSON-LD) or a project cover image changed without
+  its entry re-dates no page.
 - Adding a page or a collection means adding its files to `pageSources`.
