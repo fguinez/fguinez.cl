@@ -148,6 +148,8 @@ export const colophonSchema = z.strictObject({
         detail: nonEmpty,
         /** The ADR or document that explains it. */
         url: z.url({ protocol: /^https$/ }).optional(),
+        /** An outside source (a standard, MDN, a paper) that explains the topic. */
+        reference: z.url({ protocol: /^https$/ }).optional(),
       }),
     )
     .min(1),
@@ -159,6 +161,8 @@ export const colophonSchema = z.strictObject({
           checks: nonEmpty,
           /** Where anyone can run the check again against the live site. */
           url: z.url({ protocol: /^https$/ }),
+          /** The tool's own documentation or method. */
+          reference: z.url({ protocol: /^https$/ }).optional(),
           status: z.enum(benchmarkStatuses),
           result: nonEmpty.optional(),
           /** Why a result is not a full pass. */

@@ -121,6 +121,7 @@ export const es = {
     result: 'Resultado',
     measured: 'Medido',
     rerun: 'Volver a probar',
+    readMore: 'Más sobre esto',
     status: {
       pass: 'Aprobado',
       partial: 'Parcial',

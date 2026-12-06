@@ -4,34 +4,42 @@ measures:
     name: Content-Security-Policy
     detail: "default-src 'none'; scripts, estilos, imágenes y fuentes solo desde el propio sitio; hashes SHA-384 para cualquier bloque en línea, nunca 'unsafe-inline'; sin marcos, sin base URI y sin destinos de formularios."
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0007-csp-hashes-at-build.md
+    reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP
   - area: security
     name: Trusted Types
     detail: "require-trusted-types-for 'script' sin políticas permitidas: ningún script puede escribir HTML desde un texto."
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/security.md
+    reference: https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API
   - area: security
     name: HSTS con preload
     detail: Dos años, con subdominios, inscrito en la lista de precarga de los navegadores.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/security.md
+    reference: https://www.rfc-editor.org/rfc/rfc6797
   - area: security
     name: Otras cabeceras
     detail: nosniff, X-Frame-Options DENY, una Permissions-Policy que niega toda función que no se usa, y políticas same-origin de apertura y de recursos.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/security.md
+    reference: https://owasp.org/www-project-secure-headers/
   - area: security
     name: TLS
     detail: TLS 1.3 con acuerdo de claves híbrido poscuántico (X25519MLKEM768); TLS 1.2 se mantiene para clientes antiguos.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0015-tls-1-2-minimum.md
+    reference: https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/
   - area: security
     name: DNS
     detail: DNSSEC firmado en Cloudflare (ECDSA P-256 clásico; aún no existe DNSSEC poscuántico); CAA limita qué autoridades pueden emitir certificados.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/security.md#dnssec-ds-record
+    reference: https://www.rfc-editor.org/rfc/rfc4033
   - area: security
     name: Correo
     detail: SPF, DKIM y una política DMARC de cuarentena, para que cuando alguien intente hacerse pasar por mí, sus correos lleguen a spam.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0020-dmarc-quarantine.md
+    reference: https://www.rfc-editor.org/rfc/rfc7489
   - area: security
     name: security.txt
     detail: Archivo según RFC 9116 que apunta al reporte privado de vulnerabilidades en GitHub.
     url: https://fguinez.cl/.well-known/security.txt
+    reference: https://www.rfc-editor.org/rfc/rfc9116
   - area: privacy
     name: Sin terceros
     detail: Sin scripts, fuentes, analítica ni contenido embebido de otros sitios; todo archivo viene de fguinez.cl.
@@ -41,6 +49,7 @@ measures:
   - area: privacy
     name: Sin referrer
     detail: Referrer-Policy no-referrer, así que seguir un enlace no le cuenta nada de este sitio al siguiente.
+    reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
   - area: privacy
     name: Fuentes propias
     detail: B612, recortada a los caracteres que usa el sitio y servida desde el propio sitio.
@@ -53,24 +62,30 @@ measures:
     name: Presupuestos de tamaño
     detail: "La compilación falla si un archivo excede su presupuesto: HTML 60 KB, CSS 15 KB, JavaScript 30 KB, fuentes 36 KB."
     url: https://github.com/fguinez/fguinez.cl/blob/main/budget.json
+    reference: https://web.dev/articles/performance-budgets-101
   - area: performance
     name: Caché
     detail: Los archivos con hash en el nombre se guardan en caché por un año; las páginas se revalidan en cada visita.
+    reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching
   - area: performance
     name: Una sola fuente precargada
     detail: Solo se precarga la variante que pinta el texto más grande, y métricas de respaldo evitan que el diseño se mueva al cargar las fuentes.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0019-subset-unhinted-fonts.md
+    reference: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preload
   - area: quality
     name: TypeScript estricto
     detail: Modo estricto, sin acceso a índices sin verificar, propiedades opcionales exactas; el contenido se valida con esquemas al compilar.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0004-layers-and-content-repository.md
+    reference: https://www.typescriptlang.org/tsconfig/#strict
   - area: quality
     name: Pruebas unitarias
     detail: Vitest con pruebas basadas en propiedades; la compilación falla con menos de 90 % de cobertura de la lógica del sitio.
+    reference: https://fast-check.dev/
   - area: quality
     name: Pruebas en navegador
     detail: Pruebas de extremo a extremo con Playwright, revisión de accesibilidad con axe en cada página y comparaciones visuales en Linux.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0010-visual-baselines-on-linux.md
+    reference: https://github.com/dequelabs/axe-core
   - area: quality
     name: HTML, enlaces y Lighthouse
     detail: html-validate y un verificador de enlaces en cada compilación; Lighthouse CI en escritorio y móvil para cada página.
@@ -82,20 +97,24 @@ benchmarks:
   - tool: Lighthouse
     checks: Rendimiento, accesibilidad, buenas prácticas y SEO
     url: https://pagespeed.web.dev/analysis?url=https%3A%2F%2Ffguinez.cl%2F
+    reference: https://developer.chrome.com/docs/lighthouse/overview
     status: pass
     result: 100 en las cuatro categorías, en móvil, en / y /en/
     measured: "2026-12-05"
   - tool: Unlighthouse
     checks: Lighthouse en todas las páginas del sitio
     url: https://unlighthouse.dev/
+    reference: https://unlighthouse.dev/guide/getting-started/unlighthouse-cli
     status: unmeasured
   - tool: sitespeed.io y Coach
     checks: Rendimiento y recomendaciones de buenas prácticas
     url: https://www.sitespeed.io/
+    reference: https://www.sitespeed.io/documentation/
     status: unmeasured
   - tool: Yellow Lab Tools
     checks: Calidad y peso del front-end
     url: https://yellowlab.tools/
+    reference: https://github.com/YellowLabTools/YellowLabTools
     status: unmeasured
   - tool: WebPageTest
     checks: Carga en navegadores y redes reales
@@ -104,6 +123,7 @@ benchmarks:
   - tool: MDN HTTP Observatory
     checks: Cabeceras de seguridad y configuración HTTPS
     url: https://developer.mozilla.org/en-US/observatory/analyze?host=fguinez.cl
+    reference: https://developer.mozilla.org/en-US/observatory/docs/faq
     status: pass
     result: A+, 140 puntos, 12 de 12 pruebas aprobadas
     measured: "2026-12-05"
@@ -116,12 +136,14 @@ benchmarks:
   - tool: SSL Labs
     checks: Configuración TLS y certificado
     url: https://www.ssllabs.com/ssltest/analyze.html?d=fguinez.cl
+    reference: https://github.com/ssllabs/research/wiki/SSL-Server-Rating-Guide
     status: pass
     result: A+ en las cuatro direcciones (IPv4 e IPv6)
     measured: "2026-12-05"
   - tool: internet.nl (sitio web)
     checks: IPv6, DNSSEC, HTTPS, opciones de seguridad, RPKI
     url: https://internet.nl/site/fguinez.cl/
+    reference: https://internet.nl/faqs/
     status: partial
     result: 75 %
     note: DNSSEC falla hasta que NIC Chile publique el registro DS; la prueba HTTPS objeta suites de cifrado de TLS 1.2 que el plan gratuito de Cloudflare no permite desactivar.
@@ -129,6 +151,7 @@ benchmarks:
   - tool: internet.nl (correo)
     checks: IPv6, DNSSEC, DMARC, DKIM, SPF, STARTTLS, DANE, RPKI
     url: https://internet.nl/mail/fguinez.cl/
+    reference: https://internet.nl/faqs/
     status: partial
     result: 81 %
     note: DNSSEC falla hasta que NIC Chile publique el registro DS; STARTTLS y DANE dependen de Cloudflare Email Routing, que recibe el correo.
@@ -136,6 +159,7 @@ benchmarks:
   - tool: hstspreload.org
     checks: Inclusión en la lista de precarga HSTS de los navegadores
     url: https://hstspreload.org/?domain=fguinez.cl
+    reference: https://www.chromium.org/hsts/
     status: partial
     result: Inscrito
     note: Pendiente; cada navegador publica la lista según su propio calendario.
@@ -143,30 +167,35 @@ benchmarks:
   - tool: Webbkoll
     checks: Cookies, solicitudes a terceros y cabeceras de privacidad
     url: https://webbkoll.5july.net/en/check?url=https%3A%2F%2Ffguinez.cl%2F
+    reference: https://webbkoll.5july.net/en/faq
     status: pass
     result: 0 cookies, 0 solicitudes a terceros; HTTPS, HSTS, CSP y política de referrer aprobados
     measured: "2026-12-05"
   - tool: Blacklight
     checks: Rastreadores, cookies de terceros, huella digital, grabación de sesiones
     url: https://themarkup.org/blacklight?url=fguinez.cl
+    reference: https://themarkup.org/blacklight/2020/09/22/how-we-built-a-real-time-privacy-inspector
     status: pass
     result: Nada detectado en ninguna de sus pruebas
     measured: "2026-12-05"
   - tool: Nu Html Checker
     checks: Conformidad del HTML
     url: https://validator.w3.org/nu/?doc=https%3A%2F%2Ffguinez.cl%2F
+    reference: https://validator.github.io/validator/
     status: pass
     result: 0 errores y 0 advertencias en cuatro páginas
     measured: "2026-12-05"
   - tool: html-validate
     checks: Conformidad del HTML y reglas de accesibilidad, en cada compilación
     url: https://html-validate.org/
+    reference: https://html-validate.org/
     status: pass
     result: 0 errores en todas las páginas de la compilación
     measured: "2026-12-05"
   - tool: Pa11y
     checks: Accesibilidad, con los motores HTML_CodeSniffer y axe
     url: https://pa11y.org/
+    reference: https://pa11y.org/
     status: pass
     result: 0 errores con ambos motores en cuatro páginas
     measured: "2026-12-05"
