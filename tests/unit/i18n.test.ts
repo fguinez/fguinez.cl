@@ -153,4 +153,11 @@ describe('page description', () => {
 
     expect(uiFor(locale).home.describe(facts)).toBe(expected);
   });
+
+  it.each([
+    ['es', 'Ada, Rol en Org'],
+    ['en', 'Ada, Rol at Org'],
+  ] as const)('titles the home page with the role line in %s', (locale, expected) => {
+    expect(uiFor(locale).home.title({ name: 'Ada', role: 'Rol', organization: 'Org' })).toBe(expected);
+  });
 });

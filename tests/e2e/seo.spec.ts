@@ -46,3 +46,14 @@ test('every Open Graph card has its own alt text', async ({ page }) => {
 
   expect(alts.size).toBe(4);
 });
+
+test('each home page is titled with the role line in its own language', async ({ page }) => {
+  await page.goto('/');
+  const es = await page.title();
+  await page.goto('/en/');
+  const en = await page.title();
+
+  expect(es).not.toBe(en);
+  expect(es).toMatch(/, .+ en .+ · /);
+  expect(en).toMatch(/, .+ at .+ · /);
+});

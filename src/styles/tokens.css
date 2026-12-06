@@ -22,8 +22,8 @@
   --color-body: #1f2523;
   --color-marking: #e4e8e3;
 
-  --font-body: "B612", "Verdana", sans-serif;
-  --font-mono: "B612 Mono", "Consolas", monospace;
+  --font-body: "B612", "B612 Fallback", "Verdana", sans-serif;
+  --font-mono: "B612 Mono", "B612 Mono Fallback", "Consolas", monospace;
   --weight-regular: 400;
   --weight-bold: 700;
   --font-size-xs: 0.8125rem;

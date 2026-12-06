@@ -47,6 +47,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.release-please.outputs.tag }}
+          # Full history: the sitemap dates each page by the last commit to its sources.
+          fetch-depth: 0
           persist-credentials: false
       - uses: $/.github/actions/setup
       - run: pnpm build

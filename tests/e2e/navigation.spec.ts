@@ -130,3 +130,11 @@ test('pages work without JavaScript errors', async ({ page }) => {
 
   expect(errors).toEqual([]);
 });
+
+test('every page repeats the Referrer-Policy in a meta tag', async ({ page }) => {
+  for (const { path } of pages) {
+    await page.goto(path);
+
+    await expect(page.locator('meta[name="referrer"]'), path).toHaveAttribute('content', 'no-referrer');
+  }
+});

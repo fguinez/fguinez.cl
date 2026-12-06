@@ -6,6 +6,7 @@ import Head from '../components/Head.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { content } from '../content/repository.ts';
+import { institutionLabel } from '../lib/education.ts';
 import { type Locale, type Page, uiFor } from '../lib/i18n/index.ts';
 import { currentPosition } from '../lib/profile.ts';
 import { buildMeta, ogCard, serializeJsonLd, structuredData } from '../lib/seo.ts';
@@ -38,7 +39,7 @@ const factualDescription =
         organization: role.organization,
         location: role.location,
         program: degree.program,
-        institution: degree.institution,
+        institution: institutionLabel(degree.institution),
       })
     : ui.site.description;
 const meta = buildMeta({

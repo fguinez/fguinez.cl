@@ -1,6 +1,7 @@
 ---
 import { content } from '../../content/repository.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { institutionLabel } from '../../lib/education.ts';
 import { type Locale, uiFor } from '../../lib/i18n/index.ts';
 import CvLink from '../CvLink.astro';
 import PeriodTable from '../PeriodTable.astro';
@@ -21,7 +22,7 @@ const [profile, experience, education, research, skills] = await Promise.all([
 const positions = experience.map(({ data }) => ({ ...data, title: data.role, place: data.organization }));
 const work = positions.filter((item) => item.kind === 'work');
 const extracurricular = positions.filter((item) => item.kind === 'extracurricular');
-const studies = education.map(({ data }) => ({ ...data, title: data.program, place: data.institution }));
+const studies = education.map(({ data }) => ({ ...data, title: data.program, place: institutionLabel(data.institution) }));
 const papers = research.map(({ data }) => data);
 ---
 
