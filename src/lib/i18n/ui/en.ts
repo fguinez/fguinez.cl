@@ -117,7 +117,7 @@ export const en = {
     detail: 'Detail',
     benchmarks: 'Benchmarks',
     tool: 'Tool',
-    checks: 'Checks',
+    checks: 'What it checks',
     result: 'Result',
     measured: 'Measured',
     rerun: 'Run again',

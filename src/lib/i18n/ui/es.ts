@@ -117,7 +117,7 @@ export const es = {
     detail: 'Detalle',
     benchmarks: 'Pruebas externas',
     tool: 'Herramienta',
-    checks: 'Evalúa',
+    checks: 'Qué evalúa',
     result: 'Resultado',
     measured: 'Medido',
     rerun: 'Volver a probar',
