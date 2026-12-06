@@ -189,6 +189,7 @@ describe('colophonSchema', () => {
     tool: 'Observatory',
     checks: 'Headers',
     url: 'https://example.com/',
+    site: 'https://example.com/tool',
     status: 'pass',
     result: 'A+',
     measured: '2026-12-05',
@@ -211,6 +212,7 @@ describe('colophonSchema', () => {
     ['an unmeasured status with a result', { status: 'unmeasured' }],
     ['a partial result without a note', { status: 'partial' }],
     ['a day that does not exist', { measured: '2026-13-01' }],
+    ['a tool without its site', { site: undefined }],
   ])('rejects %s', (_case, change) => {
     expect(parse({ ...measured, ...change }).success).toBe(false);
   });
