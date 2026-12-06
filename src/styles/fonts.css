@@ -1,8 +1,5 @@
-/*
- * B612 and B612 Mono (SIL OFL 1.1, licences beside the files), cut by `pnpm fonts`
- * from the pinned @fontsource packages to Latin-1 and typographic punctuation,
- * without hinting (ADR 0019). `unicode-range` is `fontRanges` in src/lib/fonts.ts.
- */
+/* B612 and B612 Mono (SIL OFL 1.1), cut by `pnpm fonts` (ADR 0019).
+ * `unicode-range` is `fontRanges` in src/lib/fonts.ts. */
 
 @font-face {
   font-family: "B612";
