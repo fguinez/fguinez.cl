@@ -215,5 +215,5 @@ benchmarks:
     checks: Datos estructurados (JSON-LD)
     url: https://validator.schema.org/#url=https%3A%2F%2Ffguinez.cl%2F
     status: pass
-    result: 0 errores y 0 advertencias en / y /en/ (WebSite y Person)
+    result: 0 errores y 0 advertencias
     measured: "2026-12-06"
