@@ -1,7 +1,29 @@
-/*
- * B612 and B612 Mono, self-hosted from @fontsource (SIL OFL 1.1). The Latin
- * subset covers Spanish and English; other subsets are never downloaded.
- */
-@import "@fontsource/b612/latin-400.css";
-@import "@fontsource/b612/latin-700.css";
-@import "@fontsource/b612-mono/latin-400.css";
+/* B612 and B612 Mono (SIL OFL 1.1), cut by `pnpm fonts` (ADR 0019).
+ * `unicode-range` is `fontRanges` in src/lib/fonts.ts. */
+
+@font-face {
+  font-family: "B612";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/b612-400.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC;
+}
+
+@font-face {
+  font-family: "B612";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/b612-700.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC;
+}
+
+@font-face {
+  font-family: "B612 Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/b612-mono-400.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC;
+}
