@@ -23,7 +23,7 @@ pnpm lint            # Biome
 pnpm check:agents    # each script named in AGENTS.md files exists
 pnpm check           # astro check (types)
 pnpm test:coverage   # Vitest, src/lib/ coverage threshold 90 %
-pnpm build           # astro build + dist/_headers
+pnpm build           # astro build + dist/_headers + dist/_redirects
 pnpm test:e2e        # Playwright e2e + axe (+ visual in CI); needs a build
 pnpm check:html      # html-validate on dist/; needs a build
 pnpm check:links     # needs a build

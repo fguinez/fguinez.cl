@@ -24,6 +24,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: $/.github/actions/setup
+      # The container user does not own the checkout; the build reads `git log` for the sitemap's lastmod.
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - run: pnpm build
       - run: pnpm test:e2e:update
         env:
