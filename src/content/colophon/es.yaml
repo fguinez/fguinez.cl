@@ -50,7 +50,7 @@ measures:
     reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies
   - area: privacy
     name: Sin referrer
-    detail: Referrer-Policy no-referrer, así que seguir un enlace no le cuenta nada de este sitio al siguiente.
+    detail: Referrer-Policy se setea en no-referrer, así que los enlaces no envían información de este sitio a otros.
     reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
   - area: privacy
     name: Fuentes propias

@@ -50,7 +50,7 @@ measures:
     reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies
   - area: privacy
     name: No referrer
-    detail: Referrer-Policy no-referrer, so following a link tells the next site nothing about this one.
+    detail: Referrer-Policy is set to no-referrer, so links send no information about this site to others.
     reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
   - area: privacy
     name: Self-hosted fonts
