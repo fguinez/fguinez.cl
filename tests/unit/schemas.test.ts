@@ -169,4 +169,15 @@ describe('educationSchema institution', () => {
   it.each([[[]], [['Only one']], [['School A', '']]])('rejects the list %j', (institution) => {
     expect(educationSchema.safeParse({ institution, program: 'Program', start: '2004' }).success).toBe(false);
   });
+
+  it('rejects a url on an entry that lists several schools', () => {
+    const entry = {
+      institution: ['School A', 'School B'],
+      program: 'Program',
+      start: '2004',
+      url: 'https://a.example/',
+    };
+
+    expect(educationSchema.safeParse(entry).success).toBe(false);
+  });
 });

@@ -47,7 +47,11 @@ export const educationSchema = z
     url: z.url({ protocol: /^https$/ }).optional(),
     highlights: z.array(nonEmpty).default([]),
   })
-  .refine(endNotBeforeStart, { message: '`end` must not be before `start`', path: ['end'] });
+  .refine(endNotBeforeStart, { message: '`end` must not be before `start`', path: ['end'] })
+  .refine((entry) => typeof entry.institution === 'string' || entry.url === undefined, {
+    message: 'A `url` names one institution; leave it out of an entry that lists several',
+    path: ['url'],
+  });
 
 /** Research work and publications; the CV gives some without dates or an organization. */
 export const researchSchema = z
