@@ -6,6 +6,7 @@ export const routes = {
   experience: { es: '/experiencia/', en: '/en/experience/' },
   projects: { es: '/proyectos/', en: '/en/projects/' },
   contact: { es: '/contacto/', en: '/en/contact/' },
+  colophon: { es: '/colofon/', en: '/en/colophon/' },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type RouteKey = keyof typeof routes;

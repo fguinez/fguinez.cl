@@ -27,6 +27,7 @@ const views = {
   projects: 'ProjectsView',
   project: 'ProjectView',
   contact: 'ContactView',
+  colophon: 'ColophonView',
 } as const satisfies Record<IndexablePage['route'], string>;
 
 /**
@@ -58,6 +59,8 @@ export function pageSources(
         `src/content/research/${locale}/`,
         `src/content/skills/${locale}.yaml`,
       ];
+    case 'colophon':
+      return [...shared, `${projects}/${locale}/`, `src/content/colophon/${locale}.yaml`];
     case 'project':
       // Only whether projects exist reaches the navigation; the page itself renders one entry.
       return [...shared, `${projects}/${locale}/${page.slug}.md`];

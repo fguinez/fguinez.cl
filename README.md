@@ -34,6 +34,9 @@ flowchart LR
 Layers depend one way, left to right ([ADR 0004](docs/adr/0004-layers-and-content-repository.md)).
 Pages read content only through `src/content/repository.ts`. Every non-obvious
 choice has a short record in [`docs/adr/`](docs/adr/README.md).
+The [colophon](https://fguinez.cl/en/colophon/) lists the site's security, privacy,
+performance and quality measures and dated benchmark results; refresh them in
+`src/content/colophon/` ([ADR 0022](docs/adr/0022-colophon-page.md)).
 
 ## Run it
 

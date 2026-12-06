@@ -42,6 +42,7 @@ export const es = {
       experience: card('Experiencia'),
       projects: card('Proyectos'),
       contact: card('Contacto'),
+      colophon: card('Colofón'),
       'not-found': card('Página no encontrada'),
     },
   },
@@ -50,6 +51,7 @@ export const es = {
     experience: 'Experiencia',
     projects: 'Proyectos',
     contact: 'Contacto',
+    colophon: 'Colofón',
   },
   experience: {
     title: 'Experiencia',
@@ -98,6 +100,40 @@ export const es = {
       `Cómo contactar a ${name}${position === undefined ? '' : `, ${position}`}: ${channelList(channels)}.`,
     position: (role, organization) => `${role} en ${organization}`,
   },
+  colophon: {
+    title: 'Colofón',
+    description:
+      'Cómo está hecho fguinez.cl: sus medidas de seguridad, privacidad, rendimiento y calidad, y las pruebas externas que lo evalúan, con resultados fechados.',
+    intro:
+      'Cómo está hecho este sitio y cómo se revisa. Cada resultado indica el día en que se midió; la última columna vuelve a correr la prueba contra el sitio en producción.',
+    lastMeasured: (date) => `Última medición: ${date}`,
+    areas: {
+      security: 'Seguridad',
+      privacy: 'Privacidad',
+      performance: 'Rendimiento',
+      quality: 'Calidad',
+    },
+    captions: {
+      security: 'Lo que protege al sitio y a su dominio',
+      privacy: 'Lo que el sitio no recolecta',
+      performance: 'Cómo el sitio se mantiene liviano y rápido',
+      quality: 'Lo que cada cambio debe aprobar',
+      benchmarks: 'Pruebas externas del sitio en producción, con la fecha de cada resultado',
+    },
+    measure: 'Medida',
+    detail: 'Detalle',
+    benchmarks: 'Pruebas externas',
+    tool: 'Herramienta',
+    checks: 'Evalúa',
+    result: 'Resultado',
+    measured: 'Medido',
+    rerun: 'Volver a probar',
+    status: {
+      pass: 'Aprobado',
+      partial: 'Parcial',
+      unmeasured: 'Sin medir',
+    },
+  },
   notFound: {
     title: 'Página no encontrada',
     heading: 'Pin sin conexión',
@@ -107,5 +143,6 @@ export const es = {
   },
   footer: {
     sourceCode: 'Código fuente',
+    colophon: 'Cómo está hecho este sitio',
   },
 } as const satisfies UiDictionary;

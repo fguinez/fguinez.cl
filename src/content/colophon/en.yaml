@@ -1,0 +1,176 @@
+# Results come from runs on the live site; refresh by hand (docs/adr/0022-colophon-page.md).
+measures:
+  - area: security
+    name: Content-Security-Policy
+    detail: "default-src 'none'; scripts, styles, images and fonts only from the site itself; SHA-384 hashes for any inline block, never 'unsafe-inline'; no framing, no base URI, no form targets."
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0007-csp-hashes-at-build.md
+  - area: security
+    name: Trusted Types
+    detail: "require-trusted-types-for 'script' with no policies allowed, so no script can write HTML from a string."
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/security.md
+  - area: security
+    name: HSTS with preload
+    detail: Two years, subdomains included, submitted to the browsers' preload list.
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/security.md
+  - area: security
+    name: Other headers
+    detail: nosniff, X-Frame-Options DENY, a Permissions-Policy that denies every unused feature, and same-origin opener and resource policies.
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/security.md
+  - area: security
+    name: TLS
+    detail: TLS 1.3 with hybrid post-quantum key agreement (X25519MLKEM768); TLS 1.2 kept for older clients.
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0015-tls-1-2-minimum.md
+  - area: security
+    name: DNS
+    detail: DNSSEC signed at Cloudflare (classical ECDSA P-256; no post-quantum DNSSEC exists yet); CAA limits which authorities may issue certificates.
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/security.md#dnssec-ds-record
+  - area: security
+    name: Email
+    detail: SPF, DKIM and a DMARC policy of quarantine, so mail that pretends to come from the domain is set aside.
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0020-dmarc-quarantine.md
+  - area: security
+    name: security.txt
+    detail: RFC 9116 file pointing to private vulnerability reporting on GitHub.
+    url: https://fguinez.cl/.well-known/security.txt
+  - area: privacy
+    name: No third parties
+    detail: No outside scripts, fonts, analytics or embeds; every file comes from fguinez.cl.
+  - area: privacy
+    name: No cookies
+    detail: The site sets no cookies and stores nothing in the browser.
+  - area: privacy
+    name: No referrer
+    detail: Referrer-Policy no-referrer, so following a link tells the next site nothing about this one.
+  - area: privacy
+    name: Self-hosted fonts
+    detail: B612, cut to the characters the site uses and served from the site itself.
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0019-subset-unhinted-fonts.md
+  - area: performance
+    name: Static pages
+    detail: Astro builds plain HTML and CSS ahead of time; there is no server code and almost no JavaScript.
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0001-cloudflare-workers-static-assets.md
+  - area: performance
+    name: Size budgets
+    detail: "Every build fails if a file outgrows its budget: HTML 60 KB, CSS 15 KB, JavaScript 30 KB, fonts 36 KB."
+    url: https://github.com/fguinez/fguinez.cl/blob/main/budget.json
+  - area: performance
+    name: Caching
+    detail: Files with a hash in their name are cached for a year; pages are revalidated on every visit.
+  - area: performance
+    name: One font preloaded
+    detail: Only the face that paints the largest text is preloaded, and fallback metrics keep the layout from shifting when fonts load.
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0019-subset-unhinted-fonts.md
+  - area: quality
+    name: Strict TypeScript
+    detail: strict mode, no unchecked index access, exact optional properties; content validated by schemas at build time.
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0004-layers-and-content-repository.md
+  - area: quality
+    name: Unit tests
+    detail: Vitest with property-based tests; the build fails below 90 % coverage of the site's logic.
+  - area: quality
+    name: Browser tests
+    detail: Playwright end-to-end tests with axe accessibility checks on every page, and visual comparisons on Linux.
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0010-visual-baselines-on-linux.md
+  - area: quality
+    name: HTML, links and Lighthouse
+    detail: html-validate and a link checker on every build; Lighthouse CI on desktop and mobile for every page.
+  - area: quality
+    name: Weekly production check
+    detail: Every week a job checks the live headers, TLS, DNS and redirects, and fails if any has drifted.
+    url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0017-weekly-production-check.md
+benchmarks:
+  - tool: Lighthouse
+    checks: Performance, accessibility, best practices and SEO
+    url: https://pagespeed.web.dev/analysis?url=https%3A%2F%2Ffguinez.cl%2F
+    status: pass
+    result: 100 in all four categories, mobile, on / and /en/
+    measured: "2026-12-05"
+  - tool: Unlighthouse
+    checks: Lighthouse on every page of the site
+    url: https://unlighthouse.dev/
+    status: unmeasured
+  - tool: sitespeed.io and Coach
+    checks: Performance and best-practice advice
+    url: https://www.sitespeed.io/
+    status: unmeasured
+  - tool: Yellow Lab Tools
+    checks: Front-end quality and weight
+    url: https://yellowlab.tools/
+    status: unmeasured
+  - tool: WebPageTest
+    checks: Loading on real browsers and networks
+    url: https://www.webpagetest.org/
+    status: unmeasured
+  - tool: MDN HTTP Observatory
+    checks: Security headers and HTTPS setup
+    url: https://developer.mozilla.org/en-US/observatory/analyze?host=fguinez.cl
+    status: pass
+    result: A+, 140 points, 12 of 12 tests passed
+    measured: "2026-12-05"
+  - tool: securityheaders.com
+    checks: Security headers
+    url: https://securityheaders.com/?q=fguinez.cl&followRedirects=on
+    status: pass
+    result: A+
+    measured: "2026-12-05"
+  - tool: SSL Labs
+    checks: TLS configuration and certificate
+    url: https://www.ssllabs.com/ssltest/analyze.html?d=fguinez.cl
+    status: pass
+    result: A+ on all four addresses (IPv4 and IPv6)
+    measured: "2026-12-05"
+  - tool: internet.nl (website)
+    checks: IPv6, DNSSEC, HTTPS, security options, RPKI
+    url: https://internet.nl/site/fguinez.cl/
+    status: partial
+    result: 75 %
+    note: DNSSEC fails until the DS record is published at NIC Chile; the HTTPS test flags TLS 1.2 cipher suites that Cloudflare's free plan does not let the site turn off.
+    measured: "2026-12-05"
+  - tool: internet.nl (email)
+    checks: IPv6, DNSSEC, DMARC, DKIM, SPF, STARTTLS, DANE, RPKI
+    url: https://internet.nl/mail/fguinez.cl/
+    status: partial
+    result: 81 %
+    note: DNSSEC fails until the DS record is published at NIC Chile; STARTTLS and DANE are set by Cloudflare Email Routing, which receives the mail.
+    measured: "2026-12-05"
+  - tool: hstspreload.org
+    checks: Inclusion in the browsers' HSTS preload list
+    url: https://hstspreload.org/?domain=fguinez.cl
+    status: partial
+    result: Submitted
+    note: Pending; browsers ship the list on their own schedule.
+    measured: "2026-12-05"
+  - tool: Webbkoll
+    checks: Cookies, third-party requests and privacy headers
+    url: https://webbkoll.5july.net/en/check?url=https%3A%2F%2Ffguinez.cl%2F
+    status: pass
+    result: 0 cookies, 0 third-party requests; HTTPS, HSTS, CSP and referrer policy all pass
+    measured: "2026-12-05"
+  - tool: Blacklight
+    checks: Trackers, third-party cookies, fingerprinting, session recording
+    url: https://themarkup.org/blacklight?url=fguinez.cl
+    status: pass
+    result: Nothing found in any of its tests
+    measured: "2026-12-05"
+  - tool: Nu Html Checker
+    checks: HTML conformance
+    url: https://validator.w3.org/nu/?doc=https%3A%2F%2Ffguinez.cl%2F
+    status: pass
+    result: 0 errors, 0 warnings on four pages
+    measured: "2026-12-05"
+  - tool: html-validate
+    checks: HTML conformance and accessibility rules, on every build
+    url: https://html-validate.org/
+    status: pass
+    result: 0 errors on every page of the build
+    measured: "2026-12-05"
+  - tool: Pa11y
+    checks: Accessibility, with the HTML_CodeSniffer and axe runners
+    url: https://pa11y.org/
+    status: pass
+    result: 0 errors with both runners on four pages
+    measured: "2026-12-05"
+  - tool: Schema.org validator
+    checks: Structured data (JSON-LD)
+    url: https://validator.schema.org/#url=https%3A%2F%2Ffguinez.cl%2F
+    status: unmeasured

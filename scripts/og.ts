@@ -28,6 +28,7 @@ function titles(locale: Locale): Record<OgCard, string> {
     experience: ui.experience.title,
     projects: ui.projects.title,
     contact: ui.contact.title,
+    colophon: ui.colophon.title,
     'not-found': ui.notFound.title,
   };
 }

@@ -8,7 +8,9 @@
         "http://localhost/experiencia/",
         "http://localhost/en/experience/",
         "http://localhost/contacto/",
-        "http://localhost/en/contact/"
+        "http://localhost/en/contact/",
+        "http://localhost/colofon/",
+        "http://localhost/en/colophon/"
       ],
       "numberOfRuns": 3
     },

@@ -39,12 +39,13 @@ for (const { name, path } of pages.filter((p) => !p.name.startsWith('not-found')
 
 test('every Open Graph card has its own alt text', async ({ page }) => {
   const alts = new Set<string>();
-  for (const { path } of pages.filter((p) => p.lang === 'en')) {
+  const english = pages.filter((p) => p.lang === 'en');
+  for (const { path } of english) {
     await page.goto(path);
     alts.add((await page.locator('meta[property="og:image:alt"]').getAttribute('content')) ?? '');
   }
 
-  expect(alts.size).toBe(4);
+  expect(alts.size).toBe(english.length);
 });
 
 test('each home page is titled with the role line in its own language', async ({ page }) => {

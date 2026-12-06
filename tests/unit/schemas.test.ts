@@ -1,6 +1,7 @@
 import { z } from 'astro/zod';
 import { describe, expect, it } from 'vitest';
 import {
+  colophonSchema,
   educationSchema,
   experienceSchema,
   linkSchema,
@@ -179,5 +180,38 @@ describe('educationSchema institution', () => {
     };
 
     expect(educationSchema.safeParse(entry).success).toBe(false);
+  });
+});
+
+describe('colophonSchema', () => {
+  const measure = { area: 'security', name: 'CSP', detail: 'Hashes only' };
+  const measured = {
+    tool: 'Observatory',
+    checks: 'Headers',
+    url: 'https://example.com/',
+    status: 'pass',
+    result: 'A+',
+    measured: '2026-12-05',
+  };
+  const parse = (benchmark: object) =>
+    colophonSchema.safeParse({ measures: [measure], benchmarks: [benchmark] });
+
+  it('accepts a measured result with its date', () => {
+    expect(parse(measured).success).toBe(true);
+  });
+
+  it('accepts an unmeasured benchmark with only its link', () => {
+    const { result: _result, measured: _date, ...unmeasured } = measured;
+
+    expect(parse({ ...unmeasured, status: 'unmeasured' }).success).toBe(true);
+  });
+
+  it.each([
+    ['a result without a date', { measured: undefined }],
+    ['an unmeasured status with a result', { status: 'unmeasured' }],
+    ['a partial result without a note', { status: 'partial' }],
+    ['a day that does not exist', { measured: '2026-13-01' }],
+  ])('rejects %s', (_case, change) => {
+    expect(parse({ ...measured, ...change }).success).toBe(false);
   });
 });

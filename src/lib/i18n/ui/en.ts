@@ -42,6 +42,7 @@ export const en = {
       experience: card('Experience'),
       projects: card('Projects'),
       contact: card('Contact'),
+      colophon: card('Colophon'),
       'not-found': card('Page not found'),
     },
   },
@@ -50,6 +51,7 @@ export const en = {
     experience: 'Experience',
     projects: 'Projects',
     contact: 'Contact',
+    colophon: 'Colophon',
   },
   experience: {
     title: 'Experience',
@@ -98,6 +100,40 @@ export const en = {
       `How to reach ${name}${position === undefined ? '' : `, ${position}`}: ${channelList(channels)}.`,
     position: (role, organization) => `${role} at ${organization}`,
   },
+  colophon: {
+    title: 'Colophon',
+    description:
+      'How fguinez.cl is built: its security, privacy, performance and quality measures, and the outside benchmarks it is checked against, with dated results.',
+    intro:
+      'How this site is built and checked. Every result below names the day it was measured; the last column runs the check again against the live site.',
+    lastMeasured: (date) => `Last measured ${date}`,
+    areas: {
+      security: 'Security',
+      privacy: 'Privacy',
+      performance: 'Performance',
+      quality: 'Quality',
+    },
+    captions: {
+      security: 'What protects the site and its domain',
+      privacy: 'What the site does not collect',
+      performance: 'How the site stays small and fast',
+      quality: 'What every change must pass',
+      benchmarks: 'Outside checks of the live site, with the date of each result',
+    },
+    measure: 'Measure',
+    detail: 'Detail',
+    benchmarks: 'Benchmarks',
+    tool: 'Tool',
+    checks: 'Checks',
+    result: 'Result',
+    measured: 'Measured',
+    rerun: 'Run again',
+    status: {
+      pass: 'Pass',
+      partial: 'Partial',
+      unmeasured: 'Not measured',
+    },
+  },
   notFound: {
     title: 'Page not found',
     heading: 'No connection',
@@ -106,5 +142,6 @@ export const en = {
   },
   footer: {
     sourceCode: 'Source code',
+    colophon: 'How this site is built',
   },
 } as const satisfies UiDictionary;

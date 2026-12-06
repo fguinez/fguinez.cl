@@ -1,0 +1,127 @@
+---
+import { content } from '../../content/repository.ts';
+import { colophonAreas } from '../../content/schemas.ts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDay, groupBy, latestDate } from '../../lib/colophon.ts';
+import { type Locale, uiFor } from '../../lib/i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = uiFor(locale);
+const colophon = await content.colophon(locale);
+if (colophon === undefined) throw new Error(`No colophon/${locale}.yaml`);
+const areas = groupBy(colophonAreas, colophon.measures);
+const latest = latestDate(colophon.benchmarks.map((b) => b.measured));
+---
+
+<BaseLayout locale={locale} page={{ route: 'colophon' }} title={ui.colophon.title} description={ui.colophon.description}>
+  <div class="intro">
+    <h1>{ui.colophon.title}</h1>
+    <p>{ui.colophon.intro}</p>
+    {latest && <p class="muted data">{ui.colophon.lastMeasured(formatDay(latest, locale))}</p>}
+  </div>
+  {
+    areas.map(({ key, items }) => (
+      <section aria-labelledby={key}>
+        <h2 id={key}>{ui.colophon.areas[key]}</h2>
+        <table class="spec measures">
+          <caption>{ui.colophon.captions[key]}</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="col-measure">{ui.colophon.measure}</th>
+              <th scope="col">{ui.colophon.detail}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {items.map((item) => (
+              <tr>
+                <th scope="row">{item.url ? <a href={item.url}>{item.name}</a> : item.name}</th>
+                <td>{item.detail}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    ))
+  }
+  <section aria-labelledby="benchmarks">
+    <h2 id="benchmarks">{ui.colophon.benchmarks}</h2>
+    <table class="spec benchmarks">
+      <caption>{ui.colophon.captions.benchmarks}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{ui.colophon.tool}</th>
+          <th scope="col">{ui.colophon.checks}</th>
+          <th scope="col">{ui.colophon.result}</th>
+          <th scope="col">{ui.colophon.measured}</th>
+          <th scope="col">{ui.colophon.rerun}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          colophon.benchmarks.map((benchmark) => (
+            <tr>
+              <th scope="row">{benchmark.tool}</th>
+              <td>{benchmark.checks}</td>
+              <td>
+                <span class:list={['status', 'data', benchmark.status]}>{ui.colophon.status[benchmark.status]}</span>
+                {benchmark.result && <span class="block">{benchmark.result}</span>}
+                {benchmark.note && <span class="block muted note">{benchmark.note}</span>}
+              </td>
+              <td class="data">
+                {benchmark.measured ? <time datetime={benchmark.measured}>{formatDay(benchmark.measured, locale)}</time> : '—'}
+              </td>
+              <td>
+                <a href={benchmark.url} aria-label={`${ui.colophon.rerun}: ${benchmark.tool}`}>
+                  {ui.colophon.rerun}
+                </a>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro {
+    padding-block-start: var(--space-4);
+  }
+
+  .intro h1 {
+    margin: 0;
+  }
+
+  .measures {
+    table-layout: fixed;
+  }
+
+  .col-measure {
+    width: 16rem;
+  }
+
+  .measures tbody th {
+    font-weight: var(--weight-bold);
+  }
+
+  .block {
+    display: block;
+  }
+
+  .status {
+    font-size: var(--font-size-sm);
+    font-weight: var(--weight-bold);
+  }
+
+  .status.pass {
+    color: var(--color-link);
+  }
+
+  .note {
+    font-size: var(--font-size-sm);
+  }
+</style>

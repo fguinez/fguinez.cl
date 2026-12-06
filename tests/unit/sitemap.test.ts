@@ -70,8 +70,13 @@ describe('pageSources', () => {
   it.each([
     [{ route: 'contact' }, 'ContactView'],
     [{ route: 'projects' }, 'ProjectsView'],
+    [{ route: 'colophon' }, 'ColophonView'],
   ] as const)('starts %o with its view', (page, view) => {
     expect(pageSources(page, 'es')[0]).toBe(`src/components/views/${view}.astro`);
+  });
+
+  it('dates the colophon by its own data file', () => {
+    expect(pageSources({ route: 'colophon' }, 'en')).toContain('src/content/colophon/en.yaml');
   });
 
   it('never lists styles, shared components or docs', () => {

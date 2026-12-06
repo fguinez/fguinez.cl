@@ -6,6 +6,8 @@ export const pages = [
   { name: 'experience-en', path: '/en/experience/', lang: 'en' },
   { name: 'contact-es', path: '/contacto/', lang: 'es-CL' },
   { name: 'contact-en', path: '/en/contact/', lang: 'en' },
+  { name: 'colophon-es', path: '/colofon/', lang: 'es-CL' },
+  { name: 'colophon-en', path: '/en/colophon/', lang: 'en' },
   { name: 'not-found-es', path: '/no-existe/', lang: 'es-CL' },
   { name: 'not-found-en', path: '/en/does-not-exist/', lang: 'en' },
 ] as const;

@@ -48,7 +48,7 @@ export interface Meta {
 }
 
 /** Pages that share one Open Graph card: a project uses the projects card. */
-export type OgCard = 'home' | 'experience' | 'projects' | 'contact' | 'not-found';
+export type OgCard = 'home' | 'experience' | 'projects' | 'contact' | 'colophon' | 'not-found';
 
 export function ogCard(page: Page): OgCard {
   switch (page.route) {
