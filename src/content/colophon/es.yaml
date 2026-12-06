@@ -126,7 +126,7 @@ benchmarks:
     url: https://yellowlab.tools/
     reference: https://github.com/YellowLabTools/YellowLabTools
     status: pass
-    result: 99/100; todas las categorías en 100 salvo fuentes (80)
+    result: 99/100; el sitio carga 3 fuentes propias y con solo 1 llegaría a 100
     measured: "2026-12-06"
   - tool: WebPageTest
     checks: Carga en navegadores y redes reales

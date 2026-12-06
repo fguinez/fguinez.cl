@@ -126,7 +126,7 @@ benchmarks:
     url: https://yellowlab.tools/
     reference: https://github.com/YellowLabTools/YellowLabTools
     status: pass
-    result: 99/100; every category at 100 except fonts (80)
+    result: 99/100; the site loads 3 custom fonts and would score 100 with just 1
     measured: "2026-12-06"
   - tool: WebPageTest
     checks: Loading on real browsers and networks
