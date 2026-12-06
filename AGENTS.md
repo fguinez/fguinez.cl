@@ -31,7 +31,7 @@ pnpm check:budget    # needs a build
 pnpm lighthouse      # needs a build; CI shards it by preset and page
 ```
 
-A weekly workflow runs `pnpm check:production` against the live site ([ADR 0016](docs/adr/0016-weekly-production-check.md)).
+A weekly workflow runs `pnpm check:production` against the live site ([ADR 0017](docs/adr/0017-weekly-production-check.md)).
 Format with `pnpm format`. Serve the build like production with `pnpm preview`.
 Render the Open Graph cards in `public/og/` with `pnpm og` and commit them ([ADR 0014](docs/adr/0014-datasheet-design.md)).
 Render `public/favicon.ico` from `public/favicon.svg` with `pnpm favicon` and commit it.

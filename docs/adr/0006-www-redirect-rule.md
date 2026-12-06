@@ -26,4 +26,4 @@ in [`docs/security.md`](../security.md); the post-deploy smoke test warns if it 
 
 - One piece of configuration lives in the Cloudflare dashboard instead of the repo;
   its exact expression is documented, checked after each deploy and asserted weekly
-  ([ADR 0016](0016-weekly-production-check.md)).
+  ([ADR 0017](0017-weekly-production-check.md)).
