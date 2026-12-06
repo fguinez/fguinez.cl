@@ -18,7 +18,7 @@ every page needs an Open Graph image while the build runs without a browser.
   numbered down the left side and up the right like a real chip, read and tabbed
   down the left side and then down the right (`src/lib/pinout.ts`). An odd count
   gets a "not connected" pin.
-- Type is **B612** and **B612 Mono** (SIL OFL 1.1, self-hosted from `@fontsource`),
+- Type is **B612** and **B612 Mono** (SIL OFL 1.1, self-hosted from `@fontsource`, subset per [0019](0019-subset-unhinted-fonts.md)),
   designed for cockpit displays so that small labels never confuse 0/O or 1/l/I.
   The mono face is used only for dates and pin numbers.
 - Open Graph cards (1200×630 PNG, one per page type and locale) are rendered by

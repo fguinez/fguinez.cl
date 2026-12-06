@@ -24,6 +24,7 @@ Superseded records stay, marked as such, so the history of a choice is readable.
 | [0016](0016-json-ld-data-block.md)                 | JSON-LD as an unhashed data block                  |
 | [0017](0017-weekly-production-check.md)            | Weekly production check apart from the smoke test  |
 | [0018](0018-permanent-trailing-slash-redirects.md) | Permanent trailing-slash redirects in `_redirects` |
+| [0019](0019-subset-unhinted-fonts.md)              | Self-subset, unhinted fonts and one preload        |
 | [0020](0020-dmarc-quarantine.md)                   | DMARC `p=quarantine`, mail sent through Resend     |
 
 Template: copy any record, keep the headings, and add a row above.
