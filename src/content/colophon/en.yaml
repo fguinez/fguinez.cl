@@ -92,7 +92,7 @@ measures:
     reference: https://www.w3.org/WAI/standards-guidelines/wcag/
   - area: quality
     name: HTML, links and Lighthouse
-    detail: "[html-validate](https://html-validate.org/) and a link checker ([linkinator](https://github.com/JustinBeckwith/linkinator)) on every build; [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) on desktop and mobile for every page."
+    detail: I used [html-validate](https://html-validate.org/) and [linkinator](https://github.com/JustinBeckwith/linkinator) to validate the HTML and links on every build, and set up [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) to check every page in desktop and mobile modes.
     reference: https://web.dev/articles/lighthouse-ci
   - area: quality
     name: Weekly production check

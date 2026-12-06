@@ -92,7 +92,7 @@ measures:
     reference: https://www.w3.org/WAI/standards-guidelines/wcag/
   - area: quality
     name: HTML, enlaces y Lighthouse
-    detail: "[html-validate](https://html-validate.org/) y un verificador de enlaces ([linkinator](https://github.com/JustinBeckwith/linkinator)) en cada compilación; [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) en escritorio y móvil para cada página."
+    detail: Utilicé [html-validate](https://html-validate.org/) y [linkinator](https://github.com/JustinBeckwith/linkinator) para validar el HTML y los enlaces en cada compilación; además integré [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) con revisiones en modo escritorio y móvil para cada página.
     reference: https://web.dev/articles/lighthouse-ci
   - area: quality
     name: Revisión semanal en producción
