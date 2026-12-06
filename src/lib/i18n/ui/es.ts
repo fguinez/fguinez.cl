@@ -105,7 +105,7 @@ export const es = {
     description:
       'Cómo está hecho fguinez.cl: sus medidas de seguridad, privacidad, rendimiento y calidad, y las pruebas externas que lo evalúan, con resultados fechados.',
     intro:
-      'Cómo está hecho este sitio y cómo se revisa. Cada resultado indica el día en que se midió; la última columna vuelve a correr la prueba contra el sitio en producción.',
+      'Aquí cuento un poco cómo está hecho este sitio y los distintos requisitos no funcionales que consideré. Si bien es un sitio funcionalmente sencillo, por amor al arte me enfoqué en seguir los más altos estándares en temas como seguridad y rendimiento. Cada resultado indica el día en que se midió; la última columna vuelve a correr la prueba contra el sitio en producción.',
     lastMeasured: (date) => `Última medición: ${date}`,
     areas: {
       security: 'Seguridad',

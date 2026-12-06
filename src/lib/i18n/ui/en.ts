@@ -105,7 +105,7 @@ export const en = {
     description:
       'How fguinez.cl is built: its security, privacy, performance and quality measures, and the outside benchmarks it is checked against, with dated results.',
     intro:
-      'How this site is built and checked. Every result below names the day it was measured; the last column runs the check again against the live site.',
+      'Here I explain how this site is built and the non-functional requirements I took into account. It is a simple site in what it does, but for the love of the craft I aimed for the highest standards in areas like security and performance. Every result below names the day it was measured; the last column runs the check again against the live site.',
     lastMeasured: (date) => `Last measured ${date}`,
     areas: {
       security: 'Security',
