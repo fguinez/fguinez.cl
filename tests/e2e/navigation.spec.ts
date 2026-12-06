@@ -77,6 +77,25 @@ test('responses carry the security headers', async ({ request }) => {
   expect(headers['strict-transport-security']).toBe('max-age=63072000; includeSubDomains; preload');
   expect(headers['x-content-type-options']).toBe('nosniff');
   expect(headers['cross-origin-opener-policy']).toBe('same-origin');
+  expect(headers['referrer-policy']).toBe('no-referrer');
+});
+
+test('favicons and Open Graph cards are cached for a day', async ({ request }) => {
+  for (const path of ['/favicon.svg', '/favicon.ico', '/og/home-es.png']) {
+    const response = await request.get(path);
+
+    expect(response.status()).toBe(200);
+    expect(response.headers()['cache-control']).toBe('public, max-age=86400');
+  }
+});
+
+test('/.well-known/security.txt is served as UTF-8 plain text', async ({ request }) => {
+  const response = await request.get('/.well-known/security.txt');
+
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toBe('text/plain; charset=utf-8');
+  expect(response.headers()['cache-control']).toBe('public, max-age=86400');
+  expect(await response.text()).toContain('Canonical: https://fguinez.cl/.well-known/security.txt');
 });
 
 test('pages work without JavaScript errors', async ({ page }) => {

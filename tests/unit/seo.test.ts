@@ -1,5 +1,14 @@
+import { fc, test } from '@fast-check/vitest';
 import { describe, expect, it } from 'vitest';
-import { buildMeta, type MetaInput, ogImagePath } from '../../src/lib/seo.ts';
+import {
+  buildMeta,
+  type MetaInput,
+  ogImagePath,
+  type PersonFacts,
+  type StructuredDataInput,
+  serializeJsonLd,
+  structuredData,
+} from '../../src/lib/seo.ts';
 
 const base: MetaInput = {
   site: new URL('https://fguinez.cl'),
@@ -20,6 +29,22 @@ describe('buildMeta', () => {
     const { title: _omitted, ...home } = base;
 
     expect(buildMeta({ ...home, page: { route: 'home' } }).title).toBe('fguinez.cl');
+  });
+
+  it('names the person between the page title and the site name', () => {
+    expect(buildMeta({ ...base, person: 'Ada' }).title).toBe('Experience · Ada · fguinez.cl');
+  });
+
+  it('does not repeat the person when the page title already is their name', () => {
+    expect(buildMeta({ ...base, page: { route: 'home' }, title: 'Ada', person: 'Ada' }).title).toBe(
+      'Ada · fguinez.cl',
+    );
+  });
+
+  it('leaves the person out of the 404 title', () => {
+    expect(buildMeta({ ...base, page: { route: 'notFound' }, title: 'Not found', person: 'Ada' }).title).toBe(
+      'Not found · fguinez.cl',
+    );
   });
 
   it('points canonical and og:url at the absolute localized path', () => {
@@ -83,5 +108,103 @@ describe('ogImagePath', () => {
     [{ route: 'notFound' }, 'es', '/og/not-found-es.png'],
   ] as const)('maps %o in %s to %s', (page, locale, expected) => {
     expect(ogImagePath(page, locale)).toBe(expected);
+  });
+});
+
+const ada: PersonFacts = {
+  name: 'Ada',
+  position: { role: 'Engineer', organization: 'Org', url: 'https://org.example/' },
+  education: [
+    { institution: 'University', url: 'https://uni.example/' },
+    { institution: 'University' },
+    { institution: 'School' },
+  ],
+  links: [
+    { kind: 'email', url: 'mailto:ada@example.com' },
+    { kind: 'linkedin', url: 'https://www.linkedin.com/in/ada/' },
+    { kind: 'github', url: 'https://github.com/ada' },
+    { kind: 'other', url: 'https://example.com/' },
+  ],
+};
+
+const home: StructuredDataInput = {
+  site: new URL('https://fguinez.cl'),
+  siteName: 'fguinez.cl',
+  locale: 'en',
+  page: { route: 'home' },
+  person: ada,
+};
+
+describe('structuredData', () => {
+  it('describes the site in the language of the page', () => {
+    const [website] = structuredData({ ...home, locale: 'es' })['@graph'];
+
+    expect(website).toEqual({
+      '@type': 'WebSite',
+      '@id': 'https://fguinez.cl/#website',
+      name: 'fguinez.cl',
+      url: 'https://fguinez.cl/',
+      inLanguage: 'es-CL',
+    });
+  });
+
+  it('adds the person on the home page from the given facts only', () => {
+    const [, person] = structuredData(home)['@graph'];
+
+    expect(person).toEqual({
+      '@type': 'Person',
+      '@id': 'https://fguinez.cl/#person',
+      name: 'Ada',
+      url: 'https://fguinez.cl/en/',
+      jobTitle: 'Engineer',
+      worksFor: { '@type': 'Organization', name: 'Org', url: 'https://org.example/' },
+      alumniOf: [
+        { '@type': 'EducationalOrganization', name: 'University', url: 'https://uni.example/' },
+        { '@type': 'EducationalOrganization', name: 'School' },
+      ],
+      sameAs: ['https://www.linkedin.com/in/ada/', 'https://github.com/ada'],
+    });
+  });
+
+  it('leaves out every property whose facts are missing', () => {
+    const [, person] = structuredData({ ...home, person: { name: 'Ada', education: [], links: [] } })[
+      '@graph'
+    ];
+
+    expect(person).toEqual({
+      '@type': 'Person',
+      '@id': 'https://fguinez.cl/#person',
+      name: 'Ada',
+      url: 'https://fguinez.cl/en/',
+    });
+  });
+
+  it.each([{ route: 'experience' }, { route: 'contact' }, { route: 'notFound' }] as const)(
+    'describes only the site on %o',
+    (page) => {
+      expect(structuredData({ ...home, page })['@graph'].map((node) => node['@type'])).toEqual(['WebSite']);
+    },
+  );
+
+  it('describes only the site when there is no person', () => {
+    expect(structuredData({ ...home, person: undefined })['@graph']).toHaveLength(1);
+  });
+});
+
+describe('serializeJsonLd', () => {
+  it('escapes markup so the text cannot close its script element', () => {
+    const json = serializeJsonLd(structuredData({ ...home, siteName: '</script><b>' }));
+
+    expect(json).not.toContain('<');
+    expect(json).toContain('\\u003c/script>');
+  });
+
+  test.prop([fc.string()])('round-trips any site name through JSON.parse without a "<"', (siteName) => {
+    const data = structuredData({ ...home, siteName });
+
+    const json = serializeJsonLd(data);
+
+    expect(json).not.toContain('<');
+    expect(JSON.parse(json)).toEqual(data);
   });
 });
