@@ -27,4 +27,6 @@
 - zizmor (`zizmor.yml`) audits every workflow and reports to code scanning; its settings live in
   `.github/zizmor.yml`. Fix a finding or suppress it with a `# zizmor: ignore[<audit>]` comment
   that says why.
+- `production-check.yml` runs weekly against the live site and needs no secrets; keep it free of
+  deploy credentials.
 - Biome formats workflow YAML too: run `pnpm format` before committing.

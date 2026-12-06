@@ -23,13 +23,15 @@ pnpm lint            # Biome
 pnpm check:agents    # each script named in AGENTS.md files exists
 pnpm check           # astro check (types)
 pnpm test:coverage   # Vitest, src/lib/ coverage threshold 90 %
-pnpm build           # astro build + dist/_headers
+pnpm build           # astro build + dist/_headers + dist/_redirects
 pnpm test:e2e        # Playwright e2e + axe (+ visual in CI); needs a build
+pnpm check:html      # html-validate on dist/; needs a build
 pnpm check:links     # needs a build
 pnpm check:budget    # needs a build
 pnpm lighthouse      # needs a build; CI shards it by preset and page
 ```
 
+A weekly workflow runs `pnpm check:production` against the live site ([ADR 0017](docs/adr/0017-weekly-production-check.md)).
 Format with `pnpm format`. Serve the build like production with `pnpm preview`.
 Render the Open Graph cards in `public/og/` with `pnpm og` and commit them ([ADR 0014](docs/adr/0014-datasheet-design.md)).
 Render `public/favicon.ico` from `public/favicon.svg` with `pnpm favicon` and commit it.

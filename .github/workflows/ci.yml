@@ -135,7 +135,7 @@ jobs:
           retention-days: 7
 
   dist-checks:
-    name: Links and bundle budget
+    name: HTML, links and bundle budget
     needs: build
     runs-on: ubuntu-24.04
     permissions:
@@ -150,6 +150,7 @@ jobs:
           name: dist
           path: dist/
       - run: pnpm check:budget
+      - run: pnpm check:html
       - run: pnpm check:links
 
   lighthouse:
@@ -233,6 +234,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: $/.github/actions/setup
+      # The container user does not own the checkout; the build reads `git log` for the sitemap's lastmod.
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - name: Build (with project fixtures when the count is not 0)
         run: |
           if [[ "$PROJECT_COUNT" != 0 ]]; then export PROJECT_FIXTURES="./tests/fixtures/projects-$PROJECT_COUNT"; fi
