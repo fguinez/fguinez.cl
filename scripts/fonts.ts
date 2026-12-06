@@ -67,16 +67,20 @@ function subset(font: Uint8Array, keep: readonly number[]): Uint8Array {
   hb.hb_subset_input_set_flags(input, noHinting);
   const result = hb.hb_subset_or_fail(face, input);
   hb.hb_subset_input_destroy(input);
-  hb.hb_face_destroy(face);
-  hb.free(pointer);
-  if (result === 0) throw new Error('hb_subset_or_fail returned no face');
-  const resultBlob = hb.hb_face_reference_blob(result);
-  const data = hb.hb_blob_get_data(resultBlob, 0);
-  const length = hb.hb_blob_get_length(resultBlob);
-  const bytes = new Uint8Array(hb.memory.buffer, data, length).slice();
-  hb.hb_blob_destroy(resultBlob);
-  hb.hb_face_destroy(result);
-  return bytes;
+  try {
+    if (result === 0) throw new Error('hb_subset_or_fail returned no face');
+    // The result shares unchanged tables with the source, so free it only after serializing.
+    const resultBlob = hb.hb_face_reference_blob(result);
+    const data = hb.hb_blob_get_data(resultBlob, 0);
+    const length = hb.hb_blob_get_length(resultBlob);
+    const bytes = new Uint8Array(hb.memory.buffer, data, length).slice();
+    hb.hb_blob_destroy(resultBlob);
+    hb.hb_face_destroy(result);
+    return bytes;
+  } finally {
+    hb.hb_face_destroy(face);
+    hb.free(pointer);
+  }
 }
 
 /** The code points a font maps to a glyph. */
