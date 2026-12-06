@@ -4,6 +4,7 @@ import { colophonAreas } from '../../content/schemas.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDay, groupBy, latestDate } from '../../lib/colophon.ts';
 import { type Locale, uiFor } from '../../lib/i18n/index.ts';
+import { splitLinks } from '../../lib/inline-links.ts';
 
 interface Props {
   locale: Locale;
@@ -39,7 +40,7 @@ const latest = latestDate(colophon.benchmarks.map((b) => b.measured));
               <tr>
                 <th scope="row">{item.url ? <a href={item.url}>{item.name}</a> : item.name}</th>
                 <td>
-                  {item.detail}
+                  {splitLinks(item.detail).map((run) => (run.href ? <a href={run.href}>{run.text}</a> : run.text))}
                   {item.reference && (
                     <>
                       {' '}

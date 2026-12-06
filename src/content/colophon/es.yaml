@@ -54,12 +54,12 @@ measures:
     reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
   - area: privacy
     name: Fuentes propias
-    detail: B612, recortada a los caracteres que usa el sitio y servida desde el propio sitio.
+    detail: "[B612](https://github.com/polarsys/b612), recortada a los caracteres que usa el sitio y servida desde el propio sitio."
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0019-subset-unhinted-fonts.md
     reference: https://web.dev/articles/font-best-practices
   - area: performance
     name: Páginas estáticas
-    detail: Usé Astro para generar el HTML y CSS de antemano; no hay código de servidor y casi no se carga JavaScript.
+    detail: Usé [Astro](https://astro.build/) para generar el HTML y CSS de antemano; no hay código de servidor y casi no se carga JavaScript.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0001-cloudflare-workers-static-assets.md
     reference: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction
   - area: performance
@@ -83,17 +83,17 @@ measures:
     reference: https://www.typescriptlang.org/tsconfig/#strict
   - area: quality
     name: Pruebas unitarias
-    detail: Vitest con pruebas basadas en propiedades; la compilación falla con menos de 90 % de cobertura de la lógica del sitio.
+    detail: "[Vitest](https://vitest.dev/) con pruebas basadas en propiedades; la compilación falla con menos de 90 % de cobertura de la lógica del sitio."
     reference: https://fast-check.dev/
   - area: quality
     name: Pruebas en navegador
-    detail: Pruebas de extremo a extremo con Playwright, revisión de accesibilidad con axe en cada página y comparaciones visuales en Linux.
+    detail: Pruebas de extremo a extremo con [Playwright](https://playwright.dev/), revisión de accesibilidad con [axe](https://www.deque.com/axe/) en cada página y comparaciones visuales en Linux.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0010-visual-baselines-on-linux.md
-    reference: https://github.com/dequelabs/axe-core
+    reference: https://www.w3.org/WAI/standards-guidelines/wcag/
   - area: quality
     name: HTML, enlaces y Lighthouse
-    detail: html-validate y un verificador de enlaces en cada compilación; Lighthouse CI en escritorio y móvil para cada página.
-    reference: https://github.com/GoogleChrome/lighthouse-ci
+    detail: "[html-validate](https://html-validate.org/) y un verificador de enlaces ([linkinator](https://github.com/JustinBeckwith/linkinator)) en cada compilación; [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) en escritorio y móvil para cada página."
+    reference: https://web.dev/articles/lighthouse-ci
   - area: quality
     name: Revisión semanal en producción
     detail: Cada semana una tarea revisa las cabeceras, TLS, DNS y redirecciones del sitio en producción, y falla si algo cambió.

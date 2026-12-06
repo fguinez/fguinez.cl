@@ -54,12 +54,12 @@ measures:
     reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
   - area: privacy
     name: Self-hosted fonts
-    detail: B612, cut to the characters the site uses and served from the site itself.
+    detail: "[B612](https://github.com/polarsys/b612), cut to the characters the site uses and served from the site itself."
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0019-subset-unhinted-fonts.md
     reference: https://web.dev/articles/font-best-practices
   - area: performance
     name: Static pages
-    detail: I used Astro to build the HTML and CSS ahead of time; there is no server code and almost no JavaScript loads.
+    detail: I used [Astro](https://astro.build/) to build the HTML and CSS ahead of time; there is no server code and almost no JavaScript loads.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0001-cloudflare-workers-static-assets.md
     reference: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction
   - area: performance
@@ -83,17 +83,17 @@ measures:
     reference: https://www.typescriptlang.org/tsconfig/#strict
   - area: quality
     name: Unit tests
-    detail: Vitest with property-based tests; the build fails below 90 % coverage of the site's logic.
+    detail: "[Vitest](https://vitest.dev/) with property-based tests; the build fails below 90 % coverage of the site's logic."
     reference: https://fast-check.dev/
   - area: quality
     name: Browser tests
-    detail: Playwright end-to-end tests with axe accessibility checks on every page, and visual comparisons on Linux.
+    detail: "[Playwright](https://playwright.dev/) end-to-end tests with [axe](https://www.deque.com/axe/) accessibility checks on every page, and visual comparisons on Linux."
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/adr/0010-visual-baselines-on-linux.md
-    reference: https://github.com/dequelabs/axe-core
+    reference: https://www.w3.org/WAI/standards-guidelines/wcag/
   - area: quality
     name: HTML, links and Lighthouse
-    detail: html-validate and a link checker on every build; Lighthouse CI on desktop and mobile for every page.
-    reference: https://github.com/GoogleChrome/lighthouse-ci
+    detail: "[html-validate](https://html-validate.org/) and a link checker ([linkinator](https://github.com/JustinBeckwith/linkinator)) on every build; [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) on desktop and mobile for every page."
+    reference: https://web.dev/articles/lighthouse-ci
   - area: quality
     name: Weekly production check
     detail: Every week a job checks the live headers, TLS, DNS and redirects, and fails if any has drifted.
