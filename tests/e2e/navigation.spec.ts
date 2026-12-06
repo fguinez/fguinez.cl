@@ -61,6 +61,13 @@ test('the 404 pages do not answer 200 at their own URLs', async ({ request }) =>
   }
 });
 
+test('the conventional sitemap URL redirects permanently to the sitemap index', async ({ request }) => {
+  const response = await request.get('/sitemap.xml', { maxRedirects: 0 });
+
+  expect(response.status()).toBe(301);
+  expect(new URL(response.headers()['location'] ?? '', 'http://x').pathname).toBe('/sitemap-index.xml');
+});
+
 test('slash-less and index.html URLs redirect permanently to the slash form', async ({ request }) => {
   for (const { path } of pages.filter((p) => !p.name.startsWith('not-found'))) {
     const sources = path === '/' ? ['/index.html'] : [path.slice(0, -1), `${path}index.html`];
