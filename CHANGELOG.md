@@ -1,5 +1,28 @@
 # Changelog
 
+## [1.1.0](https://github.com/fguinez/fguinez.cl/compare/v1.0.2...v1.1.0) (2026-12-06)
+
+
+### Features
+
+* add colophon page with security and quality audits ([#40](https://github.com/fguinez/fguinez.cl/issues/40)) ([5d03a37](https://github.com/fguinez/fguinez.cl/commit/5d03a37fac09054c014e99e765a448c05165c746))
+* **seo:** add JSON-LD and page-specific titles, descriptions, OG alts ([#32](https://github.com/fguinez/fguinez.cl/issues/32)) ([673f97d](https://github.com/fguinez/fguinez.cl/commit/673f97d8acf31a3fa08559a1805f57ff1b473e52))
+
+
+### Bug Fixes
+
+* **a11y:** expose pin number background and fix th-has-data-cells ([#28](https://github.com/fguinez/fguinez.cl/issues/28)) ([9eb16fd](https://github.com/fguinez/fguinez.cl/commit/9eb16fdb0a78243eaa35c0cafb4b1fcdd15c4c60))
+* font-swap CLS, per-page sitemap dates, alumniOf and home titles ([#37](https://github.com/fguinez/fguinez.cl/issues/37)) ([acc80e7](https://github.com/fguinez/fguinez.cl/commit/acc80e7318617e56b05d42e2893636c32aaed24b))
+* **headers:** send no referrer and publish security.txt ([#29](https://github.com/fguinez/fguinez.cl/issues/29)) ([daa2f39](https://github.com/fguinez/fguinez.cl/commit/daa2f39ad15f4ecd5cb795afff60a5e5836d0f84))
+* redirect slash-less URLs permanently and add sitemap lastmod ([#30](https://github.com/fguinez/fguinez.cl/issues/30)) ([7c4c09d](https://github.com/fguinez/fguinez.cl/commit/7c4c09d40a28b6e3d78b476bd260887daac731f5))
+* **seo:** use one Person url across locales ([#39](https://github.com/fguinez/fguinez.cl/issues/39)) ([28e27a5](https://github.com/fguinez/fguinez.cl/commit/28e27a5c553a4ebeb53f11c234244f4c9a1e7ee6))
+* shorten home titles, redirect sitemap.xml, record font CLS finding ([#38](https://github.com/fguinez/fguinez.cl/issues/38)) ([5eaad47](https://github.com/fguinez/fguinez.cl/commit/5eaad47ebb9ec5bda0e5273c6ebcb3ac24c6e88b))
+
+
+### Performance Improvements
+
+* **fonts:** subset and unhint B612, preload only the LCP face ([#34](https://github.com/fguinez/fguinez.cl/issues/34)) ([69b9f72](https://github.com/fguinez/fguinez.cl/commit/69b9f72b0a664f15e96b3007cfe7409d75de3c57))
+
 ## [1.0.2](https://github.com/fguinez/fguinez.cl/compare/v1.0.1...v1.0.2) (2026-12-05)
 
 
