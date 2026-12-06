@@ -1,7 +1,7 @@
 # 0023. Colophon links open in a new tab
 
 - Status: accepted
-- Date: 2026-12-06
+- Date: 2026-12-05
 
 ## Context
 
