@@ -2,3 +2,6 @@
 # send visitors home instead of answering 200.
 /404 / 301
 /en/404 /en/ 301
+
+# The sitemap is a sitemap index; crawlers that guess the common name land on it.
+/sitemap.xml /sitemap-index.xml 301

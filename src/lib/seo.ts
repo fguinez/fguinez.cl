@@ -8,7 +8,10 @@ export interface MetaInput {
   siteName: string;
   locale: Locale;
   page: Page;
-  /** Page title, suffixed with the site name; without it the site name stands alone. */
+  /**
+   * Page title, suffixed with the site name; without it the site name stands alone.
+   * The home title stands alone too: it names the person, and the suffix would push it past 60 characters.
+   */
   title?: string;
   /** The person the site is about, named in the title of every indexed page but the home page, which is about them. */
   person?: string | undefined;
@@ -80,7 +83,11 @@ export function buildMeta(input: MetaInput): Meta {
   const { site, siteName, locale, page, person, description, imageAlt } = input;
   const named = page.route !== 'notFound' && page.route !== 'home' && person !== undefined;
   const title =
-    input.title === undefined ? siteName : [input.title, ...(named ? [person] : []), siteName].join(' · ');
+    input.title === undefined
+      ? siteName
+      : page.route === 'home'
+        ? input.title
+        : [input.title, ...(named ? [person] : []), siteName].join(' · ');
   const ogLocale = ogLocales[locale];
   const image = new URL(ogImagePath(page, locale), site).href;
   const alternateLocales = locales.filter((other) => other !== locale).map((other) => ogLocales[other]);

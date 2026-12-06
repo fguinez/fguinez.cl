@@ -59,6 +59,15 @@ so they competed with the stylesheet for early bandwidth.
   With the fallback faces, the same Lighthouse run gives 0.00005 on desktop and
   0.0002 on mobile. Windows draws B612 with its `win` metrics, which differ from
   `hhea`, so the vertical match is closest on macOS, Linux and Android.
+- WebPageTest desktop still reported CLS 0.031 at first paint after the
+  fallback faces shipped, while sitespeed.io and Lighthouse reported about 0.
+  Missing `local()` fonts are not the cause: WebPageTest's Linux agents install
+  `ttf-mscorefonts-installer` (Arial, Courier New) in `ubuntu_install.sh` of
+  `catchpoint/WebPageTest.agent`, and the Chrome package depends on
+  `fonts-liberation`, so both fallback faces resolve there. The shift is still
+  unexplained; adding more `local()` sources (DejaVu, Noto) would not change
+  what those agents render, so none were added. The next step is the shift's
+  element in WebPageTest's filmstrip, not more fallbacks.
 - Text can render slightly softer at small sizes on Windows. On Linux, glyphs
   lose their hinted widths, so some lines break differently; the visual
   baselines, recorded on Linux ([0010](0010-visual-baselines-on-linux.md)), were

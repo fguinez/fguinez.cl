@@ -54,6 +54,9 @@ test('each home page is titled with the role line in its own language', async ({
   const en = await page.title();
 
   expect(es).not.toBe(en);
-  expect(es).toMatch(/, .+ en .+ · /);
-  expect(en).toMatch(/, .+ at .+ · /);
+  expect(es).toMatch(/^[^·]+, .+ en [^·]+$/);
+  expect(en).toMatch(/^[^·]+, .+ at [^·]+$/);
+  // sitespeed.io's Coach flags titles longer than 60 characters.
+  expect(es.length).toBeLessThanOrEqual(60);
+  expect(en.length).toBeLessThanOrEqual(60);
 });
