@@ -18,6 +18,15 @@ export interface Channel {
   handle: string;
 }
 
+/** What the timing diagram's text alternative states; the tables hold the periods. */
+export interface TimingFacts {
+  count: number;
+  /** First year on the axis. */
+  since: number | undefined;
+  /** Items without an end date, by name. */
+  current: readonly string[];
+}
+
 /** Every UI string the site renders. Each locale implements it in full. */
 export interface UiDictionary {
   site: {
@@ -80,6 +89,20 @@ export interface UiDictionary {
       research: string;
       extracurricular: string;
       skills: string;
+    };
+    timing: {
+      title: string;
+      caption: string;
+      /** Added to the caption when an item has no date to draw. */
+      undated: string;
+      describe: (facts: TimingFacts) => string;
+      legend: {
+        month: string;
+        year: string;
+        current: string;
+        /** The years, both included, that the axis leaves out. */
+        break: (from: number, to: number) => string;
+      };
     };
   };
   projects: {
