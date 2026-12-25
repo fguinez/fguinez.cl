@@ -99,6 +99,8 @@ export interface UiDictionary {
       legend: {
         month: string;
         year: string;
+        /** Starts and ends in the same year, and only the year is known. */
+        withinYear: string;
         current: string;
         /** The years, both included, that the axis leaves out. */
         break: (from: number, to: number) => string;

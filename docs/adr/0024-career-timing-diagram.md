@@ -18,7 +18,9 @@ and datasheets show what happens at the same time with a timing diagram.
   at build time, with no client script.
 - **A date is drawn as wide as it is uncertain.** An edge known by month slopes
   across that month; one known only by year is a hatched band over the whole
-  year. An entry that starts and ends in the same year is one hatched band.
+  year. When the possible start and end overlap, as in `2017` to `2017`, the
+  entry is one cross-hatched band. The caption claims an overlap only for solid
+  parts.
 - A current entry ends in an arrow, in a column after the last dated year. The
   drawing never reads today's date, so it changes only when the content does.
 - Three or more years in a row in which nothing starts or ends become one marked

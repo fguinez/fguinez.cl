@@ -46,6 +46,7 @@ const alternative = ui.describe({
 const samples = [
   { text: ui.legend.month, item: { start: '2001-04', end: '2001-09' } },
   { text: ui.legend.year, item: { start: '2001', end: '2002-09' } },
+  { text: ui.legend.withinYear, item: { start: '2001', end: '2001' } },
   { text: ui.legend.current, item: { start: '2001-04' } },
 ].map(({ text, item }) => ({ text, axis: timingAxis([item]), item }));
 const shown = samples.filter(
@@ -311,11 +312,18 @@ const cut = (x: number) => ({
   @media print {
     figure {
       --paper: Canvas;
+
+      break-inside: avoid;
     }
 
-    .diagram,
+    /* Tight enough for the drawing and its legend to share the first page. */
+    .label {
+      padding-block: 0;
+    }
+
     .legend {
-      break-inside: avoid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-block-start: var(--space-2);
     }
   }
 

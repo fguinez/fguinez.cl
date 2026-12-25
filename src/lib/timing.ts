@@ -128,9 +128,9 @@ export function signal(item: DatedItem, axis: TimingAxis): Signal {
   const rise = place(item.start, axis);
   const fall = item.end === undefined ? undefined : place(item.end, axis);
 
-  // Start and end share a month or a year: it happened somewhere inside.
+  // The possible starts reach past the first possible end: it happened somewhere inside.
   if (fall !== undefined && rise.to > fall.from) {
-    const band = { from: rise.from, to: Math.max(rise.to, fall.to) };
+    const band = { from: rise.from, to: fall.to };
     return {
       outline: `M0 ${LOW}H${width}M${band.from} ${HIGH}H${band.to}`,
       body: '',

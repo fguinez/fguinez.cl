@@ -161,3 +161,30 @@ describe('page description', () => {
     expect(uiFor(locale).home.title({ name: 'Ada', role: 'Rol', organization: 'Org' })).toBe(expected);
   });
 });
+
+describe('timing diagram text alternative', () => {
+  it.each([
+    [
+      'es',
+      { count: 2, since: 2004, current: ['Rol, Org'] },
+      'Diagrama de tiempos con 2 entradas de esta página, desde 2004. En curso: Rol, Org. Las tablas de más abajo dan el periodo de cada una.',
+    ],
+    [
+      'es',
+      { count: 1, since: undefined, current: [] },
+      'Diagrama de tiempos con 1 entrada de esta página. Las tablas de más abajo dan el periodo de cada una.',
+    ],
+    [
+      'en',
+      { count: 2, since: 2004, current: ['Role, Org'] },
+      'Timing diagram of 2 entries on this page, from 2004 on. Still current: Role, Org. The tables below give the period of each one.',
+    ],
+    [
+      'en',
+      { count: 1, since: undefined, current: [] },
+      'Timing diagram of 1 entry on this page. The tables below give the period of each one.',
+    ],
+  ] as const)('reads as sentences in %s', (locale, facts, expected) => {
+    expect(uiFor(locale).experience.timing.describe(facts)).toBe(expected);
+  });
+});

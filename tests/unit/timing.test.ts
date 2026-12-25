@@ -87,7 +87,7 @@ describe('signal', () => {
 
   it.each([
     ['2017', '2017', 'M0 11H12M0 3H12'],
-    ['2017', '2017-06', 'M0 11H12M0 3H12'],
+    ['2017', '2017-06', 'M0 11H12M0 3H6'],
     ['2017-03', '2017-03', 'M0 11H12M2 3H3'],
   ])('leaves %s to %s as one band with no certain stretch', (start, end, outline) => {
     const item = { start, end };
