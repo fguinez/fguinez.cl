@@ -5,7 +5,7 @@ main site only links to it.
 
 ## Before you start
 
-The apex sends HSTS with `includeSubDomains` and is meant for the browser preload
+The apex sends HSTS with `includeSubDomains` and is on the browser preload
 list, so **every subdomain must serve HTTPS**, forever. Plain-HTTP services cannot
 be exposed under `fguinez.cl`.
 

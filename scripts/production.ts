@@ -23,8 +23,8 @@ const DAY_MS = 86_400_000;
 const PQ_GROUP = 'X25519MLKEM768';
 const CAA_ISSUER = 'pki.goog';
 const REPORTING_HEADERS = ['nel', 'report-to'] as const;
-/** False until the DS record is published at NIC Chile; then true, so a missing DS fails the run. */
-const DS_REQUIRED = false;
+/** The DS record is published at the parent zone (verified 2026-12-25), so a missing one fails the run. */
+const DS_REQUIRED = true;
 const DOH = 'https://cloudflare-dns.com/dns-query';
 const DNS_TYPE = { DS: 43, CAA: 257 } as const;
 
