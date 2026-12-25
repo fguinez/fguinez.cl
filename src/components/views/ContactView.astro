@@ -1,7 +1,7 @@
 ---
 import { content } from '../../content/repository.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { type Locale, uiFor } from '../../lib/i18n/index.ts';
+import { type Locale, uiFor, vcardPath } from '../../lib/i18n/index.ts';
 import { linkHandle, linkText } from '../../lib/links.ts';
 import { currentPosition } from '../../lib/profile.ts';
 
@@ -45,6 +45,9 @@ const description =
       </dl>
     )
   }
+  <p>
+    <a href={vcardPath} download type="text/vcard">{ui.contact.saveContact}</a>
+  </p>
 </BaseLayout>
 
 <style>

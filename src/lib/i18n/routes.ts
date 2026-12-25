@@ -28,3 +28,6 @@ export function localizedPath(page: Page, locale: Locale): string {
 export function cvPath(locale: Locale): string {
   return `/cv/francisco-guinez-cv-${locale}.pdf`;
 }
+
+/** The contact card, one file for every locale; `src/pages/francisco-guinez.vcf.ts` renders it. */
+export const vcardPath = '/francisco-guinez.vcf';

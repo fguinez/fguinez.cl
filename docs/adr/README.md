@@ -29,5 +29,6 @@ Superseded records stay, marked as such, so the history of a choice is readable.
 | [0021](0021-per-page-sitemap-lastmod.md)           | Per-page sitemap `lastmod` from git                |
 | [0022](0022-colophon-page.md)                      | A colophon page with dated benchmark results       |
 | [0023](0023-colophon-links-new-tab.md)             | Colophon links open in a new tab                   |
+| [0025](0025-contact-vcard.md)                      | Contact card as one vCard 3.0 file                 |
 
 Template: copy any record, keep the headings, and add a row above.

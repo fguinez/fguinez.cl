@@ -44,6 +44,18 @@ describe('profileSchema', () => {
 
     expect(result.success).toBe(false);
   });
+
+  it.each([
+    ['Núñez Soto', true],
+    ['Soto', true],
+    ['Ana Núñez Soto', false],
+    ['úñez Soto', false],
+    ['Pérez', false],
+  ])('accepts a family name of %s only if it ends the name: %s', (familyName, valid) => {
+    const profile = { name: 'Ana Núñez Soto', familyName, headline: 'B', summary: 'C' };
+
+    expect(profileSchema.safeParse(profile).success).toBe(valid);
+  });
 });
 
 describe.each([
