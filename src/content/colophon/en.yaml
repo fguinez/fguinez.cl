@@ -12,7 +12,7 @@ measures:
     reference: https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API
   - area: security
     name: HSTS with preload
-    detail: Two years, subdomains included, submitted to the browsers' preload list.
+    detail: Two years, subdomains included, and listed in Chromium's preload list, which other browsers base theirs on.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/security.md
     reference: https://www.rfc-editor.org/rfc/rfc6797
   - area: security
@@ -164,27 +164,27 @@ benchmarks:
     site: https://internet.nl/
     reference: https://internet.nl/faqs/
     status: partial
-    result: 75 %
-    note: Once NIC Chile publishes the DS record, the DNSSEC test will pass; the HTTPS test will still flag TLS 1.2 cipher suites that Cloudflare's free plan does not let the site turn off.
-    measured: "2026-12-05"
+    result: 95 %
+    note: "Only the HTTPS test fails: Cloudflare's free plan does not let the site choose its TLS 1.2 cipher suites or their order, and the server still accepts SHA-1 in the key exchange."
+    measured: "2026-12-25"
   - tool: internet.nl (email)
     checks: IPv6, DNSSEC, DMARC, DKIM, SPF, STARTTLS, DANE, RPKI
     url: https://internet.nl/mail/fguinez.cl/
     site: https://internet.nl/
     reference: https://internet.nl/faqs/
     status: partial
-    result: 81 %
-    note: Once NIC Chile publishes the DS record, the DNSSEC test will pass; STARTTLS and DANE will still depend on Cloudflare Email Routing, which receives the mail.
-    measured: "2026-12-05"
+    result: 97 %
+    note: Only the STARTTLS and DANE test fails, over old cipher suites and a SHA-1 hash that Cloudflare Email Routing, which receives the mail, still accepts.
+    measured: "2026-12-25"
   - tool: hstspreload.org
     checks: Inclusion in the browsers' HSTS preload list
     url: https://hstspreload.org/?domain=fguinez.cl
     site: https://hstspreload.org/
     reference: https://www.chromium.org/hsts/
-    status: partial
-    result: Submitted
-    note: Pending; browsers ship the list on their own schedule.
-    measured: "2026-12-05"
+    status: pass
+    result: Preloaded
+    note: Each browser ships the list with its own releases, so older versions may not have it yet.
+    measured: "2026-12-25"
   - tool: Webbkoll
     checks: Cookies, third-party requests and privacy headers
     url: https://webbkoll.5july.net/en/check?url=https%3A%2F%2Ffguinez.cl%2F

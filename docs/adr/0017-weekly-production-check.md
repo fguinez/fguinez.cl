@@ -16,7 +16,7 @@ neither PR checks nor the post-deploy smoke test would notice.
 HTTP Observatory grade A+, `security.txt` `Expires` more than 30 days out (skipped while it
 returns 404), TLS 1.3 with `X25519MLKEM768`, 301 redirects from HTTP and `www`, no
 `Set-Cookie`, no `NEL` or `Report-To` header, a CAA record allowing `pki.goog`, and a
-DNSSEC `DS` record (a warning, not a failure, until it is published). The DNS checks use
+DNSSEC `DS` record (a warning until it was published; a failure since 2026-12-25). The DNS checks use
 DNS over HTTPS at Cloudflare's resolver, because `node:dns` cannot query `DS` records. The
 _Production check_ workflow runs it, together with the smoke test, every Monday and on demand.
 A failure fails the run and opens nothing.

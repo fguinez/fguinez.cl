@@ -12,7 +12,7 @@ measures:
     reference: https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API
   - area: security
     name: HSTS con preload
-    detail: Dos años, con subdominios, inscrito en la lista de precarga de los navegadores.
+    detail: Dos años, con subdominios, y en la lista de precarga de Chromium, en la que se basan las de otros navegadores.
     url: https://github.com/fguinez/fguinez.cl/blob/main/docs/security.md
     reference: https://www.rfc-editor.org/rfc/rfc6797
   - area: security
@@ -164,27 +164,27 @@ benchmarks:
     site: https://internet.nl/
     reference: https://internet.nl/faqs/
     status: partial
-    result: 75 %
-    note: Cuando NIC Chile publique el registro DS, la prueba de DNSSEC pasará; seguirá la objeción a las suites de cifrado de TLS 1.2, que el plan gratuito de Cloudflare no permite desactivar.
-    measured: "2026-12-05"
+    result: 95 %
+    note: "Solo falla la prueba de HTTPS: el plan gratuito de Cloudflare no permite elegir las suites de cifrado de TLS 1.2 ni su orden, y el servidor todavía acepta SHA-1 en el intercambio de claves."
+    measured: "2026-12-25"
   - tool: internet.nl (correo)
     checks: IPv6, DNSSEC, DMARC, DKIM, SPF, STARTTLS, DANE, RPKI
     url: https://internet.nl/mail/fguinez.cl/
     site: https://internet.nl/
     reference: https://internet.nl/faqs/
     status: partial
-    result: 81 %
-    note: Cuando NIC Chile publique el registro DS, la prueba de DNSSEC pasará; STARTTLS y DANE seguirán dependiendo de Cloudflare Email Routing, que recibe el correo.
-    measured: "2026-12-05"
+    result: 97 %
+    note: Solo falla la prueba de STARTTLS y DANE, por suites de cifrado antiguas y un hash SHA-1 que Cloudflare Email Routing, que recibe el correo, todavía acepta.
+    measured: "2026-12-25"
   - tool: hstspreload.org
     checks: Inclusión en la lista de precarga HSTS de los navegadores
     url: https://hstspreload.org/?domain=fguinez.cl
     site: https://hstspreload.org/
     reference: https://www.chromium.org/hsts/
-    status: partial
-    result: Inscrito
-    note: Pendiente; cada navegador publica la lista según su propio calendario.
-    measured: "2026-12-05"
+    status: pass
+    result: En la lista
+    note: Cada navegador incorpora la lista en sus propias versiones, así que las más antiguas pueden no tenerla todavía.
+    measured: "2026-12-25"
   - tool: Webbkoll
     checks: Cookies, solicitudes a terceros y cabeceras de privacidad
     url: https://webbkoll.5july.net/en/check?url=https%3A%2F%2Ffguinez.cl%2F
