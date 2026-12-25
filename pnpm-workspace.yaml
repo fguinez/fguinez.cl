@@ -18,7 +18,12 @@ minimumReleaseAgeExclude:
   - lefthook@2.3.1
 # Patched releases for advisories in dev-only dependencies: linkinator's glob and
 # minimatch, and @lhci/cli's chrome-launcher (0.13 pulls rimraf 3 and glob 7).
+# svgo (build-time, through astro) still declares css-select ^6 and css-what ^7, which pull
+# in vulnerable domutils and css-what. Remove both svgo entries once it accepts
+# css-select 7 and css-what 8.
 overrides:
   "@lhci/cli>chrome-launcher": 1.2.3
   linkinator>glob: 14.0.7
   linkinator>minimatch: 11.0.10
+  svgo>css-select: 7.0.0
+  svgo>css-what: 8.1.0
