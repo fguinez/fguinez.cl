@@ -77,6 +77,14 @@ describe('renderVcard', () => {
     ]);
   });
 
+  it('percent-encodes a backslash in a URL, which readers would take for an escape', () => {
+    const links = [{ kind: 'other', url: 'https://example.org/?q=a\\nb', label: 'x' }];
+
+    expect(renderVcard({ name: 'Ana', site, links })).toContain(
+      'item1.URL:https://example.org/?q=a%5Cnb\r\n',
+    );
+  });
+
   it('files the whole name as given name when the surnames are unknown', () => {
     expect(renderVcard({ name: 'Ana Núñez', site, links: [] })).toContain('\r\nN:;Ana Núñez;;;\r\n');
   });

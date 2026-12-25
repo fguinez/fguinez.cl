@@ -21,24 +21,34 @@ for (const { path, name } of contactPages) {
   test(`the vCard holds only what ${path} shows`, async ({ page, request }) => {
     const text = (await (await request.get(card)).text()).replace(/\r\n /g, '');
     await page.goto(path);
-    const channels = await page
-      .locator('.channels a')
-      .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    const channels = await page.locator('.channels > div').evaluateAll((rows) =>
+      rows.map((row) => ({
+        label: row.querySelector('dt')?.textContent ?? '',
+        href: row.querySelector('a')?.getAttribute('href') ?? '',
+      })),
+    );
     const person = (await page.title()).split(' · ')[1];
 
     const lines = text.trimEnd().split('\r\n');
-    const properties = lines.map((line) => line.split(/[:;]/)[0]?.replace(/^item\d+\./, ''));
-    const values = (property: RegExp) =>
-      lines.filter((line) => property.test(line)).map((line) => line.slice(line.indexOf(':') + 1));
+    const [family = '', given = '', ...rest] = (lines[2] ?? '').replace(/^N:/, '').split(';');
+    const emails = channels.filter(({ href }) => href.startsWith('mailto:'));
+    const profiles = channels.filter(({ href }) => !href.startsWith('mailto:'));
 
-    expect(new Set(properties)).toEqual(
-      new Set(['BEGIN', 'VERSION', 'N', 'FN', 'EMAIL', 'URL', 'X-ABLabel', 'END']),
-    );
-    expect(values(/^FN/)).toEqual([person]);
-    expect([...values(/^EMAIL/).map((email) => `mailto:${email}`), ...values(/^item\d+\.URL/)]).toEqual(
-      channels,
-    );
-    expect(values(/^URL/)).toEqual(['https://fguinez.cl/']);
+    expect(emails).toHaveLength(1);
+    expect(`${given} ${family}`).toBe(person);
+    expect(rest).toEqual(['', '', '']);
+    expect(lines.toSpliced(2, 1)).toEqual([
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      `FN:${person}`,
+      ...emails.map(({ href }) => href.replace('mailto:', 'EMAIL;TYPE=INTERNET:')),
+      'URL:https://fguinez.cl/',
+      ...profiles.flatMap(({ label, href }, index) => [
+        `item${index + 1}.URL:${href}`,
+        `item${index + 1}.X-ABLabel:${label}`,
+      ]),
+      'END:VCARD',
+    ]);
   });
 }
 

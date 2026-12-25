@@ -13,6 +13,9 @@ export function escapeText(text: string): string {
     .replace(/(?!\t)\p{Cc}/gu, '');
 }
 
+/** A URI as RFC 2426 writes it, unescaped; a backslash is not a URI character and readers would unescape it. */
+const uri = (url: string) => new URL(url).href.replaceAll('\\', '%5C');
+
 /** Folds a content line so that no physical line exceeds 75 octets, never inside a character. */
 export function foldLine(line: string): string {
   const lines: string[] = [];
@@ -58,7 +61,7 @@ export function renderVcard({ name, familyName = '', site, links }: ContactCard)
     ...emails.map((link) => `EMAIL;TYPE=INTERNET:${escapeText(linkHandle(link))}`),
     `URL:${site.href}`,
     ...profiles.flatMap(({ url, label }, index) => [
-      `item${index + 1}.URL:${new URL(url).href}`,
+      `item${index + 1}.URL:${uri(url)}`,
       `item${index + 1}.X-ABLabel:${escapeText(label)}`,
     ]),
     'END:VCARD',

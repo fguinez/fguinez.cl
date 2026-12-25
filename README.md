@@ -56,7 +56,7 @@ pnpm preview      # serves dist/ with wrangler, like production
 | `pnpm lint`          | Biome lint and format                                                                       |
 | `pnpm check`         | `astro check`: types in `.astro` and `.ts` files                                            |
 | `pnpm test:coverage` | Vitest unit tests for `src/lib/` with coverage                                              |
-| `pnpm test:e2e`      | Playwright: both locales, language switch, CV link, 404s, headers, projects, axe            |
+| `pnpm test:e2e`      | Playwright: both locales, language switch, CV link, vCard, 404s, headers, projects, axe     |
 | `pnpm check:html`    | html-validate (recommended + a11y presets) on every page in `dist/`                         |
 | `pnpm check:links`   | Every link in `dist/`                                                                       |
 | `pnpm check:budget`  | CSS, JS and HTML size budgets in `budget.json`                                              |
