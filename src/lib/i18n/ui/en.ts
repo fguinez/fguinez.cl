@@ -78,6 +78,21 @@ export const en = {
       extracurricular: 'Activities outside work, most recent first',
       skills: 'Tools and knowledge, by area',
     },
+    timing: {
+      title: 'Timing diagram',
+      caption:
+        'A line is high during the role or study. Where solid parts line up, they overlapped; where one is hatched, they may have.',
+      undated: 'Entries without a date are only in the tables.',
+      describe: ({ count, since, current }) =>
+        `Timing diagram of ${count} ${count === 1 ? 'entry' : 'entries'} on this page${since === undefined ? '' : `, from ${since} on`}.${current.length === 0 ? '' : ` Still current: ${current.join('; ')}.`} The tables below give the period of each one.`,
+      legend: {
+        month: 'Start and end known by month',
+        year: 'Known only by year: the change falls somewhere in the hatched band',
+        withinYear: 'Started and ended within that year, dates unknown',
+        current: 'Current, with no end date',
+        break: (from, to) => `Axis break: ${from} to ${to}, when nothing starts or ends`,
+      },
+    },
   },
   projects: {
     title: 'Projects',

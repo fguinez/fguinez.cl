@@ -3,8 +3,10 @@ import { content } from '../../content/repository.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { institutionLabel } from '../../lib/education.ts';
 import { type Locale, uiFor } from '../../lib/i18n/index.ts';
+import { isDated } from '../../lib/timing.ts';
 import CvLink from '../CvLink.astro';
 import PeriodTable from '../PeriodTable.astro';
+import TimingDiagram from '../TimingDiagram.astro';
 
 interface Props {
   locale: Locale;
@@ -24,6 +26,14 @@ const work = positions.filter((item) => item.kind === 'work');
 const extracurricular = positions.filter((item) => item.kind === 'extracurricular');
 const studies = education.map(({ data }) => ({ ...data, title: data.program, place: institutionLabel(data.institution) }));
 const papers = research.map(({ data }) => data);
+// Same groups and order as the tables below.
+const timing = [
+  { name: ui.experience.work, rows: work },
+  { name: ui.experience.education, rows: studies },
+  { name: ui.experience.research, rows: papers },
+  { name: ui.experience.extracurricular, rows: extracurricular },
+];
+const hasDates = timing.some(({ rows }) => rows.some(isDated));
 ---
 
 <BaseLayout
@@ -36,6 +46,14 @@ const papers = research.map(({ data }) => data);
     <h1>{ui.experience.title}</h1>
     <CvLink locale={locale} />
   </div>
+  {
+    hasDates && (
+      <section aria-labelledby="timing">
+        <h2 id="timing">{ui.experience.timing.title}</h2>
+        <TimingDiagram locale={locale} groups={timing} />
+      </section>
+    )
+  }
   {
     work.length > 0 && (
       <section aria-labelledby="work">

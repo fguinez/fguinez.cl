@@ -78,6 +78,21 @@ export const es = {
       extracurricular: 'Actividades fuera del trabajo, de la más reciente a la más antigua',
       skills: 'Herramientas y conocimientos, por área',
     },
+    timing: {
+      title: 'Diagrama de tiempos',
+      caption:
+        'La línea está en alto durante el cargo o los estudios. Donde coinciden partes llenas, hubo traslape; donde una es achurada, pudo haberlo.',
+      undated: 'Lo que no tiene fecha aparece solo en las tablas.',
+      describe: ({ count, since, current }) =>
+        `Diagrama de tiempos con ${count} ${count === 1 ? 'entrada' : 'entradas'} de esta página${since === undefined ? '' : `, desde ${since}`}.${current.length === 0 ? '' : ` En curso: ${current.join('; ')}.`} Las tablas de más abajo dan el periodo de cada una.`,
+      legend: {
+        month: 'Inicio y término conocidos por mes',
+        year: 'Se conoce solo el año: el cambio ocurre en algún punto de la zona achurada',
+        withinYear: 'Empezó y terminó dentro de ese año, en fechas no conocidas',
+        current: 'En curso, sin fecha de término',
+        break: (from, to) => `Corte del eje: de ${from} a ${to}, sin inicios ni términos`,
+      },
+    },
   },
   projects: {
     title: 'Proyectos',
