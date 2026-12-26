@@ -99,6 +99,8 @@ export interface UiDictionary {
     describe: (name: string, position: string | undefined, channels: readonly Channel[]) => string;
     /** A position as the contact description names it: `<role> en <organization>`. */
     position: (role: string, organization: string) => string;
+    /** Downloads the vCard; names the format, since the link is a file. */
+    saveContact: string;
   };
   colophon: {
     title: string;

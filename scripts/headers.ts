@@ -5,7 +5,8 @@
  */
 import { createHash } from 'node:crypto';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
+import { vcardPath } from '../src/lib/i18n/routes.ts';
 
 const INLINE_BLOCK = /<(script|style)\b([^>]*)>([\s\S]*?)<\/\1>/gi;
 
@@ -110,6 +111,10 @@ export function renderHeaders(csp: string): string {
     '/.well-known/security.txt',
     '  Content-Type: text/plain; charset=utf-8',
     '  Cache-Control: public, max-age=86400',
+    '',
+    vcardPath,
+    '  Content-Type: text/vcard; charset=utf-8',
+    `  Content-Disposition: attachment; filename="${basename(vcardPath)}"`,
   );
   return `${lines.join('\n')}\n`;
 }

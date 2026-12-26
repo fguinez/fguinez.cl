@@ -14,7 +14,7 @@ Data only: no styling, no markup beyond Markdown. Schemas are in [`schemas.ts`](
 
 | Collection   | Files                                     | Notes                                                                                                                                                                    |
 | ------------ | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `profile`    | `profile/<locale>.yaml`                   | `name`, `headline`, `summary` (`*text*` renders as emphasis), optional `location`                                                                                        |
+| `profile`    | `profile/<locale>.yaml`                   | `name`, `headline`, `summary` (`*text*` renders as emphasis), optional `familyName` (the surnames that end `name`), `location`                                                                                        |
 | `experience` | `experience/<locale>/<slug>.md`           | `organization`, `role`, `start`, optional `kind` (`work` default, `extracurricular`), `end` (absent = current), `location`, `url`, `highlights`, `stack`, `order` (ties) |
 | `education`  | `education/<locale>/<slug>.md`            | `institution` (a name, or a list of names for several schools in one period), `program`, `start`, optional `end`, `location`, `url`, `highlights`                       |
 | `research`   | `research/<locale>/<slug>.md`             | `title`, optional `start`, `end`, `url`, `highlights`, `order`                                                                                                           |

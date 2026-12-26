@@ -9,12 +9,19 @@ function endNotBeforeStart(entry: { start: string; end?: string | undefined }): 
   return entry.end === undefined || entry.end >= entry.start;
 }
 
-export const profileSchema = z.strictObject({
-  name: nonEmpty,
-  headline: nonEmpty,
-  summary: nonEmpty,
-  location: nonEmpty.optional(),
-});
+export const profileSchema = z
+  .strictObject({
+    name: nonEmpty,
+    /** The surnames that end `name`; the contact card files the person under them. */
+    familyName: nonEmpty.optional(),
+    headline: nonEmpty,
+    summary: nonEmpty,
+    location: nonEmpty.optional(),
+  })
+  .refine((profile) => profile.familyName === undefined || profile.name.endsWith(` ${profile.familyName}`), {
+    message: '`familyName` must be the end of `name`, after a given name',
+    path: ['familyName'],
+  });
 
 export const experienceKinds = ['work', 'extracurricular'] as const;
 

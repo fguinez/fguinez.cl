@@ -99,6 +99,7 @@ export const es = {
     describe: (name, position, channels) =>
       `Cómo contactar a ${name}${position === undefined ? '' : `, ${position}`}: ${channelList(channels)}.`,
     position: (role, organization) => `${role} en ${organization}`,
+    saveContact: 'Guardar contacto (vCard)',
   },
   colophon: {
     title: 'Colofón',

@@ -88,4 +88,10 @@ describe('renderHeaders', () => {
       '/.well-known/security.txt\n  Content-Type: text/plain; charset=utf-8\n  Cache-Control: public, max-age=86400',
     );
   });
+
+  it('serves the contact card as a UTF-8 vCard download', () => {
+    expect(renderHeaders('x')).toContain(
+      '/francisco-guinez.vcf\n  Content-Type: text/vcard; charset=utf-8\n  Content-Disposition: attachment; filename="francisco-guinez.vcf"\n',
+    );
+  });
 });

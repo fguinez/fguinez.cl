@@ -15,3 +15,15 @@ export function linkHandle(link: { kind: string; url: string }): string {
   if (link.kind !== 'github' && link.kind !== 'linkedin') return host;
   return url.pathname.split('/').filter(Boolean).at(-1) ?? host;
 }
+
+/**
+ * The name of a link in a file shared by every language: its label, the brand
+ * of a GitHub or LinkedIn profile, or the host, since other kinds have translated names.
+ */
+export function linkName(
+  link: { kind: string; url: string; label?: string | undefined },
+  brands: { github: string; linkedin: string },
+): string {
+  if (link.label !== undefined) return link.label;
+  return link.kind === 'github' || link.kind === 'linkedin' ? brands[link.kind] : linkHandle(link);
+}
