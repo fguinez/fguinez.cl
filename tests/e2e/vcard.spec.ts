@@ -23,18 +23,24 @@ for (const { path, name } of contactPages) {
     await page.goto(path);
     const channels = await page.locator('.channels > div').evaluateAll((rows) =>
       rows.map((row) => ({
-        label: row.querySelector('dt')?.textContent ?? '',
-        href: row.querySelector('a')?.getAttribute('href') ?? '',
+        text: row.textContent ?? '',
+        href: row.querySelector('a')?.href ?? '',
       })),
     );
     const person = (await page.title()).split(' · ')[1];
 
     const lines = text.trimEnd().split('\r\n');
+    const labels = lines.flatMap((line) => line.match(/^item\d+\.X-ABLabel:(.*)$/)?.[1] ?? []);
     const [family = '', given = '', ...rest] = (lines[2] ?? '').replace(/^N:/, '').split(';');
     const emails = channels.filter(({ href }) => href.startsWith('mailto:'));
     const profiles = channels.filter(({ href }) => !href.startsWith('mailto:'));
 
     expect(emails).toHaveLength(1);
+    expect(labels).toHaveLength(profiles.length);
+    for (const [index, label] of labels.entries()) {
+      expect(label).not.toBe('');
+      expect(profiles[index]?.text).toContain(label.replace(/\\(.)/g, '$1'));
+    }
     expect(`${given} ${family}`).toBe(person);
     expect(rest).toEqual(['', '', '']);
     expect(lines.toSpliced(2, 1)).toEqual([
@@ -43,9 +49,9 @@ for (const { path, name } of contactPages) {
       `FN:${person}`,
       ...emails.map(({ href }) => href.replace('mailto:', 'EMAIL;TYPE=INTERNET:')),
       'URL:https://fguinez.cl/',
-      ...profiles.flatMap(({ label, href }, index) => [
+      ...profiles.flatMap(({ href }, index) => [
         `item${index + 1}.URL:${href}`,
-        `item${index + 1}.X-ABLabel:${label}`,
+        `item${index + 1}.X-ABLabel:${labels[index]}`,
       ]),
       'END:VCARD',
     ]);
